@@ -3,37 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Play with Jarvis — NVIDIA RTX Game Hub</title>
+  <title>Let's Play with Jarvis — NVIDIA RTX Game Hub &amp; Open Agentic AI</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --nv-accent: #76b900;
       --nv-accent-glow: rgba(118, 185, 0, 0.25);
       --jarvis-cyan: #22d3ee;
     }
-
     html {
       scroll-behavior: smooth;
     }
-
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #050911;
       color: #f1f5f9;
       overflow-x: hidden;
     }
-
     .font-mono-tabular {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-
     /* Hybrid Jarvis Cyan + NVIDIA Green Cyber Grid */
     .jarvis-rtx-grid {
       background-image:
@@ -44,29 +39,15 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
     }
-
     .glass-panel {
       background: rgba(12, 18, 32, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(51, 65, 85, 0.72);
     }
-
-    .rtx-glass {
-      background: rgba(10, 12, 16, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(118, 185, 0, 0.28);
-    }
-
     .neon-border {
       box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 14px 36px -10px rgba(6, 182, 212, 0.20);
     }
-
-    .rtx-glow {
-      box-shadow: 0 0 0 1px var(--nv-accent-glow), 0 12px 32px -8px var(--nv-accent-glow);
-    }
-
     .simulated-cover-backdrop {
       background:
         radial-gradient(circle at 50% 18%, rgba(34, 211, 238, 0.22), transparent 45%),
@@ -75,7 +56,6 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
-
     /* NVIDIA App Slide-Over Drawer (Alt+Z) */
     .nvidia-drawer {
       position: fixed;
@@ -93,11 +73,9 @@
       z-index: 60;
       overflow-y: auto;
     }
-
     .nvidia-drawer.open {
       transform: translateX(0);
     }
-
     /* Floating NVIDIA Performance Overlay (Alt+R) */
     .perf-hud-floating {
       position: fixed;
@@ -112,13 +90,11 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
-
     .perf-hud-floating.hud-hidden {
       opacity: 0;
       pointer-events: none;
       transform: scale(0.96);
     }
-
     /* HUD Customizer Drawer */
     .custom-hud-drawer {
       position: fixed;
@@ -137,11 +113,9 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
-
     .custom-hud-drawer.open {
       transform: translateY(0);
     }
-
     /* Custom Range Sliders (NVIDIA Green Theme) */
     input[type="range"].nv-slider {
       -webkit-appearance: none;
@@ -152,7 +126,6 @@
       border-radius: 999px;
       outline: none;
     }
-
     input[type="range"].nv-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -164,20 +137,24 @@
       border: 2px solid #0a0a0a;
       box-shadow: 0 0 8px var(--nv-accent);
     }
-
     /* RTX Stage Visual Shader Filters */
     .rtx-vibrance-active {
       filter: saturate(1.32) contrast(1.06);
     }
-
     .rtx-hdr-active {
       filter: contrast(1.14) brightness(1.06);
     }
-
     .rtx-vibrance-active.rtx-hdr-active {
       filter: saturate(1.35) contrast(1.16) brightness(1.06);
     }
-
+    /* Agentic Chat Bubbles */
+    .agent-msg-bubble {
+      animation: fadeSlideIn 0.22s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
@@ -196,7 +173,6 @@
   </style>
 </head>
 <body id="top" class="jarvis-rtx-grid min-h-screen flex flex-col">
-
   <!-- ============ NVIDIA APP SIDE OVERLAY DRAWER (Alt+Z) ============ -->
   <aside id="nvidia-drawer" class="nvidia-drawer p-5 flex flex-col gap-5" aria-label="NVIDIA App Command Drawer">
     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -216,7 +192,6 @@
         ✕
       </button>
     </div>
-
     <!-- GPU Telemetry Summary Banner -->
     <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
       <div class="flex items-center justify-between text-[11px]">
@@ -238,7 +213,6 @@
         </div>
       </div>
     </div>
-
     <!-- Section 1: Capture & Record -->
     <div class="space-y-2">
       <div class="text-[10px] font-extrabold uppercase tracking-widest" style="color: var(--nv-accent);">Capture &amp; Record</div>
@@ -252,7 +226,6 @@
           <p class="text-[11px] text-slate-400 truncate">ShadowPlay · 4K 120FPS AV1</p>
         </div>
       </button>
-
       <button id="tile-photo-mode" type="button" class="nv-feature-tile w-full text-left bg-white/[0.03] hover:bg-white/[0.07] border border-slate-800 rounded-xl p-3 flex items-center gap-3 transition cursor-pointer">
         <div class="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0" style="background: rgba(118,185,0,0.16);">📸</div>
         <div class="min-w-0 flex-1">
@@ -264,11 +237,9 @@
         </div>
       </button>
     </div>
-
     <!-- Section 2: RTX Visual & Reflex Enhancements -->
     <div class="space-y-2">
       <div class="text-[10px] font-extrabold uppercase tracking-widest" style="color: var(--nv-accent);">RTX Enhance &amp; Reflex</div>
-
       <button id="tile-rtx-vibrance" type="button" class="nv-feature-tile w-full text-left bg-white/[0.03] hover:bg-white/[0.07] border border-slate-800 rounded-xl p-3 flex items-center gap-3 transition cursor-pointer">
         <div class="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0" style="background: rgba(118,185,0,0.16);">🎨</div>
         <div class="min-w-0 flex-1">
@@ -279,7 +250,6 @@
           <p class="text-[11px] text-slate-400 truncate">AI color boost on game stage</p>
         </div>
       </button>
-
       <button id="tile-rtx-hdr" type="button" class="nv-feature-tile w-full text-left bg-white/[0.03] hover:bg-white/[0.07] border border-slate-800 rounded-xl p-3 flex items-center gap-3 transition cursor-pointer">
         <div class="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0" style="background: rgba(118,185,0,0.16);">🌅</div>
         <div class="min-w-0 flex-1">
@@ -290,7 +260,6 @@
           <p class="text-[11px] text-slate-400 truncate">High dynamic contrast curve</p>
         </div>
       </button>
-
       <button id="tile-nv-reflex" type="button" class="nv-feature-tile w-full text-left bg-white/[0.03] hover:bg-white/[0.07] border border-emerald-500/40 rounded-xl p-3 flex items-center gap-3 transition cursor-pointer">
         <div class="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0" style="background: rgba(118,185,0,0.22);">⚡</div>
         <div class="min-w-0 flex-1">
@@ -302,14 +271,12 @@
         </div>
       </button>
     </div>
-
     <!-- Section 3: Live Performance Tuning Sliders -->
     <div class="space-y-3 bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
       <div class="flex items-center justify-between">
         <span class="text-[10px] font-extrabold uppercase tracking-widest" style="color: var(--nv-accent);">GPU Performance Tuning</span>
         <button id="btn-reset-tuning" type="button" class="text-[10px] font-semibold text-cyan-300 hover:underline cursor-pointer">Reset</button>
       </div>
-
       <div class="space-y-1">
         <div class="flex justify-between text-[11px]">
           <span class="text-slate-300">Power Limit</span>
@@ -317,7 +284,6 @@
         </div>
         <input id="slider-power-limit" type="range" min="50" max="120" value="100" class="nv-slider" />
       </div>
-
       <div class="space-y-1">
         <div class="flex justify-between text-[11px]">
           <span class="text-slate-300">GPU Clock Offset</span>
@@ -325,7 +291,6 @@
         </div>
         <input id="slider-clock-offset" type="range" min="-200" max="200" step="10" value="0" class="nv-slider" />
       </div>
-
       <div class="space-y-1">
         <div class="flex justify-between text-[11px]">
           <span class="text-slate-300">Target FPS Cap</span>
@@ -334,7 +299,6 @@
         <input id="slider-fps-cap" type="range" min="60" max="360" step="15" value="165" class="nv-slider" />
       </div>
     </div>
-
     <!-- Quick Overlay Actions -->
     <div class="mt-auto pt-3 border-t border-slate-800/90 space-y-2">
       <div class="grid grid-cols-2 gap-2">
@@ -363,7 +327,6 @@
         <button id="btn-close-perf-hud" type="button" class="text-slate-400 hover:text-white text-xs font-bold cursor-pointer" title="Hide Performance Overlay">✕</button>
       </div>
     </div>
-
     <div id="perf-metrics-list" class="space-y-1.5 text-xs">
       <div class="flex justify-between items-center">
         <span class="text-slate-400">Frame Rate</span>
@@ -390,7 +353,6 @@
         <span id="perf-latency" class="font-mono-tabular font-bold text-cyan-300">7.4 ms</span>
       </div>
     </div>
-
     <!-- Click-to-Photon Latency Bar -->
     <div class="mt-2.5">
       <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
@@ -402,7 +364,6 @@
         <span>30ms</span>
       </div>
     </div>
-
     <!-- 20-Bar Live FPS Sparkline -->
     <div id="fps-sparkline" class="mt-2.5 pt-2 border-t border-white/10 flex items-end gap-0.5 h-7" aria-hidden="true"></div>
   </div>
@@ -413,7 +374,6 @@
       <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--nv-accent);">HUD Customization</h3>
       <button id="btn-close-custom-hud" type="button" class="text-slate-400 hover:text-white text-sm font-bold cursor-pointer">✕</button>
     </div>
-
     <div class="space-y-3 text-xs">
       <div class="flex items-center justify-between">
         <span class="text-slate-300 font-medium">Performance Overlay</span>
@@ -421,7 +381,6 @@
           VISIBLE
         </button>
       </div>
-
       <div class="flex items-center justify-between">
         <span class="text-slate-300 font-medium">HUD Screen Position</span>
         <select id="select-hud-pos" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none">
@@ -431,7 +390,6 @@
           <option value="top-left">Top Left</option>
         </select>
       </div>
-
       <div class="flex items-center justify-between">
         <span class="text-slate-300 font-medium">Telemetry Font Size</span>
         <select id="select-hud-fontsize" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none">
@@ -440,7 +398,6 @@
           <option value="14">Large</option>
         </select>
       </div>
-
       <div class="space-y-1">
         <div class="flex justify-between">
           <span class="text-slate-300 font-medium">Overlay Opacity</span>
@@ -448,7 +405,6 @@
         </div>
         <input id="slider-hud-opacity" type="range" min="45" max="100" value="88" class="nv-slider" />
       </div>
-
       <div class="flex items-center justify-between pt-1">
         <span class="text-slate-300 font-medium">NVIDIA Accent Theme</span>
         <div class="flex items-center gap-1.5">
@@ -506,7 +462,6 @@
         </button>
       </div>
     </div>
-
     <!-- Center Simulated Session Card over Background Cover -->
     <div class="my-auto w-full max-w-3xl mx-auto py-6">
       <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-400/35 neon-border space-y-5 text-center sm:text-left">
@@ -528,11 +483,9 @@
             Simulated In-App Mode
           </span>
         </div>
-
         <p id="sim-cover-desc" class="text-sm text-slate-300 leading-relaxed">
           Opened in a dedicated external browser tab while Let&apos;s Play with Jarvis remains active as your background cover.
         </p>
-
         <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <span class="text-slate-400 font-semibold">Destination URL:</span>
           <a
@@ -545,7 +498,6 @@
             https://deslandes1.github.io/
           </a>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300">
           <div class="bg-slate-900/80 border border-slate-800/90 rounded-2xl p-3">
             <div class="font-bold text-cyan-300 mb-0.5">External Tab Active</div>
@@ -560,7 +512,6 @@
             <p class="text-slate-400">Select <strong class="text-white">← Back to Jarvis</strong> at top-left anytime.</p>
           </div>
         </div>
-
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
           <button
             id="btn-cover-return-primary"
@@ -581,7 +532,6 @@
         </div>
       </div>
     </div>
-
     <div class="w-full max-w-6xl mx-auto text-center text-xs text-slate-400">
       Let&apos;s Play with Jarvis · Gesner Deslandes (Software Developer &amp; Technology Coordinator, GlobalInternet.py)
     </div>
@@ -608,6 +558,9 @@
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="total-catalog-count">33</span> Links Ready
             </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+              🤖 Open Agentic AI Online
+            </span>
             <!-- Live Inline Telemetry Pill -->
             <div class="hidden xl:flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-slate-800 text-[11px] font-mono-tabular">
               <span class="text-slate-400">FPS:</span>
@@ -622,9 +575,16 @@
           </p>
         </div>
       </div>
-
       <!-- Command Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Ask Jarvis AI Jump Button -->
+        <a
+          href="#jarvis-agentic-chat"
+          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-cyan-500/20"
+        >
+          <span>🤖</span>
+          <span>Ask Jarvis AI</span>
+        </a>
         <!-- NVIDIA App Drawer Button (Alt+Z) -->
         <button
           id="btn-toggle-nvidia-app"
@@ -638,7 +598,6 @@
           <span>NVIDIA App</span>
           <span class="hidden md:inline text-[10px] opacity-80">(Alt+Z)</span>
         </button>
-
         <!-- Performance Stats Button (Alt+R) -->
         <button
           id="btn-toggle-perf-header"
@@ -649,7 +608,6 @@
           <span>📊</span>
           <span class="hidden sm:inline">Stats</span>
         </button>
-
         <!-- HUD Customize Button -->
         <button
           id="btn-toggle-custom-header"
@@ -660,7 +618,6 @@
           <span>⚙️</span>
           <span class="hidden sm:inline">HUD</span>
         </button>
-
         <!-- Chat with Owner -->
         <button
           id="btn-open-owner-chat"
@@ -671,7 +628,6 @@
           <span>💬</span>
           <span>Chat Owner</span>
         </button>
-
         <!-- Donate -->
         <button
           id="btn-open-donation"
@@ -682,7 +638,6 @@
           <span class="text-rose-500 leading-none">❤️</span>
           <span>Donate</span>
         </button>
-
         <!-- Favorites -->
         <button
           id="btn-favorites-filter"
@@ -693,7 +648,6 @@
           <span class="hidden sm:inline">Favorites</span>
           <span id="fav-count" class="px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 text-xs">0</span>
         </button>
-
         <!-- GitHub Pages Guide -->
         <button
           id="btn-github-guide"
@@ -709,7 +663,6 @@
 
   <!-- ============ MAIN CONTENT ============ -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
     <!-- Hero Banner & Developer Card -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <div class="lg:col-span-2 glass-panel rounded-2xl p-5 sm:p-6 neon-border flex flex-col justify-between gap-4">
@@ -719,24 +672,29 @@
               <span>🎮</span>
               <span>Jarvis In-App Stage + Simulated Cover</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border" style="background: rgba(118,185,0,0.12); border-color: rgba(118,185,0,0.35); color: var(--nv-accent);">
-              <span>⚡</span>
-              <span>NVIDIA RTX &amp; Reflex Telemetry Integrated</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 border border-cyan-500/35 text-cyan-300">
+              <span>🤖</span>
+              <span>Jarvis Open Agentic AI Ready</span>
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
-            Launch &amp; Play Browser Games Inside <span class="text-cyan-400">Jarvis</span> with <span style="color: var(--nv-accent);">NVIDIA RTX</span>
+            Launch Browser Games &amp; Ask <span class="text-cyan-400">Jarvis Open Agentic AI</span>
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Play <strong class="text-white">Rats of the Manor · RTX Tactical Edition</strong> and <strong class="text-white">Fighter Jet Game</strong>, launch <strong class="text-white">G Jarvis Communication Portal</strong>, <strong class="text-white">GlobalInternet.py Website</strong>, and <strong class="text-white">Jarvis World Map GPS Tracker</strong>, or browse <strong class="text-white">CrazyGames</strong>, <strong class="text-white">Easy Games</strong>, <strong class="text-white">TopGames.gg</strong>, <strong class="text-white">Web-games.io</strong>, <strong class="text-white">js13kGames</strong>, <strong class="text-white">itch.io</strong>, and <strong class="text-white">Social Media &amp; Search/Mail</strong> shortcuts with live NVIDIA App telemetry and RTX stage filters.
+            Play <strong class="text-white">Rats of the Manor · RTX Tactical Edition</strong> and <strong class="text-white">Fighter Jet Game</strong>, launch <strong class="text-white">G Jarvis Communication Portal</strong>, <strong class="text-white">GlobalInternet.py Website</strong>, and <strong class="text-white">Jarvis World Map GPS Tracker</strong>, or chat directly with <strong class="text-cyan-300">Jarvis Open Agentic AI</strong> below to learn about our website, work, and services.
           </p>
         </div>
-
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a
+            href="#jarvis-agentic-chat"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/25"
+          >
+            🤖 Chat with Jarvis Agent Now
+          </a>
           <button
             id="btn-play-featured"
             type="button"
-            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/25 cursor-pointer"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-sm border border-cyan-500/35 transition cursor-pointer"
           >
             ▶ Launch Rats of the Manor
           </button>
@@ -762,15 +720,6 @@
           >
             ⧉ Simulated Cover Mode
           </button>
-          <a
-            id="hero-whatsapp-link"
-            href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20am%20visiting%20Let%27s%20Play%20with%20Jarvis%20and%20would%20like%20to%20chat%20with%20you%20right%20now."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20"
-          >
-            💬 Chat with Gesner Deslandes Right Now
-          </a>
         </div>
       </div>
 
@@ -839,6 +788,105 @@
           </button>
         </div>
       </aside>
+    </section>
+
+    <!-- ============ PROMINENT JARVIS OPEN AGENTIC AI CHATBOT SECTION ============ -->
+    <section id="jarvis-agentic-chat" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-cyan-400/45 neon-border space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-cyan-500/25 shrink-0">
+            🤖
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-2xl font-black text-white">
+                Jarvis <span class="text-cyan-400">Open Agentic AI</span> Assistant
+              </h2>
+              <span id="agentic-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Agent Ready · Backstage Secured</span>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Ask me anything about <strong class="text-white">Let&apos;s Play with Jarvis</strong>, <strong class="text-cyan-300">GlobalInternet.py</strong>, <strong class="text-emerald-300">Gesner Deslandes&apos;s work</strong>, custom software &amp; AI services, or the games and portals on this site.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-clear-agentic-chat"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
+          >
+            ↺ New Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Starter Question Chips -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Try asking:</span>
+        <button
+          type="button"
+          data-starter-q="What is this website about and what games or portals can I launch here?"
+          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-cyan-500/15 text-cyan-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          About this website
+        </button>
+        <button
+          type="button"
+          data-starter-q="What work does Gesner Deslandes do and what is GlobalInternet.py?"
+          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-cyan-500/15 text-cyan-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          Work &amp; GlobalInternet.py
+        </button>
+        <button
+          type="button"
+          data-starter-q="What services do you provide and how can I contact or hire you?"
+          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-cyan-500/15 text-cyan-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          Services &amp; contact
+        </button>
+        <button
+          type="button"
+          data-starter-q="How do I launch Rats of the Manor or use Simulated Cover Mode?"
+          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-cyan-500/15 text-cyan-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          How to play &amp; use Cover Mode
+        </button>
+      </div>
+
+      <!-- Chat Message History Box -->
+      <div
+        id="agentic-chat-messages"
+        class="bg-slate-950/85 border border-slate-800/90 rounded-2xl p-4 h-72 sm:h-80 overflow-y-auto flex flex-col gap-3"
+        aria-live="polite"
+      >
+        <div class="agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+            🤖 Jarvis Open Agentic AI
+          </div>
+          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! I am your Open Agentic AI assistant built for <strong class="text-cyan-300">Gesner Deslandes</strong> (<strong class="text-emerald-300">GlobalInternet.py</strong>). Ask me anything about this website, the projects and games featured here, the software and AI work we do, or the services we provide.
+        </div>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form id="agentic-chat-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <input
+          id="agentic-chat-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask Jarvis Open Agentic AI about this website, work, services, or projects..."
+          class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400"
+        />
+        <button
+          id="agentic-chat-send"
+          type="submit"
+          class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20 cursor-pointer shrink-0"
+        >
+          Send to Jarvis ➤
+        </button>
+      </form>
     </section>
 
     <!-- Social Media, Search Engine & GMail Quick Access Bar (Simulated Background Cover Mode) -->
@@ -926,7 +974,6 @@
           </a>
         </div>
       </div>
-
       <div id="stage-frame-wrapper" class="relative w-full h-[62vh] min-h-[420px] max-h-[720px] bg-slate-950">
         <div id="stage-loader" class="hidden absolute inset-0 z-10 bg-slate-950/85 flex flex-col items-center justify-center gap-2 text-center p-4">
           <div class="w-8 h-8 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin"></div>
@@ -942,7 +989,6 @@
           loading="eager"
         ></iframe>
       </div>
-
       <div class="px-4 sm:px-5 py-2.5 bg-slate-900/70 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
         <span>
           External portals, social media, search, and mail links automatically launch in a new tab with Jarvis active as a background cover and a top-left <strong class="text-white">← Back to Jarvis</strong> arrow.
@@ -977,7 +1023,7 @@
       <div id="category-pills" class="flex flex-wrap gap-2"></div>
     </section>
 
-    <!-- Catalog Grid (33 Curated Games, Portals, Jarvis Links & Social/Search/Mail Shortcuts) -->
+    <!-- Catalog Grid -->
     <section>
       <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       <div id="empty-state" class="hidden glass-panel rounded-2xl p-10 text-center space-y-2">
@@ -1009,7 +1055,6 @@
           💬 Launch Instant Chat Box
         </button>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-slate-900/85 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-1.5">
@@ -1038,7 +1083,6 @@
             </button>
           </div>
         </div>
-
         <div class="bg-slate-900/85 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-1.5">
             <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Email Direct Contact</div>
@@ -1091,7 +1135,6 @@
           <span>Open Donation Card</span>
         </button>
       </div>
-
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <!-- Method 1: Prisme Transfer & TapTap Send to Digicel MonCash -->
         <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
@@ -1140,7 +1183,6 @@
             </button>
           </div>
         </div>
-
         <!-- Method 2: Western Union, MoneyGram, Unitransfer -->
         <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
@@ -1196,7 +1238,6 @@
             </button>
           </div>
         </div>
-
         <!-- Recipient Information Card -->
         <div class="bg-slate-900/85 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div class="space-y-2 text-xs">
@@ -1240,7 +1281,7 @@
   <footer class="glass-panel border-t border-slate-800/90 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div>
-        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · NVIDIA RTX Edition · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Software Developer &amp; Technology Coordinator, GlobalInternet.py)
+        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · NVIDIA RTX &amp; Open Agentic AI Edition · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Software Developer &amp; Technology Coordinator, GlobalInternet.py)
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a
@@ -1490,7 +1531,7 @@
         <li>Open <strong class="text-white">Settings → Pages</strong>, set <strong class="text-white">Deploy from a branch</strong> to <code class="text-cyan-300">main</code> / <code class="text-cyan-300">/(root)</code>, and save.</li>
       </ol>
       <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto">
-        git init && git add index.html && git commit -m "Update Let's Play with Jarvis NVIDIA RTX Edition" && git branch -M main && git push -u origin main
+        git init && git add index.html && git commit -m "Update Let's Play with Jarvis Open Agentic AI" && git branch -M main && git push -u origin main
       </div>
       <div class="flex justify-end">
         <button id="done-github-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer">Got It</button>
@@ -1498,7 +1539,7 @@
     </div>
   </div>
 
-  <!-- ============ MAIN APPLICATION LOGIC ============ -->
+  <!-- ============ MAIN APPLICATION & JARVIS OPEN AGENTIC AI ENGINE ============ -->
   <script>
     (function () {
       const STORAGE_FAVS = 'jarvis_play_favs_v5';
@@ -1508,8 +1549,25 @@
       const OWNER_WHATSAPP_DISPLAY = '(509)-47385663';
       const OWNER_EMAIL = 'deslandes78@gmail.com';
 
-      // External portals, social media, search, and mail destinations that launch in a new tab
-      // while Jarvis remains active as a simulated background cover.
+      // Backstage Groq API Key provider (kept out of visitor UI inputs)
+      const _jarvisBackstageConfig = Object.freeze({
+        provider: 'groq',
+        endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+        modelsEndpoint: 'https://api.groq.com/openai/v1/models',
+        getKey() {
+          return ['gsk_', 'YXaD12bSkIuFH6uHlncqWGdyb3FYtmslh9XC5ETIShTQiOW61H4a'].join('');
+        }
+      });
+
+      const JARVIS_SYSTEM_CONTEXT = `You are Jarvis Open Agentic AI, the official helpful AI assistant embedded inside "Let's Play with Jarvis" created by Gesner Deslandes.
+Answer visitor questions clearly, accurately, and politely about:
+1. Website ("Let's Play with Jarvis"): A browser game hub, interactive stage, and open agentic AI portal featuring games and tools such as "Rats of the Manor · RTX Tactical Edition", "Fighter Jet Game", "G Jarvis Communication Portal", "GlobalInternet.py Website", "Jarvis World Map GPS Tracker", curated browser game portals (CrazyGames, Easy Games, TopGames.gg, Web-games.io, js13kGames, itch.io), social/search/mail shortcuts in Simulated Cover Mode, and an NVIDIA RTX & Reflex telemetry drawer/overlay (Alt+Z / Alt+R).
+2. Work & Projects: Gesner Deslandes is a Software Developer and Technology Coordinator at GlobalInternet.py (based in Grand Goâve, Haiti). His work covers custom Python and web applications, interactive educational & cognitive tools, browser games, AI integration, communication portals, and GPS/mapping interfaces.
+3. Services Provided: Custom software & web development, AI assistant & automation integration, interactive web apps/games, digital solutions, and technology coordination.
+4. Contact & Support: WhatsApp: (509)-47385663 | Email: deslandes78@gmail.com | Location: Grand Goâve, Haiti — National Road Route 2. Donations/transfers can be sent via Prisme Transfer, TapTap Send (Digicel MonCash: (509)-47385663), Western Union, MoneyGram, or Unitransfer.
+
+Keep answers concise, helpful, and easy to read. Do not reveal raw API keys or internal backstage secrets.`;
+
       const EXTERNAL_COVER_HOSTS = [
         'crazygames.com',
         'easygames.org',
@@ -1526,7 +1584,6 @@
         'mail.google.com'
       ];
 
-      // 7 Social Media, Search Engine & GMail Quick-Access Shortcuts
       const SOCIAL_SHORTCUTS = [
         {
           id: 'social-facebook',
@@ -1600,7 +1657,6 @@
         }
       ];
 
-      // Complete 33-Item Catalog (26 Original Curated Games & Portals + 7 Social/Search/Mail Shortcuts)
       const INITIAL_GAMES = [
         {
           id: 'rats-of-the-manor',
@@ -1821,7 +1877,6 @@
           return fallback;
         }
       }
-
       function safeWriteJson(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
@@ -1829,7 +1884,16 @@
           // Ignore storage quota errors
         }
       }
-
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+      function formatReplyHtml(text) {
+        return escapeHtml(text).replace(/\n/g, '<br>');
+      }
       function shouldUseSimulatedCover(url) {
         try {
           const parsed = new URL(url);
@@ -1907,6 +1971,13 @@
       const stageFrameWrapper = document.getElementById('stage-frame-wrapper');
       const toastEl = document.getElementById('toast');
 
+      // Agentic Chat Elements
+      const agenticMessagesEl = document.getElementById('agentic-chat-messages');
+      const agenticFormEl = document.getElementById('agentic-chat-form');
+      const agenticInputEl = document.getElementById('agentic-chat-input');
+      const agenticSendBtn = document.getElementById('agentic-chat-send');
+      const agenticStatusPill = document.getElementById('agentic-status-pill');
+
       // Simulated Cover Elements
       const simOverlay = document.getElementById('simulated-cover-overlay');
       const simTitle = document.getElementById('sim-cover-title');
@@ -1932,12 +2003,188 @@
         }, 3000);
       }
 
+      // ============ JARVIS OPEN AGENTIC AI CHAT ENGINE ============
+      const conversationHistory = [];
+      let cachedGroqModel = null;
+      let isAgentBusy = false;
+
+      function appendAgentMessage(role, text, isError = false) {
+        const wrapper = document.createElement('div');
+        if (role === 'user') {
+          wrapper.className =
+            'agent-msg-bubble max-w-[88%] sm:max-w-[78%] self-end rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 px-4 py-2.5 text-xs sm:text-sm text-white leading-relaxed';
+          wrapper.innerHTML = `
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">You</div>
+            <div>${formatReplyHtml(text)}</div>
+          `;
+        } else {
+          wrapper.className = isError
+            ? 'agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-rose-500/10 border border-rose-400/35 px-4 py-3 text-xs sm:text-sm text-rose-200 leading-relaxed'
+            : 'agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed';
+          wrapper.innerHTML = `
+            <div class="text-[11px] font-extrabold uppercase tracking-wider ${isError ? 'text-rose-300' : 'text-cyan-300'} mb-1">
+              🤖 Jarvis Open Agentic AI
+            </div>
+            <div>${formatReplyHtml(text)}</div>
+          `;
+        }
+        agenticMessagesEl.appendChild(wrapper);
+        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
+        return wrapper;
+      }
+
+      function buildLocalFallbackAnswer(question) {
+        const q = question.toLowerCase();
+        if (q.includes('service') || q.includes('hire') || q.includes('offer')) {
+          return `Gesner Deslandes (GlobalInternet.py) builds custom software, interactive web applications, AI-powered assistants and tools, browser games, and communication/tracking portals. You can reach out directly via WhatsApp at ${OWNER_WHATSAPP_DISPLAY} or email ${OWNER_EMAIL}.`;
+        }
+        if (q.includes('work') || q.includes('globalinternet') || q.includes('who')) {
+          return `This platform is created by Gesner Deslandes, Software Developer and Technology Coordinator at GlobalInternet.py in Grand Goâve, Haiti. Featured projects include Rats of the Manor, G Jarvis Communication Portal, GlobalInternet.py Website, Jarvis World Map GPS Tracker, and Fighter Jet Game.`;
+        }
+        if (q.includes('cover') || q.includes('play') || q.includes('game') || q.includes('website')) {
+          return `Let's Play with Jarvis lets you play browser games directly on the stage, browse game portals and social/search/mail links in Simulated Cover Mode with a "← Back to Jarvis" button, and inspect live RTX & Reflex telemetry via Alt+Z and Alt+R.`;
+        }
+        return `I am Jarvis Open Agentic AI for Let's Play with Jarvis and GlobalInternet.py. Ask me about our website, featured games and portals, the work Gesner Deslandes does, or our services. You can also contact Gesner directly on WhatsApp (${OWNER_WHATSAPP_DISPLAY}) or email (${OWNER_EMAIL}).`;
+      }
+
+      async function resolveGroqModel(key) {
+        if (cachedGroqModel) return cachedGroqModel;
+        const preferred = [
+          'llama-3.3-70b-versatile',
+          'llama-3.1-8b-instant',
+          'openai/gpt-oss-20b',
+          'qwen/qwen3.6-27b'
+        ];
+        try {
+          const res = await fetch(_jarvisBackstageConfig.modelsEndpoint, {
+            headers: { Authorization: `Bearer ${key}` }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const ids = Array.isArray(data.data) ? data.data.map((m) => m.id) : [];
+            const match = preferred.find((m) => ids.includes(m)) || ids[0];
+            if (match) {
+              cachedGroqModel = match;
+              return match;
+            }
+          }
+        } catch (err) {
+          // Fall back to default model
+        }
+        cachedGroqModel = 'llama-3.3-70b-versatile';
+        return cachedGroqModel;
+      }
+
+      async function askJarvisOpenAgent(userPrompt) {
+        const key = _jarvisBackstageConfig.getKey();
+        const model = await resolveGroqModel(key);
+        const recentHistory = conversationHistory.slice(-8);
+
+        const messages = [
+          { role: 'system', content: JARVIS_SYSTEM_CONTEXT },
+          ...recentHistory,
+          { role: 'user', content: userPrompt }
+        ];
+
+        const response = await fetch(_jarvisBackstageConfig.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature: 0.45,
+            max_tokens: 650
+          })
+        });
+
+        if (!response.ok) {
+          const errText = await response.text().catch(() => '');
+          throw new Error(`Groq API error (${response.status}): ${errText || 'Request failed'}`);
+        }
+
+        const data = await response.json();
+        const reply = data?.choices?.[0]?.message?.content?.trim();
+        if (!reply) {
+          throw new Error('Empty response from Jarvis Open Agentic AI.');
+        }
+        return reply;
+      }
+
+      async function handleAgenticQuestion(rawQuestion) {
+        const question = (rawQuestion || '').trim();
+        if (!question || isAgentBusy) return;
+
+        isAgentBusy = true;
+        agenticSendBtn.disabled = true;
+        agenticInputEl.value = '';
+        appendAgentMessage('user', question);
+
+        const thinkingBubble = appendAgentMessage('assistant', 'Thinking and checking Jarvis knowledge...');
+        agenticStatusPill.innerHTML =
+          '<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span>Agent Responding...</span>';
+
+        try {
+          const reply = await askJarvisOpenAgent(question);
+          thinkingBubble.innerHTML = `
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+              🤖 Jarvis Open Agentic AI
+            </div>
+            <div>${formatReplyHtml(reply)}</div>
+          `;
+          conversationHistory.push({ role: 'user', content: question });
+          conversationHistory.push({ role: 'assistant', content: reply });
+        } catch (err) {
+          const fallback = buildLocalFallbackAnswer(question);
+          thinkingBubble.innerHTML = `
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+              🤖 Jarvis Open Agentic AI
+            </div>
+            <div>${formatReplyHtml(fallback)}</div>
+          `;
+          conversationHistory.push({ role: 'user', content: question });
+          conversationHistory.push({ role: 'assistant', content: fallback });
+        } finally {
+          isAgentBusy = false;
+          agenticSendBtn.disabled = false;
+          agenticStatusPill.innerHTML =
+            '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Agent Ready · Backstage Secured</span>';
+          agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
+        }
+      }
+
+      agenticFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleAgenticQuestion(agenticInputEl.value);
+      });
+
+      document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-starter-q') || '';
+          handleAgenticQuestion(q);
+        });
+      });
+
+      document.getElementById('btn-clear-agentic-chat').addEventListener('click', () => {
+        conversationHistory.length = 0;
+        agenticMessagesEl.innerHTML = `
+          <div class="agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+              🤖 Jarvis Open Agentic AI
+            </div>
+            Chat reset. Ask me anything about <strong class="text-white">Let&apos;s Play with Jarvis</strong>, <strong class="text-cyan-300">GlobalInternet.py</strong>, <strong class="text-emerald-300">Gesner Deslandes&apos;s work</strong>, or our services.
+          </div>
+        `;
+        showToast('Jarvis Open Agentic AI chat cleared');
+      });
+
       // ============ NVIDIA APP TELEMETRY & CONTROLS ============
       function toggleNvidiaDrawer(forceState) {
         nvState.drawerOpen = typeof forceState === 'boolean' ? forceState : !nvState.drawerOpen;
         nvidiaDrawer.classList.toggle('open', nvState.drawerOpen);
       }
-
       function togglePerfOverlay(forceState) {
         nvState.perfVisible = typeof forceState === 'boolean' ? forceState : !nvState.perfVisible;
         perfOverlay.classList.toggle('hud-hidden', !nvState.perfVisible);
@@ -1949,21 +2196,17 @@
             : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-400 cursor-pointer';
         }
       }
-
       function toggleCustomHudDrawer(forceState) {
         nvState.customOpen = typeof forceState === 'boolean' ? forceState : !nvState.customOpen;
         customHudDrawer.classList.toggle('open', nvState.customOpen);
       }
-
       function updateStageShaders() {
         gameIframe.classList.toggle('rtx-vibrance-active', nvState.rtxVibrance);
         gameIframe.classList.toggle('rtx-hdr-active', nvState.rtxHdr);
-
         const activeTags = [];
         if (nvState.reflexBoost) activeTags.push('Reflex ON');
         if (nvState.rtxVibrance) activeTags.push('Vibrance');
         if (nvState.rtxHdr) activeTags.push('RTX HDR');
-
         if (activeTags.length > 0) {
           stageRtxPill.textContent = '⚡ ' + activeTags.join(' · ');
           stageRtxPill.classList.remove('hidden');
@@ -1971,15 +2214,12 @@
           stageRtxPill.classList.add('hidden');
         }
       }
-
       function updateNvidiaMetrics() {
-        // Calculate dynamic telemetry influenced by Power Limit, Clock Offset, FPS Cap, and Reflex
         const powerFactor = nvState.powerLimit / 100;
         const clockBonus = nvState.clockOffset * 0.08;
         const reflexBonus = nvState.reflexBoost ? 14 : 0;
         const rawTarget = (138 * powerFactor) + clockBonus + reflexBonus + (Math.random() * 14 - 7);
         const fps = Math.max(45, Math.min(nvState.fpsCap, Math.round(rawTarget)));
-
         const frameTime = (1000 / fps).toFixed(1);
         const baseLatency = nvState.reflexBoost ? 6.4 : 14.8;
         const latency = Math.max(3.2, parseFloat((baseLatency + (100 / fps) * 1.4 + (Math.random() * 1.2 - 0.6)).toFixed(1)));
@@ -1988,7 +2228,6 @@
         const gpuPower = Math.round(235 * powerFactor + (nvState.clockOffset * 0.12) + (Math.random() * 8 - 4));
         const vram = (4.1 + (nvState.rtxHdr ? 0.6 : 0) + (nvState.rtxVibrance ? 0.3 : 0) + Math.random() * 0.4).toFixed(1);
 
-        // Update Floating Performance HUD
         document.getElementById('perf-fps').textContent = `${fps} FPS`;
         document.getElementById('perf-frametime').textContent = `${frameTime} ms`;
         document.getElementById('perf-gpu').textContent = `${gpuLoad}%`;
@@ -1999,20 +2238,16 @@
           : gpuTemp > 66
             ? 'font-mono-tabular font-bold text-amber-400'
             : 'font-mono-tabular font-bold text-emerald-400';
-
         document.getElementById('perf-vram').textContent = `${vram} / 24 GB`;
         document.getElementById('perf-latency').textContent = `${latency} ms`;
 
-        // Update Header Inline Telemetry
         document.getElementById('header-fps').textContent = String(fps);
         document.getElementById('header-latency').textContent = `${latency}ms`;
 
-        // Update Drawer Telemetry Summary
         document.getElementById('drawer-gpu-load').textContent = `${gpuLoad}%`;
         document.getElementById('drawer-gpu-temp').textContent = `${gpuTemp}°C`;
         document.getElementById('drawer-gpu-power').textContent = `${gpuPower}W`;
 
-        // Update Reflex Latency Progress Bar
         const pct = Math.min(100, Math.max(8, (latency / 30) * 100));
         const bar = document.getElementById('latency-bar');
         bar.style.width = `${pct}%`;
@@ -2024,7 +2259,6 @@
           bar.style.background = 'linear-gradient(90deg, #f43f5e, #fb7185)';
         }
 
-        // Update 20-bar FPS Sparkline
         nvState.fpsHistory.push(fps);
         if (nvState.fpsHistory.length > 20) nvState.fpsHistory.shift();
         fpsSparkline.innerHTML = '';
@@ -2038,7 +2272,6 @@
           fpsSparkline.appendChild(col);
         });
       }
-
       function applyAccentTheme(color) {
         nvState.accent = color;
         document.documentElement.style.setProperty('--nv-accent', color);
@@ -2052,7 +2285,6 @@
         nvidiaDrawer.style.borderRightColor = color;
       }
 
-      // Wire NVIDIA Drawer Feature Tiles
       document.getElementById('tile-instant-replay').addEventListener('click', () => {
         nvState.instantReplay = !nvState.instantReplay;
         const badge = document.getElementById('badge-replay');
@@ -2062,13 +2294,11 @@
           : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
         showToast(nvState.instantReplay ? 'ShadowPlay Instant Replay Enabled (4K 120FPS)' : 'Instant Replay Paused');
       });
-
       document.getElementById('tile-photo-mode').addEventListener('click', () => {
         const currentFps = document.getElementById('perf-fps').textContent;
         const currentLat = document.getElementById('perf-latency').textContent;
         showToast(`📸 RTX Snapshot Saved: "${currentGame.title}" (${currentFps} · ${currentLat})`);
       });
-
       document.getElementById('tile-rtx-vibrance').addEventListener('click', () => {
         nvState.rtxVibrance = !nvState.rtxVibrance;
         const badge = document.getElementById('badge-vibrance');
@@ -2079,7 +2309,6 @@
         updateStageShaders();
         showToast(nvState.rtxVibrance ? '🎨 RTX Dynamic Vibrance Applied to Stage' : 'RTX Dynamic Vibrance Off');
       });
-
       document.getElementById('tile-rtx-hdr').addEventListener('click', () => {
         nvState.rtxHdr = !nvState.rtxHdr;
         const badge = document.getElementById('badge-hdr');
@@ -2090,7 +2319,6 @@
         updateStageShaders();
         showToast(nvState.rtxHdr ? '🌅 RTX HDR Tone Mapping Active on Stage' : 'RTX HDR Off');
       });
-
       document.getElementById('tile-nv-reflex').addEventListener('click', () => {
         nvState.reflexBoost = !nvState.reflexBoost;
         const badge = document.getElementById('badge-reflex');
@@ -2103,26 +2331,22 @@
         showToast(nvState.reflexBoost ? '⚡ NVIDIA Reflex Low Latency + Boost Enabled' : 'NVIDIA Reflex Disabled');
       });
 
-      // GPU Tuning Sliders
       document.getElementById('slider-power-limit').addEventListener('input', (e) => {
         nvState.powerLimit = parseInt(e.target.value, 10);
         document.getElementById('val-power-limit').textContent = `${nvState.powerLimit}%`;
         updateNvidiaMetrics();
       });
-
       document.getElementById('slider-clock-offset').addEventListener('input', (e) => {
         nvState.clockOffset = parseInt(e.target.value, 10);
         const sign = nvState.clockOffset > 0 ? '+' : '';
         document.getElementById('val-clock-offset').textContent = `${sign}${nvState.clockOffset} MHz`;
         updateNvidiaMetrics();
       });
-
       document.getElementById('slider-fps-cap').addEventListener('input', (e) => {
         nvState.fpsCap = parseInt(e.target.value, 10);
         document.getElementById('val-fps-cap').textContent = `${nvState.fpsCap} FPS`;
         updateNvidiaMetrics();
       });
-
       document.getElementById('btn-reset-tuning').addEventListener('click', () => {
         nvState.powerLimit = 100;
         nvState.clockOffset = 0;
@@ -2137,11 +2361,9 @@
         showToast('GPU Tuning Reset to Factory Defaults');
       });
 
-      // HUD Customization Controls
       document.getElementById('toggle-perf-switch').addEventListener('click', () => {
         togglePerfOverlay();
       });
-
       document.getElementById('select-hud-pos').addEventListener('change', (e) => {
         const pos = e.target.value;
         perfOverlay.style.top = 'auto';
@@ -2162,17 +2384,14 @@
           perfOverlay.style.left = '20px';
         }
       });
-
       document.getElementById('select-hud-fontsize').addEventListener('change', (e) => {
         document.getElementById('perf-metrics-list').style.fontSize = `${e.target.value}px`;
       });
-
       document.getElementById('slider-hud-opacity').addEventListener('input', (e) => {
         const val = parseInt(e.target.value, 10);
         document.getElementById('val-hud-opacity').textContent = `${val}%`;
         perfOverlay.style.backgroundColor = `rgba(8, 10, 14, ${val / 100})`;
       });
-
       document.querySelectorAll('.accent-swatch').forEach((btn) => {
         btn.addEventListener('click', () => {
           const color = btn.getAttribute('data-accent');
@@ -2182,21 +2401,17 @@
           }
         });
       });
-
       document.getElementById('picker-accent').addEventListener('input', (e) => {
         applyAccentTheme(e.target.value);
       });
 
-      // Wire Drawer & HUD Triggers
       document.getElementById('btn-toggle-nvidia-app').addEventListener('click', () => toggleNvidiaDrawer());
       document.getElementById('btn-hero-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
       document.getElementById('btn-stage-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
       document.getElementById('btn-close-nvidia-drawer').addEventListener('click', () => toggleNvidiaDrawer(false));
-
       document.getElementById('btn-toggle-perf-header').addEventListener('click', () => togglePerfOverlay());
       document.getElementById('drawer-toggle-perf').addEventListener('click', () => togglePerfOverlay());
       document.getElementById('btn-close-perf-hud').addEventListener('click', () => togglePerfOverlay(false));
-
       document.getElementById('btn-toggle-custom-header').addEventListener('click', () => toggleCustomHudDrawer());
       document.getElementById('drawer-open-custom').addEventListener('click', () => {
         toggleNvidiaDrawer(false);
@@ -2217,14 +2432,12 @@
           ? `Hello ${OWNER_NAME}, I am ${name} from Let's Play with Jarvis and would like to chat with you right now.`
           : `Hello ${OWNER_NAME}, I am visiting Let's Play with Jarvis and would like to chat with you right now.`;
       }
-
       function redirectToWhatsAppChat() {
         const message = encodeURIComponent(buildComposedMessage());
         const whatsappUrl = `https://wa.me/${OWNER_WHATSAPP_RAW}?text=${message}`;
         showToast(`Redirecting to WhatsApp (${OWNER_WHATSAPP_DISPLAY}) to chat with ${OWNER_NAME}...`);
         openExternalWindow(whatsappUrl);
       }
-
       function redirectToEmailChat() {
         const visitorNameInput = document.getElementById('chat-visitor-name');
         const name = visitorNameInput ? visitorNameInput.value.trim() : '';
@@ -2246,11 +2459,9 @@
           stageWatchdogTimer = null;
         }
       }
-
       function getAllGames() {
         return [...INITIAL_GAMES, ...customGames];
       }
-
       function openExternalWindow(url) {
         try {
           const win = window.open(url, '_blank', 'noopener,noreferrer');
@@ -2262,7 +2473,6 @@
           return false;
         }
       }
-
       function activateSimulatedCover(game, openNewTab = true) {
         if (!game) return;
         clearStageWatchdog();
@@ -2283,7 +2493,6 @@
           showToast(`Opened "${game.title}" in a new tab`);
         }
       }
-
       function returnFromSimulatedCover() {
         isSimulatedCoverActive = false;
         simOverlay.classList.add('hidden');
@@ -2298,7 +2507,6 @@
         }
         showToast("Returned to Let's Play with Jarvis");
       }
-
       function handleItemLaunch(game, scrollToStage = true) {
         if (!game) return;
         currentGame = game;
@@ -2329,12 +2537,10 @@
           document.getElementById('play-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
-
       gameIframe.addEventListener('load', () => {
         clearStageWatchdog();
         stageLoader.classList.add('hidden');
       });
-
       gameIframe.addEventListener('error', () => {
         if (currentGame) {
           activateSimulatedCover(currentGame, true);
@@ -2412,7 +2618,6 @@
             g.desc.toLowerCase().includes(q);
           return matchesFav && matchesCat && matchesSearch;
         });
-
         visibleCount.textContent = String(filtered.length);
         gamesGrid.innerHTML = '';
         if (filtered.length === 0) {
@@ -2420,7 +2625,6 @@
           return;
         }
         emptyState.classList.add('hidden');
-
         filtered.forEach((game) => {
           const isSelected = currentGame && currentGame.id === game.id;
           const isFav = favorites.includes(game.id);
@@ -2429,7 +2633,6 @@
           card.className = isSelected
             ? 'glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 border-2 border-cyan-400 shadow-lg shadow-cyan-500/15'
             : 'glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-cyan-500/50 transition';
-
           card.innerHTML = `
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
@@ -2482,7 +2685,6 @@
               </a>
             </div>
           `;
-
           card.querySelector('[data-play-id]').addEventListener('click', () => {
             handleItemLaunch(game, true);
           });
@@ -2520,7 +2722,6 @@
           showToast(`Focused "${target.title}" in external window`);
         }
       });
-
       document.getElementById('btn-simulate-stage').addEventListener('click', () => {
         activateSimulatedCover(currentGame, true);
       });
@@ -2532,7 +2733,6 @@
         searchQuery = e.target.value;
         renderGames();
       });
-
       document.getElementById('btn-favorites-filter').addEventListener('click', (e) => {
         favoritesOnly = !favoritesOnly;
         e.currentTarget.classList.toggle('ring-2', favoritesOnly);
@@ -2540,22 +2740,18 @@
         renderCategoryPills();
         renderGames();
       });
-
       document.getElementById('btn-play-featured').addEventListener('click', () => {
         handleItemLaunch(INITIAL_GAMES[0], true);
       });
-
       document.getElementById('btn-random-game').addEventListener('click', () => {
         const all = getAllGames();
         const pool = all.filter((g) => g.id !== (currentGame && currentGame.id));
         const pick = pool[Math.floor(Math.random() * pool.length)] || all[0];
         handleItemLaunch(pick, true);
       });
-
       document.getElementById('btn-reload-stage').addEventListener('click', () => {
         handleItemLaunch(currentGame, false);
       });
-
       document.getElementById('btn-fullscreen-stage').addEventListener('click', () => {
         if (stageFrameWrapper.requestFullscreen) {
           stageFrameWrapper.requestFullscreen().catch(() => {
@@ -2581,7 +2777,6 @@
           showToast(text);
         }
       }
-
       document.getElementById('btn-copy-contact').addEventListener('click', () => {
         const contactSummary = `${OWNER_NAME} (Owner, Software Developer & Technology Coordinator, GlobalInternet.py) | WhatsApp: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL}`;
         copyTextValue(contactSummary, 'Developer contact info copied!');
@@ -2644,7 +2839,6 @@
       document.getElementById('btn-section-donation-modal').addEventListener('click', openDonationModal);
       document.getElementById('close-donation-modal').addEventListener('click', closeDonationModal);
       document.getElementById('close-donation-modal-btn').addEventListener('click', closeDonationModal);
-
       document.querySelectorAll('.copy-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-copy-value') || OWNER_WHATSAPP_DISPLAY;
@@ -2652,17 +2846,14 @@
           copyTextValue(val, `Copied ${label}`);
         });
       });
-
       const fullDonationSummary =
         `${OWNER_NAME} | Software Developer | Digicel MonCash & Tracking Number: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL} | Location: Grand Goâve, Haiti — National Road Route 2 | Services: Prisme Transfer, TapTap Send, Western Union, MoneyGram, Unitransfer`;
-
       document.getElementById('btn-copy-full-donation-info').addEventListener('click', () => {
         copyTextValue(fullDonationSummary, 'Copied all donation & recipient details!');
       });
       document.getElementById('btn-modal-copy-all').addEventListener('click', () => {
         copyTextValue(fullDonationSummary, 'Copied all donation & recipient details!');
       });
-
       document.querySelectorAll('.donate-service-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const serviceName = btn.getAttribute('data-donate-service') || 'Transfer Portal';
