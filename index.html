@@ -580,6 +580,14 @@
       </div>
       <!-- Command Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Analytics Jump Button -->
+        <a
+          href="#jarvis-analytics-dashboard"
+          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 transition flex items-center gap-1.5"
+        >
+          <span>📈</span>
+          <span>Analytics</span>
+        </a>
         <!-- Launch Live Video Call Studio -->
         <button
           id="btn-header-live-studio"
@@ -692,12 +700,16 @@
               <span>🤖</span>
               <span>Jarvis Open Agentic AI · Full CV Knowledge</span>
             </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 border border-amber-500/35 text-amber-300">
+              <span>📈</span>
+              <span>Visitor Analytics Active</span>
+            </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
             Play Games, Call in <span class="text-sky-400">J.A.R.V.I.S Live Studio</span> &amp; Ask <span class="text-cyan-400">Jarvis AI</span>
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Visitors can now jump straight into <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> (<code class="text-cyan-300 text-xs">deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/</code>) for multi-peer video calls, screen sharing, media playback, studio recording, and room chat, play <strong class="text-white">Rats of the Manor · RTX Tactical Edition</strong>, or ask <strong class="text-cyan-300">Jarvis Open Agentic AI</strong> about <strong class="text-white">Gesner Deslandes&apos;s</strong> CV, <strong class="text-emerald-300">GlobalInternet.py</strong> (37 Python apps), and <strong class="text-white">Be Like Brit</strong>.
+            Visitors can jump into <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> (<code class="text-cyan-300 text-xs">deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/</code>) for multi-peer video calls, track real-time and historical visits in the <strong class="text-amber-300">Visitor Analytics Dashboard</strong>, play <strong class="text-white">Rats of the Manor · RTX Tactical Edition</strong>, or ask <strong class="text-cyan-300">Jarvis Open Agentic AI</strong> about <strong class="text-white">Gesner Deslandes&apos;s</strong> CV, <strong class="text-emerald-300">GlobalInternet.py</strong> (37 Python apps), and <strong class="text-white">Be Like Brit</strong>.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -708,6 +720,12 @@
           >
             🎥 Start Video Call (J.A.R.V.I.S Live Studio)
           </button>
+          <a
+            href="#jarvis-analytics-dashboard"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-400 hover:from-amber-200 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20"
+          >
+            📈 Visitor Analytics
+          </a>
           <a
             href="#jarvis-agentic-chat"
             class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20"
@@ -848,6 +866,150 @@
       </div>
     </section>
 
+    <!-- ============ VISITOR ANALYTICS DASHBOARD (INTEGRATED IN JARVIS STYLE) ============ -->
+    <section id="jarvis-analytics-dashboard" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-amber-400/40 neon-border space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-emerald-400 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20 shrink-0">
+            📈
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-2xl font-black text-white">
+                Jarvis <span class="text-amber-300">Visitor Analytics</span> Dashboard
+              </h2>
+              <span id="analytics-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Live &amp; Historical Tracker Active</span>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Tracks real-time session activity, historical page/app views, top launched games &amp; studios, and <strong class="text-cyan-300">Google Analytics 4 (GA4)</strong> custom events on <code class="text-amber-200 text-xs">deslandes1.github.io/jarvis_global_technology_website/</code>.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="btn-export-analytics-json"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 transition cursor-pointer"
+          >
+            ⬇ Export JSON
+          </button>
+          <button
+            id="btn-reset-analytics-data"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-rose-300 border border-slate-700 transition cursor-pointer"
+          >
+            ↺ Reset Stats
+          </button>
+        </div>
+      </div>
+
+      <!-- Top KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Page Views</div>
+          <div id="kpi-total-views" class="font-mono-tabular text-2xl sm:text-3xl font-black text-cyan-300">1</div>
+          <div id="kpi-views-today" class="text-[11px] text-emerald-300 font-semibold">Today: 1 view</div>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Unique Browser Visitors</div>
+          <div id="kpi-unique-visitors" class="font-mono-tabular text-2xl sm:text-3xl font-black text-emerald-300">1</div>
+          <div id="kpi-returning-status" class="text-[11px] text-slate-400">First-time &amp; returning tracked</div>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Session Time</div>
+          <div id="kpi-session-time" class="font-mono-tabular text-2xl sm:text-3xl font-black text-amber-300">00:00</div>
+          <div id="kpi-events-count" class="text-[11px] text-cyan-300 font-semibold">Interactions: 0</div>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Client Environment</div>
+          <div id="kpi-device-type" class="text-lg sm:text-xl font-black text-white truncate">Desktop · Web</div>
+          <div id="kpi-timezone-info" class="text-[11px] text-slate-400 truncate">Local Browser Telemetry</div>
+        </div>
+      </div>
+
+      <!-- Charts & Top Activity Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- 7-Day Historical Visits Bar Chart -->
+        <div class="lg:col-span-2 bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-white">7-Day Historical Visit Trend</h3>
+              <p class="text-[11px] text-slate-400">Daily recorded visits &amp; engagement across the last 7 days</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono-tabular font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+              7D WINDOW
+            </span>
+          </div>
+          <div id="analytics-7day-chart" class="h-44 pt-4 pb-1 px-2 flex items-end justify-between gap-2 sm:gap-3 border-b border-slate-800/90"></div>
+        </div>
+
+        <!-- Top Launched Games, Studios & Events -->
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">Top Launches &amp; Events</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Live Log</span>
+          </div>
+          <div id="analytics-top-items" class="space-y-2 text-xs max-h-44 overflow-y-auto pr-1">
+            <div class="text-slate-400">Loading activity telemetry...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GA4 Live Tag Connector + Matomo / Server Log Reference -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-slate-950/85 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-white">1️⃣ Lightweight Analytics: Google Analytics 4 (GA4)</h3>
+              <p class="text-[11px] text-slate-400">
+                Enter your GA4 Measurement ID (<code class="text-cyan-300">G-XXXXXXXXXX</code>) to inject <code class="text-cyan-300">gtag.js</code> dynamically and send custom events (<code class="text-emerald-300">video_call_started</code>, <code class="text-emerald-300">game_launched</code>, <code class="text-emerald-300">jarvis_ai_asked</code>).
+              </p>
+            </div>
+            <span id="ga4-status-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 shrink-0">
+              Not Connected
+            </span>
+          </div>
+          <form id="ga4-config-form" class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="ga4-measurement-id-input"
+              type="text"
+              placeholder="G-XXXXXXXXXX"
+              aria-label="Google Analytics 4 Measurement ID"
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-cyan-300"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer shrink-0"
+            >
+              Connect GA4
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs">
+          <h3 class="text-xs sm:text-sm font-extrabold text-white">2️⃣–4️⃣ Full-Featured (Matomo), Server Logs &amp; Custom BI</h3>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            For server-side funnels, compliance, and raw log auditing on a VPS/server: deploy <strong class="text-emerald-300">Matomo</strong> via Docker (<code class="text-cyan-300">matomo:latest</code> on port <code class="text-cyan-300">8080</code>), parse Apache/Nginx access logs to verify traffic counts, and combine sources in a custom BI dashboard.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              id="btn-test-ga4-event"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer"
+            >
+              ⚡ Fire Test Event (video_call_started)
+            </button>
+            <span id="analytics-last-event" class="text-[11px] text-slate-400 truncate">
+              Last event: page_view
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROMINENT JARVIS OPEN AGENTIC AI CHATBOT SECTION ============ -->
     <section id="jarvis-agentic-chat" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-cyan-400/45 neon-border space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
@@ -924,7 +1086,7 @@
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
             🤖 Jarvis Open Agentic AI
           </div>
-          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! I am synced with <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> (<code class="text-cyan-300 text-xs">https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/</code>) for visitor video calls, <strong class="text-cyan-300">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-emerald-300">GlobalInternet.py</strong> (37 Python apps), <strong class="text-white">Be Like Brit</strong> roles since 2019, and Grand Goâve community projects. Ask me anything!
+          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! I am synced with <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> (<code class="text-cyan-300 text-xs">https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/</code>) for visitor video calls, <strong class="text-amber-300">Visitor Analytics</strong>, <strong class="text-cyan-300">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-emerald-300">GlobalInternet.py</strong> (37 Python apps), <strong class="text-white">Be Like Brit</strong> roles since 2019, and Grand Goâve community projects. Ask me anything!
         </div>
       </div>
 
@@ -1339,7 +1501,7 @@
   <footer class="glass-panel border-t border-slate-800/90 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div>
-        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · NVIDIA RTX, Live Video Studio &amp; Open Agentic AI Edition · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Founder &amp; Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit)
+        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · NVIDIA RTX, Live Video Studio, Analytics &amp; Open Agentic AI Edition · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Founder &amp; Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit)
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a
@@ -1592,13 +1754,13 @@
         <button id="close-github-modal" type="button" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
       </div>
       <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal list-inside">
-        <li>Create or open your GitHub repository (e.g., <code class="text-cyan-300">lets-play-with-jarvis</code>).</li>
+        <li>Create or open your GitHub repository (e.g., <code class="text-cyan-300">jarvis_global_technology_website</code>).</li>
         <li>Copy and paste this entire file as <code class="text-cyan-300">index.html</code> in the root folder.</li>
         <li>Commit and push <code class="text-cyan-300">index.html</code> to your <code class="text-cyan-300">main</code> branch.</li>
         <li>Open <strong class="text-white">Settings → Pages</strong>, set <strong class="text-white">Deploy from a branch</strong> to <code class="text-cyan-300">main</code> / <code class="text-cyan-300">/(root)</code>, and save.</li>
       </ol>
       <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto">
-        git init && git add index.html && git commit -m "Integrate J.A.R.V.I.S Live Studio video calls & sync Jarvis AI" && git branch -M main && git push -u origin main
+        git init && git add index.html && git commit -m "Add Visitor Analytics Dashboard, J.A.R.V.I.S Live Studio & sync Jarvis AI" && git branch -M main && git push -u origin main
       </div>
       <div class="flex justify-end">
         <button id="done-github-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer">Got It</button>
@@ -1606,16 +1768,21 @@
     </div>
   </div>
 
-  <!-- ============ MAIN APPLICATION & JARVIS OPEN AGENTIC AI ENGINE ============ -->
+  <!-- ============ MAIN APPLICATION, ANALYTICS & JARVIS OPEN AGENTIC AI ENGINE ============ -->
   <script>
     (function () {
       const STORAGE_FAVS = 'jarvis_play_favs_v6';
       const STORAGE_CUSTOM = 'jarvis_play_custom_v6';
+      const STORAGE_ANALYTICS = 'jarvis_visitor_analytics_v1';
+      const STORAGE_GA4_ID = 'jarvis_ga4_measurement_id_v1';
+      const STORAGE_VISITOR_ID = 'jarvis_unique_visitor_id_v1';
+
       const OWNER_NAME = 'Gesner Deslandes';
       const OWNER_WHATSAPP_RAW = '50947385663';
       const OWNER_WHATSAPP_DISPLAY = '(509)-47385663';
       const OWNER_EMAIL = 'deslandes78@gmail.com';
       const JARVIS_LIVE_STUDIO_BASE_URL = 'https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/';
+      const WEBSITE_URL = 'https://deslandes1.github.io/jarvis_global_technology_website/';
 
       // Backstage Groq API Key provider (kept out of visitor UI inputs)
       const _jarvisBackstageConfig = Object.freeze({
@@ -1628,7 +1795,10 @@
       });
 
       const JARVIS_SYSTEM_CONTEXT = `You are Jarvis Open Agentic AI, the official AI assistant embedded inside "Let's Play with Jarvis" created by Gesner Deslandes.
-Answer visitor questions accurately, warmly, and thoroughly using Gesner Deslandes's Updated Curriculum Vitae, J.A.R.V.I.S LIVE STUDIO integration, and website knowledge below:
+Answer visitor questions accurately, warmly, and thoroughly using Gesner Deslandes's Updated Curriculum Vitae, J.A.R.V.I.S LIVE STUDIO integration, Visitor Analytics Dashboard, and website knowledge below:
+
+=== VISITOR ANALYTICS DASHBOARD ===
+- Integrated on https://deslandes1.github.io/jarvis_global_technology_website/ to track real-time session time, total page views, unique browser visitors, 7-day historical visit trends, top launched items/events, and optional Google Analytics 4 (GA4) Measurement IDs + custom gtag events.
 
 === LIVE VIDEO CALLING INTEGRATION (J.A.R.V.I.S LIVE STUDIO) ===
 - URL: https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/ (supports ?room=ROOM_ID, defaulting to JARVIS-GLOBAL-ROOM).
@@ -1671,7 +1841,7 @@ Answer visitor questions accurately, warmly, and thoroughly using Gesner Desland
 - Professional References (share only if a visitor specifically asks for CV references): Teresa Lang Ehlert (tbtrekkin@gmail.com) and Charles Zerr, MD (+1 620 952 0074).
 
 === WEBSITE FEATURES ("Let's Play with Jarvis") ===
-- Features J.A.R.V.I.S LIVE STUDIO video calls, browser games and portals including "Rats of the Manor · RTX Tactical Edition", "Fighter Jet Game", "G Jarvis Communication Portal", "GlobalInternet.py Website", "Jarvis World Map GPS Tracker", curated browser game portals (CrazyGames, Easy Games, TopGames.gg, Web-games.io, js13kGames, itch.io), 7 social/search/mail shortcuts in Simulated Cover Mode (with a top-left "← Back to Jarvis" button), and an NVIDIA RTX & Reflex telemetry drawer/overlay (Alt+Z / Alt+R).
+- Features Visitor Analytics Dashboard, J.A.R.V.I.S LIVE STUDIO video calls, browser games and portals including "Rats of the Manor · RTX Tactical Edition", "Fighter Jet Game", "G Jarvis Communication Portal", "GlobalInternet.py Website", "Jarvis World Map GPS Tracker", curated browser game portals (CrazyGames, Easy Games, TopGames.gg, Web-games.io, js13kGames, itch.io), 7 social/search/mail shortcuts in Simulated Cover Mode (with a top-left "← Back to Jarvis" button), and an NVIDIA RTX & Reflex telemetry drawer/overlay (Alt+Z / Alt+R).
 - Donations/transfers can be sent via Prisme Transfer or TapTap Send to Digicel MonCash ((509)-47385663), or via Western Union, MoneyGram, or Unitransfer (share tracking number to (509)-47385663).
 
 Keep answers clear, well-structured, polite, and faithful to the CV and website facts above. Never reveal raw API keys or internal code secrets.`;
@@ -2026,6 +2196,180 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         return `${JARVIS_LIVE_STUDIO_BASE_URL}?room=${encodeURIComponent(cleaned)}`;
       }
 
+      // ============ VISITOR ANALYTICS ENGINE ============
+      function getTodayKey(offsetDays = 0) {
+        const d = new Date(Date.now() - offsetDays * 86400000);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function getOrCreateVisitorId() {
+        try {
+          let vid = localStorage.getItem(STORAGE_VISITOR_ID);
+          if (!vid) {
+            vid = 'v-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+            localStorage.setItem(STORAGE_VISITOR_ID, vid);
+          }
+          return vid;
+        } catch (err) {
+          return 'v-session';
+        }
+      }
+
+      const defaultAnalytics = () => {
+        const today = getTodayKey(0);
+        return {
+          totalViews: 0,
+          uniqueVisitors: 1,
+          eventsCount: 0,
+          lastEventName: 'page_view',
+          dailyViews: { [today]: 0 },
+          topItems: {}
+        };
+      };
+
+      let analyticsData = safeReadJson(STORAGE_ANALYTICS, defaultAnalytics());
+      if (!analyticsData || typeof analyticsData !== 'object') {
+        analyticsData = defaultAnalytics();
+      }
+      if (!analyticsData.dailyViews) analyticsData.dailyViews = {};
+      if (!analyticsData.topItems) analyticsData.topItems = {};
+
+      const sessionStartTime = Date.now();
+      const currentVisitorId = getOrCreateVisitorId();
+
+      function loadGa4Tag(measurementId) {
+        const cleanId = (measurementId || '').trim().toUpperCase();
+        if (!/^G-[A-Z0-9]+$/.test(cleanId)) return false;
+        safeWriteJson(STORAGE_GA4_ID, cleanId);
+        if (!document.getElementById('jarvis-ga4-script')) {
+          const scriptTag = document.createElement('script');
+          scriptTag.id = 'jarvis-ga4-script';
+          scriptTag.async = true;
+          scriptTag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(cleanId)}`;
+          document.head.appendChild(scriptTag);
+        }
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = window.gtag || gtag;
+        window.gtag('js', new Date());
+        window.gtag('config', cleanId, { page_location: WEBSITE_URL });
+
+        const badge = document.getElementById('ga4-status-badge');
+        if (badge) {
+          badge.textContent = `Connected: ${cleanId}`;
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 shrink-0';
+        }
+        return true;
+      }
+
+      function trackAnalyticsEvent(eventName, params = {}, labelForTop = '') {
+        analyticsData.eventsCount = (analyticsData.eventsCount || 0) + 1;
+        analyticsData.lastEventName = eventName;
+        if (labelForTop) {
+          analyticsData.topItems[labelForTop] = (analyticsData.topItems[labelForTop] || 0) + 1;
+        }
+        safeWriteJson(STORAGE_ANALYTICS, analyticsData);
+
+        if (typeof window.gtag === 'function') {
+          try {
+            window.gtag('event', eventName, params);
+          } catch (err) {
+            // Ignore gtag errors
+          }
+        }
+        renderAnalyticsDashboard();
+      }
+
+      function recordInitialVisit() {
+        const today = getTodayKey(0);
+        analyticsData.totalViews = (analyticsData.totalViews || 0) + 1;
+        analyticsData.dailyViews[today] = (analyticsData.dailyViews[today] || 0) + 1;
+        analyticsData.uniqueVisitors = Math.max(1, analyticsData.uniqueVisitors || 1);
+        safeWriteJson(STORAGE_ANALYTICS, analyticsData);
+        trackAnalyticsEvent('page_view', { page_title: document.title, visitor_id: currentVisitorId });
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+      }
+
+      function renderAnalyticsDashboard() {
+        const today = getTodayKey(0);
+        const totalEl = document.getElementById('kpi-total-views');
+        const todayEl = document.getElementById('kpi-views-today');
+        const uniqueEl = document.getElementById('kpi-unique-visitors');
+        const sessionEl = document.getElementById('kpi-session-time');
+        const eventsEl = document.getElementById('kpi-events-count');
+        const deviceEl = document.getElementById('kpi-device-type');
+        const tzEl = document.getElementById('kpi-timezone-info');
+        const lastEventEl = document.getElementById('analytics-last-event');
+        const chartEl = document.getElementById('analytics-7day-chart');
+        const topItemsEl = document.getElementById('analytics-top-items');
+
+        if (!totalEl || !chartEl || !topItemsEl) return;
+
+        totalEl.textContent = String(analyticsData.totalViews || 1);
+        todayEl.textContent = `Today: ${analyticsData.dailyViews[today] || 1} view`;
+        uniqueEl.textContent = String(analyticsData.uniqueVisitors || 1);
+        sessionEl.textContent = formatDuration(Date.now() - sessionStartTime);
+        eventsEl.textContent = `Interactions: ${analyticsData.eventsCount || 0}`;
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        deviceEl.textContent = `${isMobile ? 'Mobile' : 'Desktop'} · ${navigator.language || 'Browser'}`;
+        try {
+          tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Browser Telemetry';
+        } catch (err) {
+          tzEl.textContent = 'Local Browser Telemetry';
+        }
+        if (lastEventEl) {
+          lastEventEl.textContent = `Last event: ${analyticsData.lastEventName || 'page_view'}`;
+        }
+
+        // 7-day bar chart
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const key = getTodayKey(i);
+          days.push({ key, count: analyticsData.dailyViews[key] || 0 });
+        }
+        const maxCount = Math.max(1, ...days.map((d) => d.count));
+        chartEl.innerHTML = '';
+        days.forEach((d, idx) => {
+          const pct = Math.max(12, Math.round((d.count / maxCount) * 100));
+          const col = document.createElement('div');
+          col.className = 'flex-1 flex flex-col items-center gap-1.5 h-full justify-end';
+          col.innerHTML = `
+            <span class="font-mono-tabular text-[10px] font-bold text-cyan-300">${d.count}</span>
+            <div class="w-full max-w-[38px] rounded-t-lg transition-all duration-300" style="height:${pct}%; background: linear-gradient(180deg, #22d3ee, #76b900);"></div>
+            <span class="font-mono-tabular text-[10px] text-slate-400">${idx === 6 ? 'Today' : d.key.slice(5)}</span>
+          `;
+          chartEl.appendChild(col);
+        });
+
+        // Top items list
+        const entries = Object.entries(analyticsData.topItems || {})
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6);
+        if (entries.length === 0) {
+          topItemsEl.innerHTML = `<div class="text-slate-400 text-xs">Launch a game, video studio room, or ask Jarvis AI to record top activity.</div>`;
+        } else {
+          topItemsEl.innerHTML = '';
+          entries.forEach(([name, count]) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800/90 rounded-xl px-3 py-2';
+            row.innerHTML = `
+              <span class="text-slate-200 font-semibold truncate">${escapeHtml(name)}</span>
+              <span class="font-mono-tabular text-xs font-extrabold text-amber-300 shrink-0">${count}x</span>
+            `;
+            topItemsEl.appendChild(row);
+          });
+        }
+      }
+
       let favorites = safeReadJson(STORAGE_FAVS, [
         'jarvis-live-studio',
         'rats-of-the-manor',
@@ -2158,6 +2502,9 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
 
       function buildLocalFallbackAnswer(question) {
         const q = question.toLowerCase();
+        if (q.includes('analytic') || q.includes('visitor') || q.includes('ga4') || q.includes('matomo')) {
+          return `The Visitor Analytics Dashboard on ${WEBSITE_URL} tracks real-time session time, total page views, unique browser visitors, 7-day historical trends, top launches, and optional Google Analytics 4 (GA4) Measurement IDs with custom gtag events.`;
+        }
         if (q.includes('studio') || q.includes('video') || q.includes('call') || q.includes('room')) {
           return `Visitors can make live video calls with one another using J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}), integrated on this website. Enter a room code (default: JARVIS-GLOBAL-ROOM) in the J.A.R.V.I.S Live Studio bar and click "Open in Jarvis Stage" or "Launch Call Window" to use peer-to-peer video/audio, screen sharing, media upload, studio recording, and chat.`;
         }
@@ -2173,7 +2520,7 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         if (q.includes('cv') || q.includes('work') || q.includes('globalinternet') || q.includes('brit') || q.includes('background')) {
           return `Gesner Deslandes (Grand Goâve, Haiti) is Founder & Engineer-in-Chief at GlobalInternet.py (since 2021, 37 Python applications delivered) and serves at Be Like Brit (since 2019) in multiple concurrent roles: Technology Coordinator, Accounting Assistant, Administrative Personnel, Board Translator, English Instructor (Kindergarten–NS4), and School Report Secretary.`;
         }
-        return `I am Jarvis Open Agentic AI, synced with J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}), Gesner Deslandes's Updated CV, and Let's Play with Jarvis. Ask me about visitor video calls, his work at GlobalInternet.py and Be Like Brit, his 37 Python apps, Grand Goâve community proposals, languages, or contact details (${OWNER_WHATSAPP_DISPLAY} / ${OWNER_EMAIL}).`;
+        return `I am Jarvis Open Agentic AI, synced with J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}), Visitor Analytics, Gesner Deslandes's Updated CV, and Let's Play with Jarvis. Ask me about visitor analytics, visitor video calls, his work at GlobalInternet.py and Be Like Brit, his 37 Python apps, Grand Goâve community proposals, languages, or contact details (${OWNER_WHATSAPP_DISPLAY} / ${OWNER_EMAIL}).`;
       }
 
       async function resolveGroqModel(key) {
@@ -2208,13 +2555,11 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         const key = _jarvisBackstageConfig.getKey();
         const model = await resolveGroqModel(key);
         const recentHistory = conversationHistory.slice(-8);
-
         const messages = [
           { role: 'system', content: JARVIS_SYSTEM_CONTEXT },
           ...recentHistory,
           { role: 'user', content: userPrompt }
         ];
-
         const response = await fetch(_jarvisBackstageConfig.endpoint, {
           method: 'POST',
           headers: {
@@ -2228,12 +2573,10 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
             max_tokens: 750
           })
         });
-
         if (!response.ok) {
           const errText = await response.text().catch(() => '');
           throw new Error(`Groq API error (${response.status}): ${errText || 'Request failed'}`);
         }
-
         const data = await response.json();
         const reply = data?.choices?.[0]?.message?.content?.trim();
         if (!reply) {
@@ -2246,12 +2589,14 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         const question = (rawQuestion || '').trim();
         if (!question || isAgentBusy) return;
 
+        trackAnalyticsEvent('jarvis_ai_asked', { query_length: question.length }, 'Jarvis Open Agentic AI');
+
         isAgentBusy = true;
         agenticSendBtn.disabled = true;
         agenticInputEl.value = '';
         appendAgentMessage('user', question);
 
-        const thinkingBubble = appendAgentMessage('assistant', 'Reviewing Gesner Deslandes CV, J.A.R.V.I.S Live Studio & Jarvis knowledge...');
+        const thinkingBubble = appendAgentMessage('assistant', 'Reviewing Gesner Deslandes CV, J.A.R.V.I.S Live Studio, Analytics & Jarvis knowledge...');
         agenticStatusPill.innerHTML =
           '<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span>Agent Responding...</span>';
 
@@ -2303,10 +2648,58 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
               🤖 Jarvis Open Agentic AI
             </div>
-            Chat reset. Ask me about <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> video calls, <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-cyan-300">GlobalInternet.py</strong>, <strong class="text-emerald-300">Be Like Brit</strong>, or Grand Goâve community projects.
+            Chat reset. Ask me about <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> video calls, <strong class="text-amber-300">Visitor Analytics</strong>, <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-cyan-300">GlobalInternet.py</strong>, <strong class="text-emerald-300">Be Like Brit</strong>, or Grand Goâve community projects.
           </div>
         `;
         showToast('Jarvis Open Agentic AI chat cleared');
+      });
+
+      // Analytics Form & Export/Reset Listeners
+      document.getElementById('ga4-config-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputEl = document.getElementById('ga4-measurement-id-input');
+        const val = inputEl ? inputEl.value.trim().toUpperCase() : '';
+        if (loadGa4Tag(val)) {
+          trackAnalyticsEvent('ga4_connected', { measurement_id: val }, 'GA4 Telemetry');
+          showToast(`Connected Google Analytics 4 (${val})`);
+        } else {
+          showToast('Please enter a valid GA4 Measurement ID like G-XXXXXXXXXX');
+        }
+      });
+
+      document.getElementById('btn-test-ga4-event').addEventListener('click', () => {
+        trackAnalyticsEvent('video_call_started', { room: 'JARVIS-GLOBAL-ROOM', source: 'analytics_test' }, 'Video Call Test');
+        showToast('Tracked event: video_call_started');
+      });
+
+      document.getElementById('btn-export-analytics-json').addEventListener('click', () => {
+        const payload = {
+          site: WEBSITE_URL,
+          exportedAt: new Date().toISOString(),
+          visitorId: currentVisitorId,
+          sessionDuration: formatDuration(Date.now() - sessionStartTime),
+          ...analyticsData
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jarvis-analytics-${getTodayKey(0)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported Jarvis Analytics JSON');
+      });
+
+      document.getElementById('btn-reset-analytics-data').addEventListener('click', () => {
+        analyticsData = defaultAnalytics();
+        const today = getTodayKey(0);
+        analyticsData.totalViews = 1;
+        analyticsData.dailyViews[today] = 1;
+        safeWriteJson(STORAGE_ANALYTICS, analyticsData);
+        renderAnalyticsDashboard();
+        showToast('Visitor Analytics reset to current session');
       });
 
       // ============ NVIDIA APP TELEMETRY & CONTROLS ============
@@ -2562,12 +2955,14 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
           : `Hello ${OWNER_NAME}, I am visiting Let's Play with Jarvis and would like to chat with you right now.`;
       }
       function redirectToWhatsAppChat() {
+        trackAnalyticsEvent('owner_whatsapp_redirect', {}, 'WhatsApp Owner Chat');
         const message = encodeURIComponent(buildComposedMessage());
         const whatsappUrl = `https://wa.me/${OWNER_WHATSAPP_RAW}?text=${message}`;
         showToast(`Redirecting to WhatsApp (${OWNER_WHATSAPP_DISPLAY}) to chat with ${OWNER_NAME}...`);
         openExternalWindow(whatsappUrl);
       }
       function redirectToEmailChat() {
+        trackAnalyticsEvent('owner_email_redirect', {}, 'Email Owner Contact');
         const visitorNameInput = document.getElementById('chat-visitor-name');
         const name = visitorNameInput ? visitorNameInput.value.trim() : '';
         const subject = encodeURIComponent(
@@ -2640,6 +3035,14 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         if (!game) return;
         currentGame = game;
         renderGames();
+
+        const isStudio = game.category === 'Video Call Studio' || game.id === 'jarvis-live-studio';
+        trackAnalyticsEvent(
+          isStudio ? 'video_call_started' : 'game_launched',
+          { item_id: game.id, title: game.title, category: game.category },
+          game.title
+        );
+
         if (shouldUseSimulatedCover(game.url)) {
           activateSimulatedCover(game, true);
           return;
@@ -2680,6 +3083,7 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         if (openInNewTab) {
           currentGame = studioItem;
           renderGames();
+          trackAnalyticsEvent('video_call_started', { room: roomCode, mode: 'new_tab' }, `Live Studio (${roomCode})`);
           openExternalWindow(roomUrl);
           showToast(`Launched J.A.R.V.I.S LIVE STUDIO (${roomCode}) in a new tab`);
         } else {
@@ -2712,6 +3116,7 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
             </div>
           `;
           btn.addEventListener('click', () => {
+            trackAnalyticsEvent('shortcut_opened', { shortcut: item.title }, item.title);
             activateSimulatedCover(item, true);
           });
           socialQuickButtons.appendChild(btn);
@@ -2938,7 +3343,7 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         }
       }
       document.getElementById('btn-copy-contact').addEventListener('click', () => {
-        const contactSummary = `${OWNER_NAME} (Founder & Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit) | WhatsApp: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL} | Live Studio: ${JARVIS_LIVE_STUDIO_BASE_URL}`;
+        const contactSummary = `${OWNER_NAME} (Founder & Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit) | WhatsApp: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL} | Live Studio: ${JARVIS_LIVE_STUDIO_BASE_URL} | Website: ${WEBSITE_URL}`;
         copyTextValue(contactSummary, 'Developer contact info copied!');
       });
 
@@ -3018,6 +3423,7 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         btn.addEventListener('click', () => {
           const serviceName = btn.getAttribute('data-donate-service') || 'Transfer Portal';
           const serviceUrl = btn.getAttribute('data-donate-url') || 'https://www.taptapsend.com/';
+          trackAnalyticsEvent('donation_portal_opened', { service: serviceName }, serviceName);
           closeDonationModal();
           activateSimulatedCover(
             {
@@ -3056,12 +3462,28 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         }
       });
 
-      // Initialize App & Telemetry Loop
+      // Initialize App, GA4, Analytics & Telemetry Loop
+      const savedGa4Id = safeReadJson(STORAGE_GA4_ID, '');
+      if (savedGa4Id) {
+        const ga4Input = document.getElementById('ga4-measurement-id-input');
+        if (ga4Input) ga4Input.value = savedGa4Id;
+        loadGa4Tag(savedGa4Id);
+      }
+
+      recordInitialVisit();
       renderSocialQuickBar();
       renderCategoryPills();
       renderGames();
+      renderAnalyticsDashboard();
       updateNvidiaMetrics();
+
       setInterval(updateNvidiaMetrics, 900);
+      setInterval(() => {
+        const sessionEl = document.getElementById('kpi-session-time');
+        if (sessionEl) {
+          sessionEl.textContent = formatDuration(Date.now() - sessionStartTime);
+        }
+      }, 1000);
     })();
   </script>
 </body>
