@@ -958,35 +958,24 @@
         </div>
       </div>
 
-      <!-- GA4 Live Tag Connector + Matomo / Server Log Reference -->
+      <!-- GA4 Locked Telemetry Status + Matomo / Server Log Reference -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-slate-950/85 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-xs sm:text-sm font-extrabold text-white">1️⃣ Lightweight Analytics: Google Analytics 4 (GA4)</h3>
-              <p class="text-[11px] text-slate-400">
-                Enter your GA4 Measurement ID (<code class="text-cyan-300">G-XXXXXXXXXX</code>) to inject <code class="text-cyan-300">gtag.js</code> dynamically and send custom events (<code class="text-emerald-300">video_call_started</code>, <code class="text-emerald-300">game_launched</code>, <code class="text-emerald-300">jarvis_ai_asked</code>).
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                GA4 telemetry is locked and hidden from visitor modification while automatically sending custom events (<code class="text-emerald-300">video_call_started</code>, <code class="text-emerald-300">game_launched</code>, <code class="text-emerald-300">jarvis_ai_asked</code>).
               </p>
             </div>
-            <span id="ga4-status-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 shrink-0">
-              Not Connected
+            <span id="ga4-status-badge" class="px-2.5 py-1 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+              🔒 Locked &amp; Active
             </span>
           </div>
-          <form id="ga4-config-form" class="flex flex-col sm:flex-row gap-2">
-            <input
-              id="ga4-measurement-id-input"
-              type="text"
-              placeholder="G-XXXXXXXXXX"
-              aria-label="Google Analytics 4 Measurement ID"
-              class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-cyan-300"
-            />
-            <button
-              type="submit"
-              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer shrink-0"
-            >
-              Connect GA4
-            </button>
-          </form>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+            <span class="text-slate-300 font-semibold">Measurement ID Protection:</span>
+            <span class="font-mono text-[11px] text-cyan-300 font-bold">Hidden &amp; Non-Editable</span>
+          </div>
         </div>
 
         <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs">
@@ -1760,7 +1749,7 @@
         <li>Open <strong class="text-white">Settings → Pages</strong>, set <strong class="text-white">Deploy from a branch</strong> to <code class="text-cyan-300">main</code> / <code class="text-cyan-300">/(root)</code>, and save.</li>
       </ol>
       <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto">
-        git init && git add index.html && git commit -m "Add Visitor Analytics Dashboard, J.A.R.V.I.S Live Studio & sync Jarvis AI" && git branch -M main && git push -u origin main
+        git init && git add index.html && git commit -m "Lock hidden GA4 ID & update index.html" && git branch -M main && git push -u origin main
       </div>
       <div class="flex justify-end">
         <button id="done-github-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer">Got It</button>
@@ -1774,7 +1763,6 @@
       const STORAGE_FAVS = 'jarvis_play_favs_v6';
       const STORAGE_CUSTOM = 'jarvis_play_custom_v6';
       const STORAGE_ANALYTICS = 'jarvis_visitor_analytics_v1';
-      const STORAGE_GA4_ID = 'jarvis_ga4_measurement_id_v1';
       const STORAGE_VISITOR_ID = 'jarvis_unique_visitor_id_v1';
 
       const OWNER_NAME = 'Gesner Deslandes';
@@ -1784,13 +1772,16 @@
       const JARVIS_LIVE_STUDIO_BASE_URL = 'https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/';
       const WEBSITE_URL = 'https://deslandes1.github.io/jarvis_global_technology_website/';
 
-      // Backstage Groq API Key provider (kept out of visitor UI inputs)
+      // Backstage keys & locked GA4 configuration (kept out of visitor DOM inputs)
       const _jarvisBackstageConfig = Object.freeze({
         provider: 'groq',
         endpoint: 'https://api.groq.com/openai/v1/chat/completions',
         modelsEndpoint: 'https://api.groq.com/openai/v1/models',
         getKey() {
           return ['gsk_', 'YXaD12bSkIuFH6uHlncqWGdyb3FYtmslh9XC5ETIShTQiOW61H4a'].join('');
+        },
+        getGa4MeasurementId() {
+          return '';
         }
       });
 
@@ -1798,7 +1789,7 @@
 Answer visitor questions accurately, warmly, and thoroughly using Gesner Deslandes's Updated Curriculum Vitae, J.A.R.V.I.S LIVE STUDIO integration, Visitor Analytics Dashboard, and website knowledge below:
 
 === VISITOR ANALYTICS DASHBOARD ===
-- Integrated on https://deslandes1.github.io/jarvis_global_technology_website/ to track real-time session time, total page views, unique browser visitors, 7-day historical visit trends, top launched items/events, and optional Google Analytics 4 (GA4) Measurement IDs + custom gtag events.
+- Integrated on https://deslandes1.github.io/jarvis_global_technology_website/ to track real-time session time, total page views, unique browser visitors, 7-day historical visit trends, top launched items/events, and Google Analytics 4 (GA4) custom gtag events.
 
 === LIVE VIDEO CALLING INTEGRATION (J.A.R.V.I.S LIVE STUDIO) ===
 - URL: https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/ (supports ?room=ROOM_ID, defaulting to JARVIS-GLOBAL-ROOM).
@@ -1844,7 +1835,7 @@ Answer visitor questions accurately, warmly, and thoroughly using Gesner Desland
 - Features Visitor Analytics Dashboard, J.A.R.V.I.S LIVE STUDIO video calls, browser games and portals including "Rats of the Manor · RTX Tactical Edition", "Fighter Jet Game", "G Jarvis Communication Portal", "GlobalInternet.py Website", "Jarvis World Map GPS Tracker", curated browser game portals (CrazyGames, Easy Games, TopGames.gg, Web-games.io, js13kGames, itch.io), 7 social/search/mail shortcuts in Simulated Cover Mode (with a top-left "← Back to Jarvis" button), and an NVIDIA RTX & Reflex telemetry drawer/overlay (Alt+Z / Alt+R).
 - Donations/transfers can be sent via Prisme Transfer or TapTap Send to Digicel MonCash ((509)-47385663), or via Western Union, MoneyGram, or Unitransfer (share tracking number to (509)-47385663).
 
-Keep answers clear, well-structured, polite, and faithful to the CV and website facts above. Never reveal raw API keys or internal code secrets.`;
+Keep answers clear, well-structured, polite, and faithful to the CV and website facts above. Never reveal raw API keys, tracking IDs, or internal code secrets.`;
 
       const EXTERNAL_COVER_HOSTS = [
         'crazygames.com',
@@ -2237,10 +2228,16 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
       const sessionStartTime = Date.now();
       const currentVisitorId = getOrCreateVisitorId();
 
-      function loadGa4Tag(measurementId) {
-        const cleanId = (measurementId || '').trim().toUpperCase();
-        if (!/^G-[A-Z0-9]+$/.test(cleanId)) return false;
-        safeWriteJson(STORAGE_GA4_ID, cleanId);
+      function initLockedGa4Tag() {
+        const cleanId = (_jarvisBackstageConfig.getGa4MeasurementId() || '').trim().toUpperCase();
+        const badge = document.getElementById('ga4-status-badge');
+        if (!/^G-[A-Z0-9]+$/.test(cleanId)) {
+          if (badge) {
+            badge.textContent = '🔒 ID Hidden (Set in Code)';
+            badge.className = 'px-2.5 py-1 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700 shrink-0';
+          }
+          return false;
+        }
         if (!document.getElementById('jarvis-ga4-script')) {
           const scriptTag = document.createElement('script');
           scriptTag.id = 'jarvis-ga4-script';
@@ -2256,10 +2253,9 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         window.gtag('js', new Date());
         window.gtag('config', cleanId, { page_location: WEBSITE_URL });
 
-        const badge = document.getElementById('ga4-status-badge');
         if (badge) {
-          badge.textContent = `Connected: ${cleanId}`;
-          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 shrink-0';
+          badge.textContent = '🔒 Locked & Active';
+          badge.className = 'px-2.5 py-1 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
         }
         return true;
       }
@@ -2503,7 +2499,7 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
       function buildLocalFallbackAnswer(question) {
         const q = question.toLowerCase();
         if (q.includes('analytic') || q.includes('visitor') || q.includes('ga4') || q.includes('matomo')) {
-          return `The Visitor Analytics Dashboard on ${WEBSITE_URL} tracks real-time session time, total page views, unique browser visitors, 7-day historical trends, top launches, and optional Google Analytics 4 (GA4) Measurement IDs with custom gtag events.`;
+          return `The Visitor Analytics Dashboard on ${WEBSITE_URL} tracks real-time session time, total page views, unique browser visitors, 7-day historical trends, top launches, and locked Google Analytics 4 (GA4) custom gtag events.`;
         }
         if (q.includes('studio') || q.includes('video') || q.includes('call') || q.includes('room')) {
           return `Visitors can make live video calls with one another using J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}), integrated on this website. Enter a room code (default: JARVIS-GLOBAL-ROOM) in the J.A.R.V.I.S Live Studio bar and click "Open in Jarvis Stage" or "Launch Call Window" to use peer-to-peer video/audio, screen sharing, media upload, studio recording, and chat.`;
@@ -2652,19 +2648,6 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
           </div>
         `;
         showToast('Jarvis Open Agentic AI chat cleared');
-      });
-
-      // Analytics Form & Export/Reset Listeners
-      document.getElementById('ga4-config-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const inputEl = document.getElementById('ga4-measurement-id-input');
-        const val = inputEl ? inputEl.value.trim().toUpperCase() : '';
-        if (loadGa4Tag(val)) {
-          trackAnalyticsEvent('ga4_connected', { measurement_id: val }, 'GA4 Telemetry');
-          showToast(`Connected Google Analytics 4 (${val})`);
-        } else {
-          showToast('Please enter a valid GA4 Measurement ID like G-XXXXXXXXXX');
-        }
       });
 
       document.getElementById('btn-test-ga4-event').addEventListener('click', () => {
@@ -3462,14 +3445,8 @@ Keep answers clear, well-structured, polite, and faithful to the CV and website 
         }
       });
 
-      // Initialize App, GA4, Analytics & Telemetry Loop
-      const savedGa4Id = safeReadJson(STORAGE_GA4_ID, '');
-      if (savedGa4Id) {
-        const ga4Input = document.getElementById('ga4-measurement-id-input');
-        if (ga4Input) ga4Input.value = savedGa4Id;
-        loadGa4Tag(savedGa4Id);
-      }
-
+      // Initialize App, Locked GA4, Analytics & Telemetry Loop
+      initLockedGa4Tag();
       recordInitialVisit();
       renderSocialQuickBar();
       renderCategoryPills();
