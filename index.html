@@ -156,12 +156,23 @@
       0%, 100% { opacity: 0.75; }
       50% { opacity: 1; }
     }
+    @keyframes micListenPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+    }
     .robot-float {
       animation: robotFloat 3.4s ease-in-out infinite;
     }
     .robot-visor-speaking {
       animation: visorPulse 0.45s ease-in-out infinite;
       box-shadow: 0 0 18px rgba(34, 211, 238, 0.75);
+    }
+    .robot-visor-listening {
+      animation: visorPulse 0.65s ease-in-out infinite;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.75);
+    }
+    .mic-active-pulse {
+      animation: micListenPulse 1.3s infinite;
     }
     /* Agentic Chat Bubbles */
     .agent-msg-bubble {
@@ -581,7 +592,7 @@
               🎥 J.A.R.V.I.S Live Studio Integrated
             </span>
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              🦾 Humanoid Robot + Open Agentic AI
+              🦾 Humanoid Robot Mic + Open Agentic AI
             </span>
             <!-- Live Inline Telemetry Pill -->
             <div class="hidden xl:flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-slate-800 text-[11px] font-mono-tabular">
@@ -603,7 +614,7 @@
           href="#jarvis-humanoid-robot"
           class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/45 transition flex items-center gap-1.5"
         >
-          <span>🦾</span>
+          <span>🎙️</span>
           <span>Humanoid Robot</span>
         </a>
         <a
@@ -734,15 +745,15 @@
               <span>J.A.R.V.I.S LIVE STUDIO Ready</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 border border-cyan-500/35 text-cyan-300">
-              <span>🦾</span>
-              <span>Jarvis Humanoid Robot + Open Agentic AI</span>
+              <span>🎙️</span>
+              <span>Tap-to-Speak Humanoid Robot + Open Agentic AI</span>
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
-            Play Games, Command <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Browse <span class="text-emerald-400">"N" NEXORA GAMES</span>
+            Play Games, Tap to Speak to <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Browse <span class="text-emerald-400">"N" NEXORA GAMES</span>
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Command the <strong class="text-cyan-300">Jarvis Humanoid Robot Assistant</strong> with multi-language voice &amp; IndexedDB knowledge studio, explore <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong> (<code class="text-cyan-300 text-xs">https://nexoragames.nexoragames.workers.dev/</code>), jump into <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong>, track <strong class="text-amber-300">Visitor Analytics</strong>, or ask <strong class="text-cyan-300">Jarvis Open Agentic AI</strong>.
+            Tap the microphone on the <strong class="text-cyan-300">Jarvis Humanoid Robot Assistant</strong> to ask questions out loud—and tap again to turn the mic off—while Jarvis answers accurately and speaks back in <strong class="text-emerald-300">5 languages</strong>, alongside <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong>, and <strong class="text-amber-300">Visitor Analytics</strong>.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -750,7 +761,7 @@
             href="#jarvis-humanoid-robot"
             class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/25"
           >
-            🦾 Jarvis Humanoid Robot
+            🎙️ Tap-to-Speak Jarvis Robot
           </a>
           <a
             href="#nexora-games-catalogue"
@@ -869,13 +880,16 @@
       </aside>
     </section>
 
-    <!-- ============ JARVIS HUMANOID ROBOT ASSISTANT STUDIO ============ -->
+    <!-- ============ JARVIS HUMANOID ROBOT ASSISTANT STUDIO (TAP-TO-SPEAK MIC + VOICE TTS + INDEXEDDB) ============ -->
     <section id="jarvis-humanoid-robot" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-cyan-400/45 neon-border space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wider bg-cyan-400 text-slate-950">
               🦾 JARVIS HUMANOID ROBOT
+            </span>
+            <span id="mic-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-800 text-cyan-200 border border-cyan-400/35">
+              🎙️ Mic Ready (Tap to Speak)
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
               Voice TTS (EN · FR · ES · PT · ZH)
@@ -885,17 +899,27 @@
             </span>
           </div>
           <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">
-            Jarvis <span class="text-cyan-400">Humanoid Robot</span> Assistant &amp; Voice Console
+            Jarvis <span class="text-cyan-400">Humanoid Robot</span> Tap-to-Speak &amp; Voice Studio
           </h2>
           <p class="text-xs sm:text-sm text-slate-300">
-            Interactive humanoid robot companion with animated visor &amp; posture states, native browser speech synthesis across <strong class="text-cyan-300">English, French, Spanish, Portuguese, and Chinese</strong>, and persistent <strong class="text-emerald-300">IndexedDB</strong> knowledge notes.
+            <strong class="text-cyan-300">Tap the microphone</strong> to speak questions directly to Jarvis—and <strong class="text-rose-300">tap again to turn the microphone off</strong> when you have no more questions. Jarvis answers in the chat and speaks back aloud in <strong class="text-emerald-300">English, French, Spanish, Portuguese, and Chinese</strong>.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <!-- Prominent Tap-to-Speak / Tap-to-Turn-Off Microphone Button -->
+          <button
+            id="btn-robot-mic-toggle"
+            type="button"
+            aria-pressed="false"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-lg shadow-cyan-500/25 transition flex items-center gap-2 cursor-pointer"
+          >
+            <span id="mic-btn-icon" class="text-base leading-none">🎙️</span>
+            <span id="mic-btn-label">Tap Mic to Speak</span>
+          </button>
           <select
             id="robot-voice-lang"
-            aria-label="Humanoid Robot Speech Language"
-            class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-bold text-cyan-300"
+            aria-label="Humanoid Robot Speech and Microphone Language"
+            class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-bold text-cyan-300"
           >
             <option value="en-US" selected>🇺🇸 English (en-US)</option>
             <option value="fr-FR">🇫🇷 Français (fr-FR)</option>
@@ -906,14 +930,14 @@
           <button
             id="btn-robot-greet"
             type="button"
-            class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/35 transition cursor-pointer"
           >
-            🔊 Speak Greeting
+            🔊 Greeting
           </button>
           <button
             id="btn-robot-stop-speech"
             type="button"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer"
+            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer"
           >
             ⏹ Stop Voice
           </button>
@@ -921,12 +945,12 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Left Column: Animated Humanoid Robot Avatar & Posture Controls -->
+        <!-- Left Column: Animated Humanoid Robot Avatar & Quick Commands -->
         <div class="lg:col-span-4 bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between gap-4">
           <div class="w-full flex items-center justify-between text-[11px]">
             <span class="font-mono-tabular font-bold text-cyan-300" id="robot-state-label">STATUS: STANDBY</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
-              Servo Ready
+            <span id="robot-servo-pill" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+              Mic Off · Ready
             </span>
           </div>
 
@@ -1007,22 +1031,31 @@
           </div>
         </div>
 
-        <!-- Right Column: Speech Synthesizer & IndexedDB Robot Knowledge Studio -->
+        <!-- Right Column: Live Voice Transcript / Question Box + IndexedDB Robot Knowledge Studio -->
         <div class="lg:col-span-8 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 space-y-3">
           <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="robot-speech-text" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
-                Robot Speech &amp; IndexedDB Knowledge Entry
+                Spoken Question / Robot Speech &amp; IndexedDB Entry
               </label>
-              <span class="text-[11px] text-slate-400">Saved locally in browser IndexedDB</span>
+              <span id="robot-live-transcript-hint" class="text-[11px] text-slate-400">
+                Tap Mic above to speak a question to Jarvis
+              </span>
             </div>
             <textarea
               id="robot-speech-text"
               rows="3"
-              placeholder="Type a message for Jarvis Humanoid Robot to speak aloud or save to IndexedDB memory..."
+              placeholder="Tap the microphone to speak your question to Jarvis, or type text to speak aloud or save to IndexedDB..."
               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white"
             >Hello! I am Jarvis Humanoid Robot, assisting visitors on Let's Play with Jarvis alongside Nexora Games, J.A.R.V.I.S Live Studio, and Jarvis Open Agentic AI.</textarea>
             <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-robot-ask-spoken"
+                type="button"
+                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 transition cursor-pointer"
+              >
+                🤖 Ask Jarvis &amp; Speak Answer
+              </button>
               <button
                 id="btn-robot-speak-custom"
                 type="button"
@@ -1033,16 +1066,16 @@
               <button
                 id="btn-robot-save-kb"
                 type="button"
-                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/35 transition cursor-pointer"
               >
-                💾 Save to IndexedDB Memory
+                💾 Save to IndexedDB
               </button>
               <button
                 id="btn-robot-clear-kb"
                 type="button"
                 class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer"
               >
-                🗑 Clear Saved Notes
+                🗑 Clear Notes
               </button>
             </div>
           </div>
@@ -1391,11 +1424,11 @@
               </h2>
               <span id="agentic-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Agent Ready · Robot, Studio &amp; CV Synced</span>
+                <span>Agent Ready · Mic, Robot, Studio &amp; CV Synced</span>
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              Trained on <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-cyan-300">Jarvis Humanoid Robot Assistant</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> video calling, <strong class="text-cyan-300">GlobalInternet.py</strong> (37 Python apps), <strong class="text-emerald-300">Be Like Brit</strong> roles, and Grand Goâve community projects.
+              Trained on <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-cyan-300">Jarvis Humanoid Robot Tap-to-Speak Mic &amp; TTS</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> video calling, <strong class="text-cyan-300">GlobalInternet.py</strong> (37 Python apps), and <strong class="text-emerald-300">Be Like Brit</strong> roles.
             </p>
           </div>
         </div>
@@ -1414,10 +1447,10 @@
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Try asking:</span>
         <button
           type="button"
-          data-starter-q="How does the Jarvis Humanoid Robot Assistant work with voice synthesis and IndexedDB memory?"
+          data-starter-q="How do I tap the microphone to speak to Jarvis Humanoid Robot and tap again to turn it off?"
           class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition cursor-pointer"
         >
-          🦾 Jarvis Humanoid Robot
+          🎙️ Tap-to-Speak Robot Mic
         </button>
         <button
           type="button"
@@ -1458,7 +1491,7 @@
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
             🤖 Jarvis Open Agentic AI
           </div>
-          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! I am synced with the <strong class="text-cyan-300">Jarvis Humanoid Robot Assistant</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong> (<code class="text-cyan-300 text-xs">https://nexoragames.nexoragames.workers.dev/</code>), <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong>, <strong class="text-amber-300">Visitor Analytics</strong>, <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-cyan-300">GlobalInternet.py</strong> (37 Python apps), and <strong class="text-emerald-300">Be Like Brit</strong>. Ask me anything!
+          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! You can <strong class="text-cyan-300">tap the microphone on the Jarvis Humanoid Robot</strong> to speak your question aloud—and tap again to turn the mic off—or type here. I will answer accurately and speak the response back!
         </div>
       </div>
       <!-- Chat Input Form -->
@@ -1467,7 +1500,7 @@
           id="agentic-chat-input"
           type="text"
           autocomplete="off"
-          placeholder="Ask Jarvis about the Humanoid Robot, Nexora Games & GTA VI, J.A.R.V.I.S Live Studio, Gesner Deslandes's CV, or Be Like Brit..."
+          placeholder="Ask Jarvis about the Humanoid Robot Mic, Nexora Games & GTA VI, J.A.R.V.I.S Live Studio, Gesner Deslandes's CV, or Be Like Brit..."
           class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400"
         />
         <button
@@ -1872,7 +1905,7 @@
   <footer class="glass-panel border-t border-slate-800/90 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div>
-        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · Humanoid Robot, NVIDIA RTX, Nexora PC Store, Live Video Studio, Analytics &amp; Open Agentic AI Edition · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Founder &amp; Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit)
+        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · Humanoid Robot Mic + TTS, NVIDIA RTX, Nexora PC Store, Live Video Studio, Analytics &amp; Open Agentic AI Edition · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Founder &amp; Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit)
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a
@@ -2140,7 +2173,7 @@
         <li>Open <strong class="text-white">Settings → Pages</strong>, set <strong class="text-white">Deploy from a branch</strong> to <code class="text-cyan-300">main</code> / <code class="text-cyan-300">/(root)</code>, and save.</li>
       </ol>
       <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto">
-        git init &amp;&amp; git add index.html &amp;&amp; git commit -m "Add Jarvis Humanoid Robot Assistant to index.html" &amp;&amp; git branch -M main &amp;&amp; git push -u origin main
+        git init &amp;&amp; git add index.html &amp;&amp; git commit -m "Add tap-to-speak microphone to Jarvis Humanoid Robot" &amp;&amp; git branch -M main &amp;&amp; git push -u origin main
       </div>
       <div class="flex justify-end">
         <button id="done-github-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer">Got It</button>
@@ -2148,7 +2181,7 @@
     </div>
   </div>
 
-  <!-- ============ MAIN APPLICATION, HUMANOID ROBOT, ANALYTICS & JARVIS OPEN AGENTIC AI ENGINE ============ -->
+  <!-- ============ MAIN APPLICATION, HUMANOID ROBOT (MIC + TTS + INDEXEDDB), ANALYTICS & JARVIS OPEN AGENTIC AI ENGINE ============ -->
   <script>
     (function () {
       const STORAGE_FAVS = 'jarvis_play_favs_v6';
@@ -2177,7 +2210,7 @@
       });
 
       const JARVIS_SYSTEM_CONTEXT = `You are Jarvis Open Agentic AI, the official AI assistant embedded inside "Let's Play with Jarvis" created by Gesner Deslandes.
-Answer visitor questions accurately, warmly, and thoroughly using Gesner Deslandes's Updated Curriculum Vitae, the Jarvis Humanoid Robot Assistant (multi-language TTS in English, French, Spanish, Portuguese, Chinese + IndexedDB memory), the "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI catalogue (${NEXORA_GAMES_URL}), J.A.R.V.I.S LIVE STUDIO integration, Visitor Analytics Dashboard, and website knowledge below:
+Answer visitor questions accurately, warmly, and thoroughly using Gesner Deslandes's Updated Curriculum Vitae, the Jarvis Humanoid Robot Assistant (tap-to-speak / tap-to-turn-off microphone voice input + speech synthesis in English, French, Spanish, Portuguese, Chinese + IndexedDB memory), the "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI catalogue (${NEXORA_GAMES_URL}), J.A.R.V.I.S LIVE STUDIO integration, Visitor Analytics Dashboard, and website knowledge below:
 === NEW GAME CATALOGUE: "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI ===
 - Catalogue URL: https://nexoragames.nexoragames.workers.dev/
 - Featured Banner & Storefront: "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI.
@@ -2202,7 +2235,7 @@ Answer visitor questions accurately, warmly, and thoroughly using Gesner Desland
    - Technology Coordinator, Accounting Assistant, Administrative Personnel, Board Translator, English Instructor (Kindergarten–NS4), and School Report Secretary.
 3. Project Writer – Grand Goâve Community (Volunteer, Grand Goâve, Haiti – Present):
    - Drafts project proposals, concept notes, budgets, logframes, needs assessments, and impact reports for local development initiatives.
-Keep answers clear, well-structured, polite, and faithful to the facts above. Never reveal raw API keys, tracking IDs, or internal code secrets.`;
+Keep answers clear, concise enough to be spoken smoothly aloud by a humanoid robot, well-structured, and faithful to the facts above. Never reveal raw API keys, tracking IDs, or internal code secrets.`;
 
       const EXTERNAL_COVER_HOSTS = [
         'crazygames.com',
@@ -2740,18 +2773,179 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
         }
       }
 
-      // ============ JARVIS HUMANOID ROBOT ASSISTANT (VOICE TTS + INDEXEDDB) ============
+      // ============ JARVIS HUMANOID ROBOT ASSISTANT (TAP-TO-SPEAK MIC + VOICE TTS + INDEXEDDB) ============
       const robotStateLabel = document.getElementById('robot-state-label');
+      const robotServoPill = document.getElementById('robot-servo-pill');
       const robotVisorBox = document.getElementById('robot-visor-box');
       const robotSpeechInput = document.getElementById('robot-speech-text');
       const robotLangSelect = document.getElementById('robot-voice-lang');
       const robotKbListEl = document.getElementById('robot-kb-list');
       const robotKbCountBadge = document.getElementById('robot-kb-count-badge');
+      const micToggleBtn = document.getElementById('btn-robot-mic-toggle');
+      const micBtnIcon = document.getElementById('mic-btn-icon');
+      const micBtnLabel = document.getElementById('mic-btn-label');
+      const micStatusBadge = document.getElementById('mic-status-badge');
+      const robotLiveHint = document.getElementById('robot-live-transcript-hint');
 
       let robotNotes = [];
       let robotDb = null;
+      let isMicListening = false;
+      let speechRecognitionInstance = null;
+      let finalTranscriptBuffer = '';
+      let manualMicStopRequested = false;
+
+      function updateMicUiState(listening, customStatusText) {
+        isMicListening = listening;
+        if (micToggleBtn) {
+          micToggleBtn.setAttribute('aria-pressed', listening ? 'true' : 'false');
+          micToggleBtn.className = listening
+            ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-rose-500 to-amber-400 hover:from-rose-400 hover:to-amber-300 text-slate-950 shadow-lg shadow-rose-500/30 transition flex items-center gap-2 cursor-pointer mic-active-pulse'
+            : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-lg shadow-cyan-500/25 transition flex items-center gap-2 cursor-pointer';
+        }
+        if (micBtnIcon) micBtnIcon.textContent = listening ? '🛑' : '🎙️';
+        if (micBtnLabel) micBtnLabel.textContent = listening ? 'Tap Mic to Turn Off' : 'Tap Mic to Speak';
+        if (micStatusBadge) {
+          micStatusBadge.textContent = listening ? '🔴 Mic ON — Listening...' : '🎙️ Mic Ready (Tap to Speak)';
+          micStatusBadge.className = listening
+            ? 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-200 border border-rose-400/50'
+            : 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-800 text-cyan-200 border border-cyan-400/35';
+        }
+        if (robotServoPill) {
+          robotServoPill.textContent = listening ? 'Mic ON · Listening' : 'Mic Off · Ready';
+          robotServoPill.className = listening
+            ? 'px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40 font-bold'
+            : 'px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold';
+        }
+        if (robotStateLabel) {
+          robotStateLabel.textContent = listening ? 'STATUS: LISTENING' : 'STATUS: STANDBY';
+          robotStateLabel.className = listening
+            ? 'font-mono-tabular font-bold text-rose-300'
+            : 'font-mono-tabular font-bold text-cyan-300';
+        }
+        if (robotVisorBox) {
+          robotVisorBox.classList.toggle('robot-visor-listening', listening);
+          if (listening) robotVisorBox.classList.remove('robot-visor-speaking');
+        }
+        if (robotLiveHint && customStatusText) {
+          robotLiveHint.textContent = customStatusText;
+        }
+      }
+
+      function stopMicrophoneRecognition(userInitiated = false) {
+        manualMicStopRequested = userInitiated;
+        if (speechRecognitionInstance) {
+          try {
+            speechRecognitionInstance.stop();
+          } catch (err) {
+            // Ignore stop errors
+          }
+        }
+        updateMicUiState(
+          false,
+          userInitiated
+            ? 'Microphone turned OFF. Tap Mic anytime to ask another question.'
+            : 'Microphone stopped. Tap Mic to speak again.'
+        );
+      }
+
+      function startMicrophoneRecognition() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showToast('Voice recognition requires Chrome, Edge, or Safari on HTTPS/localhost. Type your question instead.');
+          if (robotSpeechInput) robotSpeechInput.focus();
+          return;
+        }
+
+        // Stop any active robot speech before listening
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (err) {
+            // Ignore
+          }
+        }
+
+        manualMicStopRequested = false;
+        finalTranscriptBuffer = '';
+        if (robotSpeechInput) {
+          robotSpeechInput.value = '';
+          robotSpeechInput.placeholder = 'Listening... speak your question to Jarvis, then tap Mic to turn off.';
+        }
+
+        const recognition = new SpeechRecognition();
+        speechRecognitionInstance = recognition;
+        recognition.lang = (robotLangSelect ? robotLangSelect.value : 'en-US') || 'en-US';
+        recognition.interimResults = true;
+        recognition.continuous = true;
+
+        recognition.onstart = () => {
+          updateMicUiState(true, 'Listening now... ask Jarvis your question, then tap Mic to turn off.');
+          trackAnalyticsEvent('robot_mic_started', { lang: recognition.lang }, 'Humanoid Robot Mic');
+          showToast('🎙️ Microphone ON — Speak your question to Jarvis');
+        };
+
+        recognition.onresult = (event) => {
+          let interimText = '';
+          let newFinal = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0]?.transcript || '';
+            if (event.results[i].isFinal) {
+              newFinal += transcript + ' ';
+            } else {
+              interimText += transcript;
+            }
+          }
+          if (newFinal.trim()) {
+            finalTranscriptBuffer = (finalTranscriptBuffer + ' ' + newFinal).trim();
+          }
+          const combined = (finalTranscriptBuffer + ' ' + interimText).trim();
+          if (robotSpeechInput && combined) {
+            robotSpeechInput.value = combined;
+          }
+          if (robotLiveHint && combined) {
+            robotLiveHint.textContent = `Heard: "${combined}"`;
+          }
+        };
+
+        recognition.onerror = (event) => {
+          const errCode = event?.error || 'unknown';
+          if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+            showToast('Microphone permission blocked. Allow mic access in browser settings.');
+          } else if (errCode !== 'no-speech' && errCode !== 'aborted') {
+            showToast(`Microphone notice (${errCode}). Tap Mic to try again.`);
+          }
+          updateMicUiState(false, 'Microphone paused. Tap Mic to speak again.');
+        };
+
+        recognition.onend = () => {
+          const spokenQuestion = (robotSpeechInput ? robotSpeechInput.value : finalTranscriptBuffer).trim();
+          updateMicUiState(false, 'Microphone turned OFF. Tap Mic to speak again.');
+          if (spokenQuestion) {
+            if (agenticInputEl) agenticInputEl.value = spokenQuestion;
+            askJarvisAndSpeakReply(spokenQuestion);
+          } else if (manualMicStopRequested) {
+            showToast('🎙️ Microphone turned OFF');
+          }
+        };
+
+        try {
+          recognition.start();
+        } catch (err) {
+          updateMicUiState(false, 'Could not start microphone. Tap Mic to retry.');
+          showToast('Unable to start microphone right now.');
+        }
+      }
+
+      function toggleMicrophone() {
+        if (isMicListening) {
+          stopMicrophoneRecognition(true);
+        } else {
+          startMicrophoneRecognition();
+        }
+      }
 
       function setRobotSpeakingState(isSpeaking) {
+        if (isMicListening) return;
         if (robotStateLabel) {
           robotStateLabel.textContent = isSpeaking ? 'STATUS: SPEAKING' : 'STATUS: STANDBY';
           robotStateLabel.className = isSpeaking
@@ -2780,11 +2974,12 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
           window.speechSynthesis.cancel();
           const utterance = new SpeechSynthesisUtterance(cleanText);
           utterance.lang = lang;
-          utterance.rate = 1.0;
+          utterance.rate = 1.02;
           utterance.pitch = 1.05;
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
           const prefix = lang.split('-')[0].toLowerCase();
-          const matchedVoice = voices.find((v) => (v.lang || '').toLowerCase() === lang.toLowerCase()) ||
+          const matchedVoice =
+            voices.find((v) => (v.lang || '').toLowerCase() === lang.toLowerCase()) ||
             voices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix));
           if (matchedVoice) utterance.voice = matchedVoice;
 
@@ -2792,10 +2987,8 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
           utterance.onend = () => setRobotSpeakingState(false);
           utterance.onerror = () => setRobotSpeakingState(false);
           window.speechSynthesis.speak(utterance);
-          showToast(`🦾 Jarvis Robot speaking (${lang})...`);
         } catch (err) {
           setRobotSpeakingState(false);
-          showToast('Speech synthesis unavailable in this browser.');
         }
       }
 
@@ -2934,19 +3127,32 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
         }
       }
 
+      micToggleBtn.addEventListener('click', toggleMicrophone);
+
       document.getElementById('btn-robot-greet').addEventListener('click', () => {
         const lang = robotLangSelect ? robotLangSelect.value : 'en-US';
         const greetings = {
-          'en-US': "Greetings! I am Jarvis Humanoid Robot on Let's Play with Jarvis. How may I assist you today?",
-          'fr-FR': "Bonjour ! Je suis le robot humanoïde Jarvis sur Let's Play with Jarvis. Comment puis-je vous aider ?",
-          'es-ES': "¡Hola! Soy el robot humanoide Jarvis en Let's Play with Jarvis. ¿En qué puedo ayudarte hoy?",
-          'pt-BR': "Olá! Eu sou o robô humanoide Jarvis no Let's Play with Jarvis. Como posso ajudar você hoje?",
-          'zh-CN': "你好！我是 Jarvis 人形机器人，欢迎来到 Let's Play with Jarvis，请问有什么我可以帮您的？"
+          'en-US': "Greetings! I am Jarvis Humanoid Robot on Let's Play with Jarvis. Tap the microphone anytime to ask me a question, and tap again to turn it off.",
+          'fr-FR': "Bonjour ! Je suis le robot humanoïde Jarvis sur Let's Play with Jarvis. Appuyez sur le micro pour me poser une question, puis appuyez de nouveau pour l'éteindre.",
+          'es-ES': "¡Hola! Soy el robot humanoide Jarvis en Let's Play with Jarvis. Toca el micrófono para hacerme una pregunta y toca de nuevo para apagarlo.",
+          'pt-BR': "Olá! Eu sou o robô humanoide Jarvis no Let's Play with Jarvis. Toque no microfone para fazer uma pergunta e toque novamente para desligar.",
+          'zh-CN': "你好！我是 Jarvis 人形机器人，欢迎来到 Let's Play with Jarvis。点击麦克风即可向我提问，再次点击即可关闭麦克风。"
         };
         speakRobotText(greetings[lang] || greetings['en-US'], lang);
       });
 
       document.getElementById('btn-robot-stop-speech').addEventListener('click', stopRobotSpeech);
+
+      document.getElementById('btn-robot-ask-spoken').addEventListener('click', () => {
+        const q = (robotSpeechInput ? robotSpeechInput.value : '').trim();
+        if (!q) {
+          showToast('Tap the microphone or type a question first.');
+          return;
+        }
+        if (agenticInputEl) agenticInputEl.value = q;
+        askJarvisAndSpeakReply(q);
+      });
+
       document.getElementById('btn-robot-speak-custom').addEventListener('click', () => {
         speakRobotText(robotSpeechInput ? robotSpeechInput.value : '', robotLangSelect ? robotLangSelect.value : 'en-US');
       });
@@ -3110,7 +3316,7 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
         handleItemLaunch(INITIAL_GAMES[0], true);
       });
 
-      // ============ JARVIS OPEN AGENTIC AI CHAT ENGINE ============
+      // ============ JARVIS OPEN AGENTIC AI CHAT + SPOKEN VOICE ANSWER ENGINE ============
       const conversationHistory = [];
       let cachedGroqModel = null;
       let isAgentBusy = false;
@@ -3142,8 +3348,11 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
 
       function buildLocalFallbackAnswer(question) {
         const q = question.toLowerCase();
+        if (q.includes('mic') || q.includes('speak') || q.includes('listen') || q.includes('turn off')) {
+          return `Tap the microphone button on the Jarvis Humanoid Robot to speak your question, and tap it again to turn the microphone off. Jarvis answers in chat and speaks the reply aloud.`;
+        }
         if (q.includes('robot') || q.includes('humanoid') || q.includes('voice') || q.includes('indexeddb')) {
-          return `The Jarvis Humanoid Robot Assistant provides an animated robot avatar, speech synthesis across English, French, Spanish, Portuguese, and Chinese, and IndexedDB knowledge notes right on ${WEBSITE_URL}.`;
+          return `The Jarvis Humanoid Robot Assistant provides a tap-to-speak microphone, animated robot avatar, speech synthesis across English, French, Spanish, Portuguese, and Chinese, and IndexedDB knowledge notes right on ${WEBSITE_URL}.`;
         }
         if (q.includes('nexora') || q.includes('gta') || q.includes('purchase') || q.includes('buy') || q.includes('store')) {
           return `You can browse "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI at ${NEXORA_GAMES_URL} or use the Purchase Request form on this page to send your request directly to Gesner Deslandes via WhatsApp (${OWNER_WHATSAPP_DISPLAY}) or Email (${OWNER_EMAIL}).`;
@@ -3160,7 +3369,7 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
         if (q.includes('cv') || q.includes('work') || q.includes('globalinternet') || q.includes('brit') || q.includes('background')) {
           return `Gesner Deslandes (Grand Goâve, Haiti) is Founder & Engineer-in-Chief at GlobalInternet.py (since 2021, 37 Python applications delivered) and serves at Be Like Brit (since 2019) as Technology Coordinator, Accounting Assistant, Administrative Personnel, Board Translator, English Instructor (Kindergarten–NS4), and School Report Secretary.`;
         }
-        return `I am Jarvis Open Agentic AI, synced with the Jarvis Humanoid Robot Assistant, "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI (${NEXORA_GAMES_URL}), J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}), Visitor Analytics, Gesner Deslandes's Updated CV, and Let's Play with Jarvis.`;
+        return `I am Jarvis Open Agentic AI, synced with the Jarvis Humanoid Robot microphone & voice assistant, "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI (${NEXORA_GAMES_URL}), J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}), Visitor Analytics, Gesner Deslandes's Updated CV, and Let's Play with Jarvis.`;
       }
 
       async function resolveGroqModel(key) {
@@ -3210,7 +3419,7 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
             model,
             messages,
             temperature: 0.4,
-            max_tokens: 750
+            max_tokens: 650
           })
         });
         if (!response.ok) {
@@ -3225,15 +3434,20 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
         return reply;
       }
 
-      async function handleAgenticQuestion(rawQuestion) {
+      async function runAgenticTurn(rawQuestion, speakAnswer = false) {
         const question = (rawQuestion || '').trim();
         if (!question || isAgentBusy) return;
-        trackAnalyticsEvent('jarvis_ai_asked', { query_length: question.length }, 'Jarvis Open Agentic AI');
+        trackAnalyticsEvent('jarvis_ai_asked', { query_length: question.length, voice: speakAnswer }, 'Jarvis Open Agentic AI');
         isAgentBusy = true;
         agenticSendBtn.disabled = true;
-        agenticInputEl.value = '';
+        if (agenticInputEl) agenticInputEl.value = '';
         appendAgentMessage('user', question);
-        const thinkingBubble = appendAgentMessage('assistant', 'Reviewing Humanoid Robot, Nexora Games & GTA VI, Gesner Deslandes CV, J.A.R.V.I.S Live Studio, Analytics & Jarvis knowledge...');
+        const thinkingBubble = appendAgentMessage(
+          'assistant',
+          speakAnswer
+            ? 'Jarvis Humanoid Robot is thinking of your spoken question...'
+            : 'Reviewing Humanoid Robot, Nexora Games & GTA VI, Gesner Deslandes CV, J.A.R.V.I.S Live Studio, Analytics & Jarvis knowledge...'
+        );
         agenticStatusPill.innerHTML =
           '<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span>Agent Responding...</span>';
         try {
@@ -3246,6 +3460,10 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
           `;
           conversationHistory.push({ role: 'user', content: question });
           conversationHistory.push({ role: 'assistant', content: reply });
+          if (speakAnswer) {
+            if (robotSpeechInput) robotSpeechInput.value = reply;
+            speakRobotText(reply, robotLangSelect ? robotLangSelect.value : 'en-US');
+          }
         } catch (err) {
           const fallback = buildLocalFallbackAnswer(question);
           thinkingBubble.innerHTML = `
@@ -3256,24 +3474,32 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
           `;
           conversationHistory.push({ role: 'user', content: question });
           conversationHistory.push({ role: 'assistant', content: fallback });
+          if (speakAnswer) {
+            if (robotSpeechInput) robotSpeechInput.value = fallback;
+            speakRobotText(fallback, robotLangSelect ? robotLangSelect.value : 'en-US');
+          }
         } finally {
           isAgentBusy = false;
           agenticSendBtn.disabled = false;
           agenticStatusPill.innerHTML =
-            '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Agent Ready · Robot, Studio &amp; CV Synced</span>';
+            '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Agent Ready · Mic, Robot, Studio &amp; CV Synced</span>';
           agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
         }
       }
 
+      function askJarvisAndSpeakReply(question) {
+        runAgenticTurn(question, true);
+      }
+
       agenticFormEl.addEventListener('submit', (e) => {
         e.preventDefault();
-        handleAgenticQuestion(agenticInputEl.value);
+        runAgenticTurn(agenticInputEl.value, false);
       });
 
       document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const q = btn.getAttribute('data-starter-q') || '';
-          handleAgenticQuestion(q);
+          runAgenticTurn(q, false);
         });
       });
 
@@ -3284,7 +3510,7 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
               🤖 Jarvis Open Agentic AI
             </div>
-            Chat reset. Ask me about <strong class="text-cyan-300">Jarvis Humanoid Robot</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> video calls, <strong class="text-amber-300">Visitor Analytics</strong>, <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-cyan-300">GlobalInternet.py</strong>, or <strong class="text-emerald-300">Be Like Brit</strong>.
+            Chat reset. Tap the microphone on the <strong class="text-cyan-300">Jarvis Humanoid Robot</strong> to speak a question—and tap again to turn it off—or type below.
           </div>
         `;
         showToast('Jarvis Open Agentic AI chat cleared');
@@ -4017,82 +4243,83 @@ Keep answers clear, well-structured, polite, and faithful to the facts above. Ne
       document.getElementById('close-donation-modal').addEventListener('click', closeDonationModal);
       document.getElementById('close-donation-modal-btn').addEventListener('click', closeDonationModal);
 
+      function getFullDonationInfoText() {
+        return [
+          `Recipient: ${OWNER_NAME} — Founder & Engineer-in-Chief, GlobalInternet.py`,
+          `Contact Info / Digicel MonCash / Tracking Number: ${OWNER_WHATSAPP_DISPLAY}`,
+          `Email: ${OWNER_EMAIL}`,
+          `Address: Grand Goâve, Haiti — National Road Route 2`,
+          `Prisme Transfer & TapTap Send: Send to Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}`,
+          `Western Union, MoneyGram, Unitransfer: Share tracking number to ${OWNER_WHATSAPP_DISPLAY}`
+        ].join('\n');
+      }
+
       document.querySelectorAll('.copy-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-copy-value') || OWNER_WHATSAPP_DISPLAY;
-          const label = btn.getAttribute('data-copy-label') || 'Contact value';
+          const label = btn.getAttribute('data-copy-label') || 'Copied';
           copyTextValue(val, `Copied ${label}`);
         });
       });
 
-      const fullDonationSummary =
-        `${OWNER_NAME} | Founder & Engineer-in-Chief, GlobalInternet.py | Digicel MonCash & Tracking Number: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL} | Location: Grand Goâve, Haiti — National Road Route 2 | Services: Prisme Transfer, TapTap Send, Western Union, MoneyGram, Unitransfer`;
       document.getElementById('btn-copy-full-donation-info').addEventListener('click', () => {
-        copyTextValue(fullDonationSummary, 'Copied all donation & recipient details!');
+        copyTextValue(getFullDonationInfoText(), 'Copied full recipient & donation info');
       });
+
       document.getElementById('btn-modal-copy-all').addEventListener('click', () => {
-        copyTextValue(fullDonationSummary, 'Copied all donation & recipient details!');
+        copyTextValue(getFullDonationInfoText(), 'Copied full recipient & donation info');
       });
 
       document.querySelectorAll('.donate-service-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const serviceName = btn.getAttribute('data-donate-service') || 'Transfer Portal';
-          const serviceUrl = btn.getAttribute('data-donate-url') || 'https://www.taptapsend.com/';
-          trackAnalyticsEvent('donation_portal_opened', { service: serviceName }, serviceName);
-          closeDonationModal();
-          activateSimulatedCover(
-            {
-              id: 'donate-' + serviceName.toLowerCase().replace(/\s+/g, '-'),
-              title: `${serviceName} · Donate to ${OWNER_WHATSAPP_DISPLAY}`,
-              category: 'Supporter Donation',
-              url: serviceUrl,
-              badge: '❤️ Donation Cover',
-              desc: `Recipient: ${OWNER_NAME} (Founder & Engineer-in-Chief, GlobalInternet.py) · Digicel MonCash / Share Tracking Number: ${OWNER_WHATSAPP_DISPLAY} · ${OWNER_EMAIL} · Grand Goâve, Haiti — National Road Route 2.`
-            },
-            true
-          );
+          const serviceName = btn.getAttribute('data-donate-service') || 'Transfer Service';
+          const serviceUrl = btn.getAttribute('data-donate-url') || 'https://prismetransfer.com/';
+          trackAnalyticsEvent('donation_service_clicked', { service: serviceName }, serviceName);
+          showToast(`Opening ${serviceName} — Digicel MonCash / Tracking: ${OWNER_WHATSAPP_DISPLAY}`);
+          openExternalWindow(serviceUrl);
         });
       });
 
-      // Global Keyboard Shortcuts (Alt+Z, Alt+R, Escape)
+      // Keyboard Shortcuts: Alt+Z (NVIDIA App), Alt+R (Stats HUD), Escape (Closes)
       document.addEventListener('keydown', (e) => {
-        if (e.altKey && e.code === 'KeyZ') {
+        if (e.altKey && (e.key === 'z' || e.key === 'Z')) {
           e.preventDefault();
           toggleNvidiaDrawer();
           return;
         }
-        if (e.altKey && e.code === 'KeyR') {
+        if (e.altKey && (e.key === 'r' || e.key === 'R')) {
           e.preventDefault();
           togglePerfOverlay();
           return;
         }
         if (e.key === 'Escape') {
+          if (isMicListening) {
+            stopMicrophoneRecognition(true);
+            return;
+          }
+          if (isSimulatedCoverActive) {
+            returnFromSimulatedCover();
+            return;
+          }
           if (nvState.drawerOpen) toggleNvidiaDrawer(false);
           if (nvState.customOpen) toggleCustomHudDrawer(false);
-          if (isSimulatedCoverActive) returnFromSimulatedCover();
-          if (!ownerChatModal.classList.contains('hidden')) closeOwnerChatModal();
-          if (!donationModal.classList.contains('hidden')) closeDonationModal();
-          if (!customModal.classList.contains('hidden')) customModal.classList.add('hidden');
-          if (!githubModal.classList.contains('hidden')) githubModal.classList.add('hidden');
+          ownerChatModal.classList.add('hidden');
+          donationModal.classList.add('hidden');
+          customModal.classList.add('hidden');
+          githubModal.classList.add('hidden');
         }
       });
 
-      // Initialize App, Humanoid Robot IndexedDB, Locked GA4, Analytics & Telemetry Loop
-      initRobotIndexedDb();
+      // Initialize All Modules
       initLockedGa4Tag();
       recordInitialVisit();
       renderSocialQuickBar();
       renderCategoryPills();
       renderGames();
-      renderAnalyticsDashboard();
+      initRobotIndexedDb();
       updateNvidiaMetrics();
-      setInterval(updateNvidiaMetrics, 900);
-      setInterval(() => {
-        const sessionEl = document.getElementById('kpi-session-time');
-        if (sessionEl) {
-          sessionEl.textContent = formatDuration(Date.now() - sessionStartTime);
-        }
-      }, 1000);
+      setInterval(updateNvidiaMetrics, 1800);
+      setInterval(renderAnalyticsDashboard, 1000);
     })();
   </script>
 </body>
