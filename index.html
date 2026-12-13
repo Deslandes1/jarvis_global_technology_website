@@ -760,7 +760,7 @@
             Play Games, Speak Hands-Free with <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Buy Services via <span class="text-emerald-400">GlobalInternet.py</span>
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Powered by the backstage Groq API key for both <strong class="text-cyan-300">Jarvis Humanoid Robot Hands-Free Multilingual Studio</strong> and <strong class="text-emerald-300">Jarvis Open Agentic AI Assistant</strong>, visitors and Jarvis listen, respond, and learn from each other across <strong class="text-cyan-300">English, French, Spanish, Portuguese, or Chinese</strong>. Upload any photo or media file (such as a portrait, yourself, or a school homework notebook), ask Jarvis to create a <strong class="text-amber-300">birthday wish image</strong> or a <strong class="text-sky-300">30-second online business ad video</strong>, buy online services via MonCash <strong class="text-cyan-300 font-mono">(509)-47385663</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
+            Powered by the backstage Groq API key with separate execution pipelines for <strong class="text-cyan-300">Jarvis Humanoid Robot Hands-Free Multilingual Studio</strong> and <strong class="text-emerald-300">Jarvis Open Agentic AI Assistant</strong>, so both run live without cross-interference across <strong class="text-cyan-300">English, French, Spanish, Portuguese, or Chinese</strong>. Upload any photo or media file (such as a portrait, yourself, or a school homework notebook), ask Jarvis to create a <strong class="text-amber-300">birthday wish image</strong> or a <strong class="text-sky-300">30-second online business ad video</strong>, buy online services via MonCash <strong class="text-cyan-300 font-mono">(509)-47385663</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -1230,7 +1230,7 @@
           <!-- Saved Mutual Learning IndexedDB Notes List -->
           <div class="space-y-2 border-t border-slate-800/90 pt-3">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-300">Shared Mutual Learning Notes (IndexedDB · Synced with Jarvis AI)</span>
+              <span class="font-bold text-slate-300">Humanoid Robot Voice &amp; Media Notes (IndexedDB · Robot Studio Only)</span>
               <span class="text-[11px] text-cyan-300">Click any note to speak in its language</span>
             </div>
             <div id="robot-kb-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1 text-xs">
@@ -1600,11 +1600,11 @@
               </h2>
               <span id="agentic-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Groq Backstage Key Active · Mutual Learning, Hands-Free Multi-Lang Voice, Media Vision &amp; CV Synced</span>
+                <span>Groq Backstage Key Active · Independent Agentic AI Live</span>
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              Powered by the backstage Groq API key so both <strong class="text-cyan-300">Jarvis Humanoid Robot Hands-Free Multilingual Studio</strong> and <strong class="text-emerald-300">Jarvis Open Agentic AI Assistant</strong> interact intelligently with users, listen, respond, and learn from every exchange alongside <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-amber-300">Online Services Checkout</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong>, and <strong class="text-cyan-300">GlobalInternet.py</strong>.
+              Powered by the backstage Groq API key as an independent conversational agentic AI assistant—separate from the Hands-Free Humanoid Robot Studio—working alongside <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-amber-300">Online Services Checkout</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong>, and <strong class="text-cyan-300">GlobalInternet.py</strong>.
             </p>
           </div>
         </div>
@@ -2377,7 +2377,8 @@
       const STORAGE_CUSTOM = 'jarvis_play_custom_v7';
       const STORAGE_ANALYTICS = 'jarvis_visitor_analytics_v1';
       const STORAGE_VISITOR_ID = 'jarvis_unique_visitor_id_v1';
-      const STORAGE_MUTUAL_LEARNED = 'jarvis_mutual_learning_v1';
+      const STORAGE_ROBOT_LEARNING = 'jarvis_robot_learning_v1';
+      const STORAGE_AGENTIC_LEARNING = 'jarvis_agentic_learning_v1';
       const OWNER_NAME = 'Gesner Deslandes';
       const OWNER_WHATSAPP_RAW = '50947385663';
       const OWNER_WHATSAPP_DISPLAY = '(509)-47385663';
@@ -2921,45 +2922,50 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
         return `${JARVIS_LIVE_STUDIO_BASE_URL}?room=${encodeURIComponent(cleaned)}`;
       }
 
-      // ============ MUTUAL LEARNING MEMORY ENGINE (SHARED BETWEEN HUMANOID ROBOT & AGENTIC AI) ============
-      let mutualLearnedFacts = safeReadJson(STORAGE_MUTUAL_LEARNED, []);
-      if (!Array.isArray(mutualLearnedFacts)) mutualLearnedFacts = [];
+      // ============ SEPARATED LEARNING MEMORY ENGINES ============
+      // 1) Jarvis Humanoid Robot Hands-Free Multilingual Studio Memory
+      let robotLearnedFacts = safeReadJson(STORAGE_ROBOT_LEARNING, []);
+      if (!Array.isArray(robotLearnedFacts)) robotLearnedFacts = [];
 
-      function recordMutualExchangeLearning(userMessage, assistantReply, langCode) {
+      // 2) Jarvis Open Agentic AI Assistant Memory
+      let agenticLearnedFacts = safeReadJson(STORAGE_AGENTIC_LEARNING, []);
+      if (!Array.isArray(agenticLearnedFacts)) agenticLearnedFacts = [];
+
+      function recordModuleLearning(targetArray, storageKey, userMessage, assistantReply, langCode) {
         const cleanUser = (userMessage || '').trim();
         const cleanAssistant = (assistantReply || '').trim();
         if (!cleanUser) return;
-
-        const lower = cleanUser.toLowerCase();
-        const isExplicitFactOrPreference =
-          /\b(my name is|i am|i'm|i like|i love|i prefer|i study|i work|remember that|keep in mind|note that|actually|correction|my business|my store|my friend|my birthday)\b/i.test(lower) ||
-          cleanUser.length >= 14;
-
-        if (isExplicitFactOrPreference) {
-          const summary = `User shared (${langCode || 'en-US'}): "${cleanUser.slice(0, 140)}"${cleanAssistant ? ` -> Jarvis responded & adapted: "${cleanAssistant.slice(0, 110)}"` : ''}`;
-          const exists = mutualLearnedFacts.some((item) => item.user === cleanUser);
-          if (!exists) {
-            mutualLearnedFacts.unshift({
-              id: Date.now() + Math.random(),
-              user: cleanUser.slice(0, 180),
-              assistant: cleanAssistant.slice(0, 180),
-              summary,
-              lang: langCode || 'en-US',
-              ts: Date.now()
-            });
-            mutualLearnedFacts = mutualLearnedFacts.slice(0, 24);
-            safeWriteJson(STORAGE_MUTUAL_LEARNED, mutualLearnedFacts);
-          }
+        const summary = `(${langCode || 'en-US'}) User: "${cleanUser.slice(0, 140)}"${cleanAssistant ? ` | Reply: "${cleanAssistant.slice(0, 120)}"` : ''}`;
+        const exists = targetArray.some((item) => item.user === cleanUser);
+        if (!exists) {
+          targetArray.unshift({
+            id: Date.now() + Math.random(),
+            user: cleanUser.slice(0, 180),
+            assistant: cleanAssistant.slice(0, 180),
+            summary,
+            lang: langCode || 'en-US',
+            ts: Date.now()
+          });
+          if (targetArray.length > 24) targetArray.length = 24;
+          safeWriteJson(storageKey, targetArray);
         }
       }
 
-      function buildDynamicSystemPrompt() {
-        if (!mutualLearnedFacts.length) return BASE_JARVIS_SYSTEM_CONTEXT;
-        const learnedBlock = mutualLearnedFacts
-          .slice(0, 12)
-          .map((f, idx) => `${idx + 1}. ${f.summary}`)
-          .join('\n');
-        return `${BASE_JARVIS_SYSTEM_CONTEXT}\n=== SHARED MUTUAL LEARNING MEMORY FROM THIS & PAST CONVERSATIONS ===\n${learnedBlock}`;
+      function buildRobotSystemPrompt() {
+        const base = `You are the voice & vision engine of **Jarvis Humanoid Robot Hands-Free Multilingual Studio** inside "Let's Play with Jarvis".
+Operate strictly as the hands-free voice/vision robot studio (listening via microphone, speaking natively in the selected language, handling "Stop" interrupts, inspecting uploaded photos/media/homework, and supporting birthday pictures & 30s business ads). Do NOT speak as or reference the separate Open Agentic AI chat widget.
+Answer directly and naturally in the target language.`;
+        if (!robotLearnedFacts.length) return base;
+        const mem = robotLearnedFacts.slice(0, 10).map((f, i) => `${i + 1}. ${f.summary}`).join('\n');
+        return `${base}\n=== ROBOT STUDIO LEARNED NOTES ===\n${mem}`;
+      }
+
+      function buildAgenticSystemPrompt() {
+        const base = `${BASE_JARVIS_SYSTEM_CONTEXT}
+Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversational agentic AI assistant). Do NOT speak as or claim to be the Hands-Free Humanoid Robot Studio.`;
+        if (!agenticLearnedFacts.length) return base;
+        const mem = agenticLearnedFacts.slice(0, 12).map((f, i) => `${i + 1}. ${f.summary}`).join('\n');
+        return `${base}\n=== AGENTIC AI LEARNED CONTEXT ===\n${mem}`;
       }
 
       // ============ VISITOR ANALYTICS ENGINE ============
@@ -3427,7 +3433,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
               }
               stopMicrophoneRecognition(false);
               if (agenticInputEl) agenticInputEl.value = spokenQuestion;
-              askJarvisAndSpeakReply(spokenQuestion, cfg.code);
+              runRobotStudioVoiceTurn(spokenQuestion, cfg.code);
             }, delayMs);
           }
         };
@@ -3454,7 +3460,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
             clearSilenceSubmitTimer();
             updateMicUiState(false, 'Answering your question...');
             if (agenticInputEl) agenticInputEl.value = pendingQuestion;
-            askJarvisAndSpeakReply(pendingQuestion, cfg.code);
+            runRobotStudioVoiceTurn(pendingQuestion, cfg.code);
             return;
           }
           if (isRobotSpeaking || handsFreeLoopEnabled) {
@@ -3688,7 +3694,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
         const promptText = robotSpeechInput && robotSpeechInput.value.trim()
           ? robotSpeechInput.value.trim()
           : `Inspect the uploaded file "${uploadedMediaContext.name}" (${uploadedMediaContext.imageStats || uploadedMediaContext.type}), respond directly to what I asked or uploaded, and help me with any follow-up question or homework.`;
-        runAgenticTurn(promptText, true, robotLangSelect ? robotLangSelect.value : 'en-US');
+        runRobotStudioVoiceTurn(promptText, robotLangSelect ? robotLangSelect.value : 'en-US');
       });
 
       // ============ HAPPY BIRTHDAY PICTURE & 30-SECOND ONLINE BUSINESS AD VIDEO CREATOR ============
@@ -3973,7 +3979,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
           return;
         }
         const entry = { text: cleanText, lang: lang || 'en-US', createdAt: Date.now() };
-        recordMutualExchangeLearning(cleanText, '', lang || 'en-US');
+        recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, cleanText, '', lang || 'en-US');
         if (!robotDb) {
           robotNotes.unshift({ ...entry, id: Date.now() });
           safeWriteJson('jarvis_robot_notes_fallback_v1', robotNotes);
@@ -3994,8 +4000,8 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
       }
 
       function clearRobotNotesInDb() {
-        mutualLearnedFacts = [];
-        safeWriteJson(STORAGE_MUTUAL_LEARNED, []);
+        robotLearnedFacts = [];
+        safeWriteJson(STORAGE_ROBOT_LEARNING, []);
         if (!robotDb) {
           robotNotes = [];
           safeWriteJson('jarvis_robot_notes_fallback_v1', []);
@@ -4059,10 +4065,14 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
           showToast('Enter text to speak.');
           return;
         }
-        generateNativeReply(rawText, langCode, true).then((nativeText) => {
-          if (robotSpeechInput) robotSpeechInput.value = nativeText;
-          speakRobotText(nativeText, langCode);
-        });
+        queryGroqChat(buildRobotSystemPrompt(), robotVoiceHistory.slice(-4), `${rawText}\n\n[Respond in ${getLangConfig(langCode).label} for spoken humanoid robot TTS.]`, 320)
+          .then((nativeText) => {
+            if (robotSpeechInput) robotSpeechInput.value = nativeText;
+            speakRobotText(nativeText, langCode);
+          })
+          .catch(() => {
+            speakRobotText(rawText, langCode);
+          });
       });
 
       document.getElementById('btn-robot-save-kb').addEventListener('click', () => {
@@ -4366,106 +4376,90 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
         return div;
       }
 
-      function buildLocalAgenticFallback(userPrompt, langCode = 'en-US') {
-        const cfg = getLangConfig(langCode);
-        const q = (userPrompt || '').toLowerCase();
+      const robotVoiceHistory = [];
+      let isRobotBusy = false;
 
-        if (uploadedMediaContext && /\b(photo|picture|image|who|what|homework|school|math|solve|explain|look|see|uploaded)\b/i.test(q)) {
-          const mediaInfo = `uploaded file "${uploadedMediaContext.name}" (${uploadedMediaContext.imageStats || uploadedMediaContext.type})`;
-          if (cfg.prefix === 'fr') {
-            return `J'ai examiné ${mediaInfo}. Posez votre question précise ou indiquez ce que vous voulez vérifier ou résoudre (par exemple une question de devoirs ou une description d'image), et nous continuerons ensemble.`;
-          }
-          if (cfg.prefix === 'es') {
-            return `Revisé ${mediaInfo}. Haz tu pregunta específica o indica qué deseas analizar o resolver (como una tarea escolar o detalles de la imagen) y seguimos conversando.`;
-          }
-          if (cfg.prefix === 'pt') {
-            return `Analisei ${mediaInfo}. Faça sua pergunta específica ou diga o que você quer analisar ou resolver (como lição de casa ou detalhes da imagem) para continuarmos.`;
-          }
-          if (cfg.prefix === 'zh') {
-            return `我已查看你上传的${mediaInfo}。请提出具体问题或说明需要分析、识别或辅导的作业内容，我们可以继续交流并互相学习。`;
-          }
-          return `I inspected your ${mediaInfo}. Ask your specific question or tell me what you want to check, explain, or solve (such as homework or details in the photo) and we can keep learning together.`;
+      async function queryGroqChat(systemPrompt, historySlice, userPayload, maxTokens = 450) {
+        const apiKey = (_jarvisBackstageConfig.getGroqApiKey() || '').trim();
+        if (!apiKey) {
+          throw new Error('Groq API key is missing.');
         }
-
-        if (/\b(birthday|anniversaire|cumpleaños|aniversário|生日|30\s*sec|30-second|ad|promo|video|publicité|anuncio|广告)\b/i.test(q)) {
-          return `You can use the Happy Birthday Picture Maker for a friend's name & wish or the 30s Business Ad Video Studio for your online store right above in Jarvis Humanoid Robot Hands-Free Multilingual Studio.`;
+        const response = await fetch(_jarvisBackstageConfig.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + apiKey
+          },
+          body: JSON.stringify({
+            model: 'llama-3.1-8b-instant',
+            messages: [
+              { role: 'system', content: systemPrompt },
+              ...historySlice,
+              { role: 'user', content: userPayload }
+            ],
+            temperature: 0.7,
+            max_tokens: maxTokens
+          })
+        });
+        if (!response.ok) {
+          const errBody = await response.text().catch(() => '');
+          throw new Error(`Groq API error (${response.status}): ${errBody.slice(0, 140)}`);
         }
-
-        if (/\b(buy|service|moncash|prisme|taptap|western union|moneygram|unitransfer|pay|price|cost|acheter|payer|comprar|pagar)\b/i.test(q)) {
-          return `Online services can be purchased through ${OWNER_NAME} (GlobalInternet.py): Prisme Transfer & TapTap Send go directly to Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}, and for Western Union, MoneyGram, or Unitransfer, share the tracking number to ${OWNER_WHATSAPP_DISPLAY}. Email: ${OWNER_EMAIL}.`;
+        const data = await response.json();
+        const content = data?.choices?.[0]?.message?.content?.trim();
+        if (!content) {
+          throw new Error('Groq returned an empty response.');
         }
-
-        if (/\b(nexora|gta\s*vi|pc game|game store|steam)\b/i.test(q)) {
-          return `The "N" NEXORA GAMES Digital PC Game Store (including GTA VI) is available at ${NEXORA_GAMES_URL} and via the purchase request form on this page.`;
-        }
-
-        if (/\b(video call|live studio|webrtc|peerjs|camera|room)\b/i.test(q)) {
-          return `J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}) supports multi-user peer-to-peer video & audio calls, screen sharing, media upload, recording, and live chat.`;
-        }
-
-        if (/\b(gesner|deslandes|cv|resume|be like brit|globalinternet|grand goâve|grand goave|accounting|translator|english)\b/i.test(q)) {
-          return `${OWNER_NAME} is Founder & Engineer-in-Chief of GlobalInternet.py and serves at Be Like Brit in Grand Goâve, Haiti as Technology Coordinator, Accounting Assistant, Administrative Personnel, Board Translator, English Instructor (Kindergarten–NS4), and School Report Secretary. Contact: ${OWNER_WHATSAPP_DISPLAY} · ${OWNER_EMAIL}.`;
-        }
-
-        return `Jarvis is active with our shared backstage Groq engine, mutual learning memory, hands-free multilingual voice (${cfg.label}), media vision, birthday & 30s ad tools, and ${OWNER_NAME}'s full profile (${OWNER_WHATSAPP_DISPLAY} · ${OWNER_EMAIL}). Ask anything or share new details so we can learn together!`;
+        return content;
       }
 
-      async function generateNativeReply(userPrompt, langCode = 'en-US', speakDirectly = false) {
-        const cfg = getLangConfig(langCode);
-        const apiKey = (_jarvisBackstageConfig.getGroqApiKey() || '').trim();
-        const mediaNote = uploadedMediaContext
-          ? `\n[Currently Uploaded Media: name="${uploadedMediaContext.name}", type="${uploadedMediaContext.type}", size=${uploadedMediaContext.sizeKb}KB${uploadedMediaContext.imageStats ? ', visual_summary="' + uploadedMediaContext.imageStats + '"' : ''}]`
-          : '';
-        const languageDirective = `Respond 100% in ${cfg.label} (${cfg.code}) so it sounds completely natural when spoken by a native ${cfg.label} voice. Keep it clear, helpful, and concise.`;
+      // --- INDEPENDENT FUNCTION 1: JARVIS HUMANOID ROBOT HANDS-FREE MULTILINGUAL STUDIO ---
+      async function runRobotStudioVoiceTurn(spokenQuestion, langCode = 'en-US') {
+        const cleanQ = (spokenQuestion || '').trim();
+        if (!cleanQ || isRobotBusy) return;
+        const cfg = getLangConfig(langCode || (robotLangSelect ? robotLangSelect.value : 'en-US'));
 
-        if (!apiKey) {
-          const fallback = buildLocalAgenticFallback(userPrompt, cfg.code);
-          recordMutualExchangeLearning(userPrompt, fallback, cfg.code);
-          return fallback;
+        if (containsStopCommand(cleanQ, cfg.code)) {
+          interruptSpeechAndListenForNextQuestion();
+          return;
         }
+
+        isRobotBusy = true;
+        if (robotStateLabel) {
+          robotStateLabel.textContent = 'STATUS: ROBOT THINKING';
+          robotStateLabel.className = 'font-mono-tabular font-bold text-cyan-300';
+        }
+        trackAnalyticsEvent('robot_voice_turn', { lang: cfg.code }, 'Jarvis Humanoid Robot Studio');
+
+        const mediaNote = uploadedMediaContext
+          ? `\n[Uploaded Media in Robot Studio: file="${uploadedMediaContext.name}", type="${uploadedMediaContext.type}", size=${uploadedMediaContext.sizeKb}KB${uploadedMediaContext.imageStats ? ', summary="' + uploadedMediaContext.imageStats + '"' : ''}]`
+          : '';
+        const payload = `${cleanQ}${mediaNote}\n\n[Reply strictly in ${cfg.label} (${cfg.code}) for spoken humanoid robot TTS.]`;
 
         try {
-          const userContentPayload = `${userPrompt}${mediaNote}\n\n[${languageDirective}]`;
-          const messages = [
-            { role: 'system', content: buildDynamicSystemPrompt() },
-            ...agenticHistory.slice(-8),
-            { role: 'user', content: userContentPayload }
-          ];
-          const response = await fetch(_jarvisBackstageConfig.endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + apiKey
-            },
-            body: JSON.stringify({
-              model: 'llama-3.1-8b-instant',
-              messages,
-              temperature: 0.7,
-              max_tokens: 450
-            })
-          });
-          if (!response.ok) {
-            throw new Error('Groq API HTTP ' + response.status);
-          }
-          const data = await response.json();
-          const replyText = data?.choices?.[0]?.message?.content?.trim();
-          if (!replyText) {
-            throw new Error('Empty Groq response');
-          }
-          if (!speakDirectly) {
-            agenticHistory.push({ role: 'user', content: userPrompt });
-            agenticHistory.push({ role: 'assistant', content: replyText });
-          }
-          recordMutualExchangeLearning(userPrompt, replyText, cfg.code);
-          return replyText;
+          const robotReply = await queryGroqChat(
+            buildRobotSystemPrompt(),
+            robotVoiceHistory.slice(-6),
+            payload,
+            320
+          );
+          robotVoiceHistory.push({ role: 'user', content: cleanQ });
+          robotVoiceHistory.push({ role: 'assistant', content: robotReply });
+          recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, cleanQ, robotReply, cfg.code);
+          if (robotSpeechInput) robotSpeechInput.value = robotReply;
+          speakRobotText(robotReply, cfg.code);
         } catch (err) {
-          const fallback = buildLocalAgenticFallback(userPrompt, cfg.code);
-          recordMutualExchangeLearning(userPrompt, fallback, cfg.code);
-          return fallback;
+          const errMsg = `Robot Studio Groq error: ${err.message || 'Please check connection.'}`;
+          if (robotSpeechInput) robotSpeechInput.value = errMsg;
+          setRobotSpeakingState(false);
+          showToast(errMsg);
+        } finally {
+          isRobotBusy = false;
         }
       }
 
-      async function runAgenticTurn(rawQuestion, alsoSpeakNatively = false, langCode = 'en-US') {
+      // --- INDEPENDENT FUNCTION 2: JARVIS OPEN AGENTIC AI ASSISTANT ---
+      async function runAgenticAssistantTurn(rawQuestion, langCode = 'en-US') {
         const question = (rawQuestion || '').trim();
         if (!question || isAgentBusy) return;
         const cfg = getLangConfig(langCode || (robotLangSelect ? robotLangSelect.value : 'en-US'));
@@ -4476,16 +4470,27 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
         const loadingBubble = appendAgenticBubble('assistant', '', true, cfg.label);
         trackAnalyticsEvent('jarvis_ai_asked', { prompt_length: question.length, lang: cfg.code }, 'Jarvis Open Agentic AI');
 
+        const payload = `${question}\n\n[Respond in ${cfg.label} (${cfg.code}) as Jarvis Open Agentic AI Assistant.]`;
+
         try {
-          const reply = await generateNativeReply(question, cfg.code, false);
+          const reply = await queryGroqChat(
+            buildAgenticSystemPrompt(),
+            agenticHistory.slice(-8),
+            payload,
+            500
+          );
+          agenticHistory.push({ role: 'user', content: question });
+          agenticHistory.push({ role: 'assistant', content: reply });
+          recordModuleLearning(agenticLearnedFacts, STORAGE_AGENTIC_LEARNING, question, reply, cfg.code);
           const bodyEl = loadingBubble.querySelector('.agent-bubble-body');
           if (bodyEl) {
             bodyEl.innerHTML = formatReplyHtml(reply);
           }
           agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
-          if (alsoSpeakNatively) {
-            if (robotSpeechInput) robotSpeechInput.value = reply;
-            speakRobotText(reply, cfg.code);
+        } catch (err) {
+          const bodyEl = loadingBubble.querySelector('.agent-bubble-body');
+          if (bodyEl) {
+            bodyEl.innerHTML = `<span class="text-rose-300">Groq Agentic AI request failed: ${escapeHtml(err.message || 'Network/API error')}. Please try again.</span>`;
           }
         } finally {
           isAgentBusy = false;
@@ -4493,30 +4498,19 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
         }
       }
 
-      function askJarvisAndSpeakReply(spokenQuestion, langCode) {
-        const cleanQ = (spokenQuestion || '').trim();
-        if (!cleanQ) return;
-        const cfg = getLangConfig(langCode || (robotLangSelect ? robotLangSelect.value : 'en-US'));
-        if (containsStopCommand(cleanQ, cfg.code)) {
-          interruptSpeechAndListenForNextQuestion();
-          return;
-        }
-        runAgenticTurn(cleanQ, true, cfg.code);
-      }
-
       agenticFormEl.addEventListener('submit', (e) => {
         e.preventDefault();
         const q = agenticInputEl.value.trim();
         if (!q) return;
         agenticInputEl.value = '';
-        runAgenticTurn(q, false, robotLangSelect ? robotLangSelect.value : 'en-US');
+        runAgenticAssistantTurn(q, robotLangSelect ? robotLangSelect.value : 'en-US');
       });
 
       document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const q = btn.getAttribute('data-starter-q') || '';
           if (q) {
-            runAgenticTurn(q, false, robotLangSelect ? robotLangSelect.value : 'en-US');
+            runAgenticAssistantTurn(q, robotLangSelect ? robotLangSelect.value : 'en-US');
           }
         });
       });
@@ -5297,7 +5291,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
             owner: OWNER_NAME,
             visitorId: currentVisitorId,
             analytics: analyticsData,
-            mutualLearnedFacts
+            robotLearnedFacts, agenticLearnedFacts
           },
           null,
           2
