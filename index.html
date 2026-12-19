@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -604,12 +604,25 @@
             </div>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-400">
-            Built by <span class="text-slate-200 font-medium">Gesner Deslandes</span> · Founder &amp; Engineer-in-Chief, GlobalInternet.py · Technology Coordinator, Be Like Brit
+            Built by <span class="text-slate-200 font-medium">Gesner Deslandes</span> Founder &amp; Software Developper at Jarvis Global Technology Website.
           </p>
         </div>
       </div>
       <!-- Command Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Global Website Language Selector -->
+        <select
+          id="site-language-selector"
+          aria-label="Website Language"
+          title="Change website text language"
+          class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-400/50 focus:outline-none focus:border-cyan-300 cursor-pointer"
+        >
+          <option value="en-US" selected>🇺🇸 English</option>
+          <option value="fr-FR">🇫🇷 Français</option>
+          <option value="es-ES">🇪🇸 Español</option>
+          <option value="pt-BR">🇧🇷 Português</option>
+          <option value="zh-CN">🇨🇳 中文</option>
+        </select>
         <a
           href="#jarvis-humanoid-robot"
           class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/45 transition flex items-center gap-1.5"
@@ -2101,6 +2114,30 @@
           J.A.R.V.I.S Live Studio
         </a>
         <a
+          href="https://www.youtube.com/@gesnerdeslandeseducational6722"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-rose-300 hover:underline font-semibold"
+        >
+          YouTube (Jarvis Videos)
+        </a>
+        <a
+          href="https://www.tiktok.com/@globalintert.py?is_from_webapp=1&sender_device=pc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-cyan-300 hover:underline font-semibold"
+        >
+          TikTok
+        </a>
+        <a
+          href="https://www.linkedin.com/feed/foryou/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sky-300 hover:underline font-semibold"
+        >
+          LinkedIn
+        </a>
+        <a
           href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20want%20to%20chat%20with%20you%20right%20now."
           target="_blank"
           rel="noopener noreferrer"
@@ -2622,7 +2659,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
           shortLabel: 'YouTube',
           icon: '▶️',
           category: 'Social & Search',
-          url: 'https://www.youtube.com/',
+          url: 'https://www.youtube.com/@gesnerdeslandeseducational6722',
           badge: 'Simulated Cover',
           desc: 'YouTube video & creator hub opened in a new tab while Jarvis stays active as a background cover.'
         },
@@ -2632,7 +2669,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
           shortLabel: 'TikTok',
           icon: '🎵',
           category: 'Social & Search',
-          url: 'https://www.tiktok.com/',
+          url: 'https://www.tiktok.com/@globalintert.py?is_from_webapp=1&sender_device=pc',
           badge: 'Simulated Cover',
           desc: 'TikTok short-form video hub opened in a new tab while Jarvis stays active as a background cover.'
         },
@@ -2652,7 +2689,7 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
           shortLabel: 'LinkedIn',
           icon: '💼',
           category: 'Social & Search',
-          url: 'https://www.linkedin.com/',
+          url: 'https://www.linkedin.com/feed/foryou/',
           badge: 'Simulated Cover',
           desc: 'LinkedIn professional network opened in a new tab while Jarvis stays active as a background cover.'
         },
@@ -5532,6 +5569,251 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
           }
         }
       });
+
+
+      // ============ WEBSITE GLOBAL LANGUAGE SWITCHER (EN / FR / ES / PT / ZH) ============
+      const SITE_I18N_DICTIONARY = {
+        'en-US': {
+          heroTitle: 'Play Games, Speak Hands-Free with <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Buy Services via <span class="text-emerald-400">GlobalInternet.py</span>',
+          headerCredit: 'Built by <span class="text-slate-200 font-medium">Gesner Deslandes</span> Founder &amp; Software Developper at Jarvis Global Technology Website.',
+          navRobot: 'Humanoid Robot',
+          navServices: 'Buy Services',
+          navNexora: 'Nexora Store',
+          navAnalytics: 'Analytics',
+          navStudio: 'Live Video Studio',
+          navAskAi: 'Ask Jarvis AI',
+          navChatOwner: 'Chat Owner',
+          navDonate: 'Donate',
+          navFavorites: 'Favorites',
+          heroBtnRobot: '🎙️ Hands-Free Jarvis Robot',
+          heroBtnServices: '🛒 Buy Online Services',
+          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
+          heroBtnStudio: '🎥 Start Video Call (J.A.R.V.I.S Live Studio)',
+          heroBtnAgent: '🤖 Chat with Jarvis Agent',
+          heroBtnFeatured: '▶ Launch Rats of the Manor',
+          heroBtnNvidia: '⚡ Open NVIDIA App (Alt+Z)',
+          heroBtnRandom: '🎲 Surprise Me',
+          searchPlaceholder: 'Search 35 games, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portals & links...',
+          agentPlaceholder: "Ask Jarvis in any language, share facts/preferences so Jarvis learns, or ask about photos, birthday cards, 30s ads, or Gesner Deslandes's CV...",
+          agentSendBtn: 'Send to Jarvis ➤',
+          agentNewChat: '↺ New Chat',
+          robotSpeakBtn: '🗣️ Speak Text Natively',
+          robotSaveBtn: '💾 Save to Mutual Memory',
+          robotClearBtn: '🗑 Clear Notes',
+          robotGreetBtn: '🔊 Native Greeting',
+          robotStopBtn: '⏹ Stop Voice',
+          socialHeading: 'Social Media, Search & Mail Quick Access',
+          socialDesc: 'Opens in a new browser tab with <strong class="text-white">Jarvis</strong> active as a simulated background cover — no auto-typing or pre-filled queries/messages.'
+        },
+        'fr-FR': {
+          heroTitle: 'Jouez, parlez mains libres avec <span class="text-cyan-400">Jarvis Humanoid Robot</span> et achetez des services via <span class="text-emerald-400">GlobalInternet.py</span>',
+          headerCredit: 'Créé par <span class="text-slate-200 font-medium">Gesner Deslandes</span> Fondateur et Développeur Logiciel sur Jarvis Global Technology Website.',
+          navRobot: 'Robot Humanoïde',
+          navServices: 'Acheter Services',
+          navNexora: 'Boutique Nexora',
+          navAnalytics: 'Analytique',
+          navStudio: 'Studio Vidéo Live',
+          navAskAi: 'Demander à Jarvis IA',
+          navChatOwner: 'Contacter',
+          navDonate: 'Soutenir',
+          navFavorites: 'Favoris',
+          heroBtnRobot: '🎙️ Robot Jarvis Mains Libres',
+          heroBtnServices: '🛒 Acheter des Services',
+          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
+          heroBtnStudio: '🎥 Lancer un Appel Vidéo (Live Studio)',
+          heroBtnAgent: '🤖 Discuter avec Jarvis Agent',
+          heroBtnFeatured: '▶ Lancer Rats of the Manor',
+          heroBtnNvidia: '⚡ Ouvrir NVIDIA App (Alt+Z)',
+          heroBtnRandom: '🎲 Surprenez-moi',
+          searchPlaceholder: 'Rechercher 35 jeux, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portails et liens...',
+          agentPlaceholder: 'Demandez à Jarvis dans n’importe quelle langue ou partagez des informations...',
+          agentSendBtn: 'Envoyer à Jarvis ➤',
+          agentNewChat: '↺ Nouveau Chat',
+          robotSpeakBtn: '🗣️ Parler Naturellement',
+          robotSaveBtn: '💾 Enregistrer Mémoire',
+          robotClearBtn: '🗑 Effacer Notes',
+          robotGreetBtn: '🔊 Salutation Native',
+          robotStopBtn: '⏹ Arrêter Voix',
+          socialHeading: 'Réseaux Sociaux, Recherche et Messagerie',
+          socialDesc: 'S’ouvre dans un nouvel onglet avec <strong class="text-white">Jarvis</strong> actif en arrière-plan.'
+        },
+        'es-ES': {
+          heroTitle: 'Juega, habla manos libres con <span class="text-cyan-400">Jarvis Humanoid Robot</span> y compra servicios vía <span class="text-emerald-400">GlobalInternet.py</span>',
+          headerCredit: 'Creado por <span class="text-slate-200 font-medium">Gesner Deslandes</span> Fundador y Desarrollador de Software en Jarvis Global Technology Website.',
+          navRobot: 'Robot Humanoide',
+          navServices: 'Comprar Servicios',
+          navNexora: 'Tienda Nexora',
+          navAnalytics: 'Analíticas',
+          navStudio: 'Estudio Video Live',
+          navAskAi: 'Preguntar a Jarvis IA',
+          navChatOwner: 'Chatear',
+          navDonate: 'Donar',
+          navFavorites: 'Favoritos',
+          heroBtnRobot: '🎙️ Robot Jarvis Manos Libres',
+          heroBtnServices: '🛒 Comprar Servicios Online',
+          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
+          heroBtnStudio: '🎥 Iniciar Videollamada (Live Studio)',
+          heroBtnAgent: '🤖 Chatear con Jarvis Agent',
+          heroBtnFeatured: '▶ Lanzar Rats of the Manor',
+          heroBtnNvidia: '⚡ Abrir NVIDIA App (Alt+Z)',
+          heroBtnRandom: '🎲 Sorpréndeme',
+          searchPlaceholder: 'Buscar 35 juegos, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portales y enlaces...',
+          agentPlaceholder: 'Pregunta a Jarvis en cualquier idioma o comparte información...',
+          agentSendBtn: 'Enviar a Jarvis ➤',
+          agentNewChat: '↺ Nuevo Chat',
+          robotSpeakBtn: '🗣️ Hablar Naturalmente',
+          robotSaveBtn: '💾 Guardar Memoria',
+          robotClearBtn: '🗑 Borrar Notas',
+          robotGreetBtn: '🔊 Saludo Nativo',
+          robotStopBtn: '⏹ Detener Voz',
+          socialHeading: 'Redes Sociales, Búsqueda y Correo',
+          socialDesc: 'Se abre en una nueva pestaña con <strong class="text-white">Jarvis</strong> activo en segundo plano.'
+        },
+        'pt-BR': {
+          heroTitle: 'Jogue, fale com as mãos livres com <span class="text-cyan-400">Jarvis Humanoid Robot</span> e compre serviços via <span class="text-emerald-400">GlobalInternet.py</span>',
+          headerCredit: 'Criado por <span class="text-slate-200 font-medium">Gesner Deslandes</span> Fundador e Desenvolvedor de Software no Jarvis Global Technology Website.',
+          navRobot: 'Robô Humanoide',
+          navServices: 'Comprar Serviços',
+          navNexora: 'Loja Nexora',
+          navAnalytics: 'Análises',
+          navStudio: 'Estúdio Vídeo Live',
+          navAskAi: 'Perguntar ao Jarvis IA',
+          navChatOwner: 'Conversar',
+          navDonate: 'Doar',
+          navFavorites: 'Favoritos',
+          heroBtnRobot: '🎙️ Robô Jarvis Mãos Livres',
+          heroBtnServices: '🛒 Comprar Serviços Online',
+          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
+          heroBtnStudio: '🎥 Iniciar Videochamada (Live Studio)',
+          heroBtnAgent: '🤖 Conversar com Jarvis Agent',
+          heroBtnFeatured: '▶ Iniciar Rats of the Manor',
+          heroBtnNvidia: '⚡ Abrir NVIDIA App (Alt+Z)',
+          heroBtnRandom: '🎲 Surpreenda-me',
+          searchPlaceholder: 'Pesquisar 35 jogos, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portais e links...',
+          agentPlaceholder: 'Pergunte ao Jarvis em qualquer idioma ou compartilhe informações...',
+          agentSendBtn: 'Enviar ao Jarvis ➤',
+          agentNewChat: '↺ Novo Chat',
+          robotSpeakBtn: '🗣️ Falar Naturalmente',
+          robotSaveBtn: '💾 Salvar Memória',
+          robotClearBtn: '🗑 Limpar Notas',
+          robotGreetBtn: '🔊 Saudação Nativa',
+          robotStopBtn: '⏹ Parar Voz',
+          socialHeading: 'Redes Sociais, Pesquisa e E-mail',
+          socialDesc: 'Abre em uma nova guia com o <strong class="text-white">Jarvis</strong> ativo em segundo plano.'
+        },
+        'zh-CN': {
+          heroTitle: '畅玩游戏，与 <span class="text-cyan-400">Jarvis 人形机器人</span> 免提对话，并通过 <span class="text-emerald-400">GlobalInternet.py</span> 购买在线服务',
+          headerCredit: '由 Jarvis Global Technology Website 创始人兼软件开发者 <span class="text-slate-200 font-medium">Gesner Deslandes</span> 构建。',
+          navRobot: '人形机器人',
+          navServices: '购买服务',
+          navNexora: 'Nexora 商店',
+          navAnalytics: '访问统计',
+          navStudio: '视频直播工作室',
+          navAskAi: '问 Jarvis AI',
+          navChatOwner: '联系作者',
+          navDonate: '赞助',
+          navFavorites: '收藏',
+          heroBtnRobot: '🎙️ 免提 Jarvis 机器人',
+          heroBtnServices: '🛒 购买在线服务',
+          heroBtnNexora: '🕹️ "N" Nexora PC 商店 &amp; GTA VI',
+          heroBtnStudio: '🎥 开始视频通话 (Live Studio)',
+          heroBtnAgent: '🤖 与 Jarvis 智能体对话',
+          heroBtnFeatured: '▶ 启动 Rats of the Manor',
+          heroBtnNvidia: '⚡ 打开 NVIDIA 应用 (Alt+Z)',
+          heroBtnRandom: '🎲 随机推荐',
+          searchPlaceholder: '搜索 35 款游戏、Nexora Games、GTA VI、J.A.R.V.I.S Live Studio 和链接...',
+          agentPlaceholder: '用任何语言向 Jarvis 提问或分享信息...',
+          agentSendBtn: '发送给 Jarvis ➤',
+          agentNewChat: '↺ 新对话',
+          robotSpeakBtn: '🗣️ 原生语音朗读',
+          robotSaveBtn: '💾 保存到共享记忆',
+          robotClearBtn: '🗑 清除笔记',
+          robotGreetBtn: '🔊 原生问候',
+          robotStopBtn: '⏹ 停止语音',
+          socialHeading: '社交媒体、搜索与邮箱快捷方式',
+          socialDesc: '在新浏览器标签页中打开，<strong class="text-white">Jarvis</strong> 将保持在后台运行。'
+        }
+      };
+
+      function applyWebsiteLanguage(langCode) {
+        const dict = SITE_I18N_DICTIONARY[langCode] || SITE_I18N_DICTIONARY['en-US'];
+        const heroH2 = document.querySelector('main section h2');
+        if (heroH2) heroH2.innerHTML = dict.heroTitle;
+
+        const headerP = document.querySelector('header p.text-slate-400');
+        if (headerP) headerP.innerHTML = dict.headerCredit;
+
+        const setLinkText = (selector, text) => {
+          const el = document.querySelector(selector);
+          if (el) {
+            const spans = el.querySelectorAll('span');
+            if (spans.length >= 2) spans[1].textContent = text;
+          }
+        };
+
+        setLinkText('header a[href="#jarvis-humanoid-robot"]', dict.navRobot);
+        setLinkText('header a[href="#online-services-store"]', dict.navServices);
+        setLinkText('header a[href="#nexora-games-catalogue"]', dict.navNexora);
+        setLinkText('header a[href="#jarvis-analytics-dashboard"]', dict.navAnalytics);
+        setLinkText('#btn-header-live-studio', dict.navStudio);
+        setLinkText('header a[href="#jarvis-agentic-chat"]', dict.navAskAi);
+        setLinkText('#btn-open-owner-chat', dict.navChatOwner);
+        setLinkText('#btn-open-donation', dict.navDonate);
+        setLinkText('#btn-favorites-filter', dict.navFavorites);
+
+        const setHtml = (selector, val) => {
+          const el = document.querySelector(selector);
+          if (el) el.innerHTML = val;
+        };
+        setHtml('main section a[href="#jarvis-humanoid-robot"]', dict.heroBtnRobot);
+        setHtml('main section a[href="#online-services-store"]', dict.heroBtnServices);
+        setHtml('main section a[href="#nexora-games-catalogue"]', dict.heroBtnNexora);
+        setHtml('#btn-hero-video-call', dict.heroBtnStudio);
+        setHtml('main section a[href="#jarvis-agentic-chat"]', dict.heroBtnAgent);
+        setHtml('#btn-play-featured', dict.heroBtnFeatured);
+        setHtml('#btn-hero-nvidia', dict.heroBtnNvidia);
+        setHtml('#btn-random-game', dict.heroBtnRandom);
+
+        if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
+        if (agenticInputEl) agenticInputEl.placeholder = dict.agentPlaceholder;
+        if (agenticSendBtn) agenticSendBtn.textContent = dict.agentSendBtn;
+        setHtml('#btn-clear-agentic-chat', dict.agentNewChat);
+        setHtml('#btn-robot-speak-custom', dict.robotSpeakBtn);
+        setHtml('#btn-robot-save-kb', dict.robotSaveBtn);
+        setHtml('#btn-robot-clear-kb', dict.robotClearBtn);
+        setHtml('#btn-robot-greet', dict.robotGreetBtn);
+        setHtml('#btn-robot-stop-speech', dict.robotStopBtn);
+
+        const socialTitleEl = document.querySelector('#social-media-bar .uppercase span:last-child');
+        if (socialTitleEl) socialTitleEl.textContent = dict.socialHeading;
+        const socialDescEl = document.querySelector('#social-media-bar p.text-xs');
+        if (socialDescEl) socialDescEl.innerHTML = dict.socialDesc;
+
+        // Sync Humanoid Robot native voice language selector
+        if (robotLangSelect && robotLangSelect.value !== langCode) {
+          robotLangSelect.value = langCode;
+          updateVoiceBadgeForLanguage(langCode);
+        }
+        document.documentElement.lang = (langCode || 'en-US').slice(0, 2);
+        try {
+          localStorage.setItem('jarvis_site_lang_v1', langCode);
+        } catch (err) {}
+      }
+
+      const siteLangSelector = document.getElementById('site-language-selector');
+      if (siteLangSelector) {
+        siteLangSelector.addEventListener('change', (e) => {
+          applyWebsiteLanguage(e.target.value);
+          showToast('Language updated: ' + e.target.options[e.target.selectedIndex].text);
+        });
+        const savedLang = (() => {
+          try { return localStorage.getItem('jarvis_site_lang_v1'); } catch (err) { return null; }
+        })();
+        if (savedLang && SITE_I18N_DICTIONARY[savedLang]) {
+          siteLangSelector.value = savedLang;
+          applyWebsiteLanguage(savedLang);
+        }
+      }
 
       // Initialize Everything
       initLockedGa4Tag();
