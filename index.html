@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JARVIS GLOBAL TECHNOLOGY WEBSITE — Let's Play with Jarvis</title>
+  <title>Let's Play with Jarvis — Humanoid Robot Assistant, NVIDIA RTX Game Hub, Live Video Studio &amp; Open Agentic AI</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -200,18 +200,6 @@
   </style>
 </head>
 <body id="top" class="jarvis-rtx-grid min-h-screen flex flex-col">
-  <!-- ============ TOP BANNER TITLE ============ -->
-  <div class="w-full bg-slate-950/95 border-b-2 border-cyan-400/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center space-y-1.5">
-      <div class="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-wider text-white drop-shadow-[0_0_24px_rgba(34,211,238,0.3)]">
-        JARVIS GLOBAL TECHNOLOGY WEBSITE
-      </div>
-      <div class="text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest text-cyan-300">
-        BUILT BY GESNER DESLANDES SOFTWARE DEVELOPPER
-      </div>
-    </div>
-  </div>
-
   <!-- ============ NVIDIA APP SIDE OVERLAY DRAWER (Alt+Z) ============ -->
   <aside id="nvidia-drawer" class="nvidia-drawer p-5 flex flex-col gap-5" aria-label="NVIDIA App Command Drawer">
     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -464,7 +452,6 @@
     aria-labelledby="sim-cover-title"
     class="fixed inset-0 z-50 hidden simulated-cover-backdrop flex flex-col justify-between p-4 sm:p-6 overflow-y-auto"
   >
-    <!-- Top Control Bar with Prominent Top-Left Return Arrow -->
     <div class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 bg-slate-900/95 border border-cyan-500/40 rounded-2xl px-3.5 py-3 shadow-2xl">
       <div class="flex items-center gap-3 min-w-0">
         <button
@@ -501,7 +488,6 @@
         </button>
       </div>
     </div>
-    <!-- Center Simulated Session Card over Background Cover -->
     <div class="my-auto w-full max-w-3xl mx-auto py-6">
       <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-400/35 neon-border space-y-5 text-center sm:text-left">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/90 pb-4">
@@ -579,7 +565,6 @@
   <!-- ============ TOP NAVIGATION & JARVIS + NVIDIA COMMAND HEADER ============ -->
   <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Identity -->
       <div class="flex items-center gap-3">
         <a
           href="#top"
@@ -606,7 +591,6 @@
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
               🦾 Hands-Free Voice Robot + Open Agentic AI
             </span>
-            <!-- Live Inline Telemetry Pill -->
             <div class="hidden xl:flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-slate-800 text-[11px] font-mono-tabular">
               <span class="text-slate-400">FPS:</span>
               <span id="header-fps" class="font-extrabold" style="color: var(--nv-accent);">144</span>
@@ -616,13 +600,11 @@
             </div>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-400">
-            Built by <span class="text-slate-200 font-medium">Gesner Deslandes</span> Founder &amp; Software Developper at Jarvis Global Technology Website.
+            Built by <span class="text-slate-200 font-medium">Gesner Deslandes</span> · Founder &amp; Software Developer at Jarvis Global Technology Website.
           </p>
         </div>
       </div>
-      <!-- Command Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <!-- Global Website Language Selector -->
         <select
           id="site-language-selector"
           aria-label="Website Language"
@@ -635,123 +617,45 @@
           <option value="pt-BR">🇧🇷 Português</option>
           <option value="zh-CN">🇨🇳 中文</option>
         </select>
-        <a
-          href="#jarvis-humanoid-robot"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/45 transition flex items-center gap-1.5"
-        >
-          <span>🎙️</span>
-          <span>Humanoid Robot</span>
+        <a href="#jarvis-humanoid-robot" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/45 transition flex items-center gap-1.5">
+          <span>🎙️</span><span>Humanoid Robot</span>
         </a>
-        <a
-          href="#online-services-store"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-300/15 hover:bg-amber-300/25 text-amber-200 border border-amber-300/45 transition flex items-center gap-1.5"
-        >
-          <span>🛒</span>
-          <span>Buy Services</span>
+        <a href="#online-services-store" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-300/15 hover:bg-amber-300/25 text-amber-200 border border-amber-300/45 transition flex items-center gap-1.5">
+          <span>🛒</span><span>Buy Services</span>
         </a>
-        <a
-          href="#nexora-games-catalogue"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
-        >
-          <span>N</span>
-          <span>Nexora Store</span>
+        <a href="#nexora-games-catalogue" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-emerald-500/20">
+          <span>N</span><span>Nexora Store</span>
         </a>
-        <!-- Analytics Jump Button -->
-        <a
-          href="#jarvis-analytics-dashboard"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 transition flex items-center gap-1.5"
-        >
-          <span>📈</span>
-          <span>Analytics</span>
+        <a href="#jarvis-analytics-dashboard" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 transition flex items-center gap-1.5">
+          <span>📈</span><span>Analytics</span>
         </a>
-        <!-- Launch Live Video Call Studio -->
-        <button
-          id="btn-header-live-studio"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-sky-500/20 cursor-pointer"
-        >
-          <span>🎥</span>
-          <span>Live Video Studio</span>
+        <button id="btn-header-live-studio" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-sky-500/20 cursor-pointer">
+          <span>🎥</span><span>Live Video Studio</span>
         </button>
-        <!-- Ask Jarvis AI Jump Button -->
-        <a
-          href="#jarvis-agentic-chat"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-cyan-500/20"
-        >
-          <span>🤖</span>
-          <span>Ask Jarvis AI</span>
+        <a href="#jarvis-agentic-chat" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-cyan-500/20">
+          <span>🤖</span><span>Ask Jarvis AI</span>
         </a>
-        <!-- NVIDIA App Drawer Button (Alt+Z) -->
-        <button
-          id="btn-toggle-nvidia-app"
-          type="button"
-          aria-label="Open NVIDIA App Overlay"
-          class="px-3 py-2 rounded-xl text-xs font-extrabold text-slate-950 transition flex items-center gap-1.5 shadow-md cursor-pointer"
-          style="background-color: var(--nv-accent);"
-          title="Toggle NVIDIA App Overlay (Alt+Z)"
-        >
-          <span class="font-black">N</span>
-          <span>NVIDIA App</span>
-          <span class="hidden md:inline text-[10px] opacity-80">(Alt+Z)</span>
+        <button id="btn-toggle-nvidia-app" type="button" aria-label="Open NVIDIA App Overlay" class="px-3 py-2 rounded-xl text-xs font-extrabold text-slate-950 transition flex items-center gap-1.5 shadow-md cursor-pointer" style="background-color: var(--nv-accent);" title="Toggle NVIDIA App Overlay (Alt+Z)">
+          <span class="font-black">N</span><span>NVIDIA App</span><span class="hidden md:inline text-[10px] opacity-80">(Alt+Z)</span>
         </button>
-        <!-- Performance Stats Button (Alt+R) -->
-        <button
-          id="btn-toggle-perf-header"
-          type="button"
-          class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 transition flex items-center gap-1 cursor-pointer"
-          title="Toggle Performance Overlay (Alt+R)"
-        >
-          <span>📊</span>
-          <span class="hidden sm:inline">Stats</span>
+        <button id="btn-toggle-perf-header" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 transition flex items-center gap-1 cursor-pointer" title="Toggle Performance Overlay (Alt+R)">
+          <span>📊</span><span class="hidden sm:inline">Stats</span>
         </button>
-        <!-- HUD Customize Button -->
-        <button
-          id="btn-toggle-custom-header"
-          type="button"
-          class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center gap-1 cursor-pointer"
-          title="Customize HUD Layout"
-        >
-          <span>⚙️</span>
-          <span class="hidden sm:inline">HUD</span>
+        <button id="btn-toggle-custom-header" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center gap-1 cursor-pointer" title="Customize HUD Layout">
+          <span>⚙️</span><span class="hidden sm:inline">HUD</span>
         </button>
-        <!-- Chat with Owner -->
-        <button
-          id="btn-open-owner-chat"
-          type="button"
-          aria-label="Chat with Gesner Deslandes right now"
-          class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-500/45 transition flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>💬</span>
-          <span>Chat Owner</span>
+        <button id="btn-open-owner-chat" type="button" aria-label="Chat with Gesner Deslandes right now" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-500/45 transition flex items-center gap-1.5 cursor-pointer">
+          <span>💬</span><span>Chat Owner</span>
         </button>
-        <!-- Donate -->
-        <button
-          id="btn-open-donation"
-          type="button"
-          aria-label="Support and Donate"
-          class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/45 transition flex items-center gap-1.5 cursor-pointer"
-        >
-          <span class="text-rose-500 leading-none">❤️</span>
-          <span>Donate</span>
+        <button id="btn-open-donation" type="button" aria-label="Support and Donate" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/45 transition flex items-center gap-1.5 cursor-pointer">
+          <span class="text-rose-500 leading-none">❤️</span><span>Donate</span>
         </button>
-        <!-- Favorites -->
-        <button
-          id="btn-favorites-filter"
-          type="button"
-          class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
-        >
-          <span class="text-amber-400">★</span>
-          <span class="hidden sm:inline">Favorites</span>
-          <span id="fav-count" class="px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 text-xs">0</span>
+        <button id="btn-favorites-filter" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <span class="text-amber-400">★</span><span class="hidden sm:inline">Favorites</span>
+          <span id="fav-count" class="px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs">0</span>
         </button>
-        <!-- GitHub Pages Guide -->
-        <button
-          id="btn-github-guide"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition flex items-center gap-1 cursor-pointer"
-        >
-          <span>⚡</span>
-          <span class="hidden sm:inline">GitHub</span>
+        <button id="btn-github-guide" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition flex items-center gap-1 cursor-pointer">
+          <span>⚡</span><span class="hidden sm:inline">GitHub</span>
         </button>
       </div>
     </div>
@@ -765,85 +669,53 @@
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-              <span>🎮</span>
-              <span>Jarvis In-App Stage + Live Video Calling</span>
+              <span>🎮</span><span>Jarvis In-App Stage + Live Video Calling</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400/15 border border-emerald-400/40 text-emerald-200">
-              <span class="font-black">"N"</span>
-              <span>NEXORA GAMES · DIGITAL PC GAME STORE · GTA VI</span>
+              <span class="font-black">"N"</span><span>NEXORA GAMES · DIGITAL PC GAME STORE · GTA VI</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 border border-sky-500/35 text-sky-300">
-              <span>🎥</span>
-              <span>J.A.R.V.I.S LIVE STUDIO Ready</span>
+              <span>🎥</span><span>J.A.R.V.I.S LIVE STUDIO Ready</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 border border-cyan-500/35 text-cyan-300">
-              <span>🎙️</span>
-              <span>Hands-Free Voice Robot + Open Agentic AI + Auto Model Failover</span>
+              <span>🎙️</span><span>Hands-Free Voice Robot + Open Agentic AI + Auto Model Failover</span>
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
             Play Games, Speak Hands-Free with <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Buy Services via <span class="text-emerald-400">GlobalInternet.py</span>
           </h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Powered by the backstage Groq API key with multi-model automatic failover, live date/time awareness, and separate execution pipelines for <strong class="text-cyan-300">Jarvis Humanoid Robot Hands-Free Multilingual Studio</strong> and <strong class="text-emerald-300">Jarvis Open Agentic AI Assistant</strong> across <strong class="text-cyan-300">English, French, Spanish, Portuguese, or Chinese</strong>. Upload any photo or media file (such as a portrait, yourself, or a school homework notebook), ask Jarvis to create a <strong class="text-amber-300">birthday wish image</strong> or a <strong class="text-sky-300">30-second online business ad video</strong>, buy online services via MonCash <strong class="text-cyan-300 font-mono">(509)-47385663</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
+            Supports Groq multi-model failover (configure your endpoint/proxy for production), live date/time awareness, and separate pipelines for <strong class="text-cyan-300">Jarvis Humanoid Robot Hands-Free Multilingual Studio</strong> and <strong class="text-emerald-300">Jarvis Open Agentic AI Assistant</strong> across <strong class="text-cyan-300">English, French, Spanish, Portuguese, or Chinese</strong>. Upload any photo or homework sheet, create a <strong class="text-amber-300">birthday wish image</strong> or a <strong class="text-sky-300">30-second business ad video</strong>, buy online services via MonCash <strong class="text-cyan-300 font-mono">(509)-47385663</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <a
-            href="#jarvis-humanoid-robot"
-            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/25"
-          >
+          <a href="#jarvis-humanoid-robot" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/25">
             🎙️ Hands-Free Jarvis Robot
           </a>
-          <a
-            href="#online-services-store"
-            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-400 hover:from-amber-200 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/25"
-          >
+          <a href="#online-services-store" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-400 hover:from-amber-200 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/25">
             🛒 Buy Online Services
           </a>
-          <a
-            href="#nexora-games-catalogue"
-            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/25"
-          >
+          <a href="#nexora-games-catalogue" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/25">
             🕹️ "N" Nexora PC Store &amp; GTA VI
           </a>
-          <button
-            id="btn-hero-video-call"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 hover:from-sky-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-sky-500/25 cursor-pointer"
-          >
+          <button id="btn-hero-video-call" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 hover:from-sky-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-sky-500/25 cursor-pointer">
             🎥 Start Video Call (J.A.R.V.I.S Live Studio)
           </button>
-          <a
-            href="#jarvis-agentic-chat"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-sm border border-cyan-500/35 transition"
-          >
+          <a href="#jarvis-agentic-chat" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-sm border border-cyan-500/35 transition">
             🤖 Chat with Jarvis Agent
           </a>
-          <button
-            id="btn-play-featured"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition cursor-pointer"
-          >
+          <button id="btn-play-featured" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition cursor-pointer">
             ▶ Launch Rats of the Manor
           </button>
-          <button
-            id="btn-hero-nvidia"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-slate-950 font-extrabold text-sm transition shadow-lg cursor-pointer"
-            style="background-color: var(--nv-accent);"
-          >
+          <button id="btn-hero-nvidia" type="button" class="px-4 py-2.5 rounded-xl text-slate-950 font-extrabold text-sm transition shadow-lg cursor-pointer" style="background-color: var(--nv-accent);">
             ⚡ Open NVIDIA App (Alt+Z)
           </button>
-          <button
-            id="btn-random-game"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition cursor-pointer"
-          >
+          <button id="btn-random-game" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition cursor-pointer">
             🎲 Surprise Me
           </button>
         </div>
       </div>
+
       <!-- Developer & Owner Card -->
       <aside class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-3 border border-cyan-500/20">
         <div class="space-y-2">
@@ -900,11 +772,7 @@
         </div>
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
           <span class="text-slate-400">GitHub Ready: <strong class="text-emerald-400">index.html</strong></span>
-          <button
-            id="btn-copy-contact"
-            type="button"
-            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold border border-slate-700 transition cursor-pointer"
-          >
+          <button id="btn-copy-contact" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold border border-slate-700 transition cursor-pointer">
             Copy Info
           </button>
         </div>
@@ -936,52 +804,28 @@
             Jarvis <span class="text-cyan-400">Humanoid Robot</span> Hands-Free Multilingual Studio
           </h2>
           <p class="text-xs sm:text-sm text-slate-300">
-            Powered by the backstage Groq API key with multi-model failover so you and Jarvis listen, respond, and learn from each other in real time. Upload any photo or media file (such as a portrait, yourself, or a school homework notebook), ask Jarvis to create a <strong class="text-amber-300">happy birthday picture</strong> for a friend or a <strong class="text-sky-300">30-second video ad</strong> for your online selling business, speak in <strong class="text-cyan-300">English, French, Spanish, Portuguese, or Chinese</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
+            Upload any photo or homework sheet, generate a <strong class="text-amber-300">happy birthday picture</strong> or a <strong class="text-sky-300">30-second video ad</strong> locally in your browser, speak in <strong class="text-cyan-300">English, French, Spanish, Portuguese, or Chinese</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <!-- Prominent Tap-to-Speak / Tap-to-Turn-Off Microphone Button -->
-          <button
-            id="btn-robot-mic-toggle"
-            type="button"
-            aria-pressed="false"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-lg shadow-cyan-500/25 transition flex items-center gap-2 cursor-pointer"
-          >
+          <button id="btn-robot-mic-toggle" type="button" aria-pressed="false" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-lg shadow-cyan-500/25 transition flex items-center gap-2 cursor-pointer">
             <span id="mic-btn-icon" class="text-base leading-none">🎙️</span>
             <span id="mic-btn-label">Tap Mic to Speak</span>
           </button>
-          <select
-            id="robot-voice-lang"
-            aria-label="Humanoid Robot Native Language"
-            class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-bold text-cyan-300"
-          >
+          <select id="robot-voice-lang" aria-label="Humanoid Robot Native Language" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-bold text-cyan-300">
             <option value="en-US" selected>🇺🇸 English Native (en-US)</option>
             <option value="fr-FR">🇫🇷 Français Natif (fr-FR)</option>
             <option value="es-ES">🇪🇸 Español Nativo (es-ES)</option>
             <option value="pt-BR">🇧🇷 Português Nativo (pt-BR)</option>
             <option value="zh-CN">🇨🇳 中文母语 (zh-CN)</option>
           </select>
-          <button
-            id="btn-robot-handsfree-toggle"
-            type="button"
-            aria-pressed="true"
-            class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 transition cursor-pointer"
-            title="Keep listening automatically after Jarvis finishes speaking or when you say Stop"
-          >
+          <button id="btn-robot-handsfree-toggle" type="button" aria-pressed="true" class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 transition cursor-pointer">
             🔁 Hands-Free Loop: ON
           </button>
-          <button
-            id="btn-robot-greet"
-            type="button"
-            class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/35 transition cursor-pointer"
-          >
+          <button id="btn-robot-greet" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/35 transition cursor-pointer">
             🔊 Native Greeting
           </button>
-          <button
-            id="btn-robot-stop-speech"
-            type="button"
-            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer"
-          >
+          <button id="btn-robot-stop-speech" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer">
             ⏹ Stop Voice
           </button>
         </div>
@@ -996,7 +840,6 @@
               Mic Off · Ready
             </span>
           </div>
-          <!-- Stylized SVG Humanoid Robot Bust -->
           <div class="robot-float my-1">
             <svg viewBox="0 0 200 220" class="w-40 h-44 drop-shadow-[0_0_22px_rgba(34,211,238,0.28)]" role="img" aria-label="Jarvis Humanoid Robot Avatar">
               <defs>
@@ -1029,237 +872,92 @@
               <rect x="126" y="134" width="22" height="8" rx="4" fill="#76b900" opacity="0.7" />
             </svg>
           </div>
-          <!-- Quick Native Robot Commands -->
           <div class="w-full grid grid-cols-2 gap-2 text-xs">
-            <button
-              type="button"
-              data-robot-topic="system"
-              class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 font-bold transition cursor-pointer"
-            >
-              ⚡ System Check
-            </button>
-            <button
-              type="button"
-              data-robot-topic="intro"
-              class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700 font-bold transition cursor-pointer"
-            >
-              🌐 Intro &amp; Credits
-            </button>
-            <button
-              type="button"
-              data-robot-topic="nexora"
-              class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 font-bold transition cursor-pointer"
-            >
-              🕹️ Nexora Pitch
-            </button>
-            <button
-              type="button"
-              data-robot-topic="studio"
-              class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 font-bold transition cursor-pointer"
-            >
-              🎥 Studio Prompt
-            </button>
+            <button type="button" data-robot-topic="system" class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 font-bold transition cursor-pointer">⚡ System Check</button>
+            <button type="button" data-robot-topic="intro" class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700 font-bold transition cursor-pointer">🌐 Intro &amp; Credits</button>
+            <button type="button" data-robot-topic="nexora" class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 font-bold transition cursor-pointer">🕹️ Nexora Pitch</button>
+            <button type="button" data-robot-topic="studio" class="robot-cmd-btn px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 font-bold transition cursor-pointer">🎥 Studio Prompt</button>
           </div>
         </div>
 
-        <!-- Right Column: Live Voice Transcript + Media Upload/Identification + Birthday & 30s Business Video Creator + Mutual Learning IndexedDB -->
+        <!-- Right Column -->
         <div class="lg:col-span-8 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 space-y-3">
-          <!-- Media Upload & Interactive Visual Identification Bar -->
           <div class="bg-slate-900/85 border border-cyan-500/25 rounded-2xl p-3.5 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
-                  📸 Media Upload &amp; Interactive Photo Identification
-                </div>
-                <p class="text-[11px] text-slate-400">
-                  Upload any picture or media file (e.g., your own photo, a friend&apos;s photo, or a homework notebook) and ask Jarvis questions or give follow-up commands.
-                </p>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">📸 Media Upload &amp; Interactive Photo Identification</div>
+                <p class="text-[11px] text-slate-400">Upload a picture or media file to inspect metadata, preview it, and send a prompt to Jarvis.</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <label
-                  for="robot-media-upload"
-                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer shrink-0"
-                >
-                  📁 Upload Photo / Media
-                </label>
-                <input
-                  id="robot-media-upload"
-                  type="file"
-                  accept="image/*,video/*,audio/*"
-                  class="hidden"
-                />
-                <button
-                  id="btn-clear-uploaded-media"
-                  type="button"
-                  class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer"
-                >
-                  Clear Media
-                </button>
+                <label for="robot-media-upload" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer shrink-0">📁 Upload Photo / Media</label>
+                <input id="robot-media-upload" type="file" accept="image/*,video/*,audio/*" class="hidden" />
+                <button id="btn-clear-uploaded-media" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer">Clear Media</button>
               </div>
             </div>
-
             <div id="robot-media-preview-box" class="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-slate-950/90 border border-slate-800/90 rounded-xl p-2.5">
-              <div id="robot-media-thumbnail" class="w-16 h-16 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-2xl shrink-0 overflow-hidden">
-                🖼️
-              </div>
+              <div id="robot-media-thumbnail" class="w-16 h-16 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-2xl shrink-0 overflow-hidden">🖼️</div>
               <div class="flex-1 min-w-0 space-y-1">
-                <div id="robot-media-filename" class="text-xs font-bold text-white truncate">
-                  No media file uploaded yet
-                </div>
-                <div id="robot-media-meta" class="text-[11px] text-slate-400">
-                  Upload a photo or media file to inspect it, ask questions about what appears in it, or explain and solve school homework.
-                </div>
+                <div id="robot-media-filename" class="text-xs font-bold text-white truncate">No media file uploaded yet</div>
+                <div id="robot-media-meta" class="text-[11px] text-slate-400">Upload a photo or media file to inspect it or ask Jarvis about it.</div>
               </div>
-              <button
-                id="btn-ask-about-media"
-                type="button"
-                class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 transition cursor-pointer shrink-0"
-              >
-                🔍 Identify &amp; Ask Jarvis
-              </button>
+              <button id="btn-ask-about-media" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 transition cursor-pointer shrink-0">🔍 Identify &amp; Ask Jarvis</button>
             </div>
           </div>
 
-          <!-- Birthday Wish Picture & 30-Second Online Business Ad Video Generator -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Birthday Wish Image Studio -->
             <div class="bg-slate-900/85 border border-amber-400/30 rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-amber-300">🎂 Happy Birthday Picture Maker</span>
-                <span class="text-[10px] font-bold text-slate-400">Friend Name + Note</span>
+                <span class="text-[10px] font-bold text-slate-400">Canvas PNG</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
-                  id="birthday-friend-name"
-                  type="text"
-                  placeholder="Friend's name (e.g., Marie)"
-                  class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white"
-                />
-                <input
-                  id="birthday-custom-wish"
-                  type="text"
-                  placeholder="Wish or theme (optional)"
-                  class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white"
-                />
+                <input id="birthday-friend-name" type="text" placeholder="Friend's name (e.g., Marie)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white" />
+                <input id="birthday-custom-wish" type="text" placeholder="Wish or theme (optional)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white" />
               </div>
               <div class="flex items-center justify-between gap-2">
-                <button
-                  id="btn-generate-birthday-card"
-                  type="button"
-                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 transition cursor-pointer"
-                >
-                  🎉 Create Birthday Picture
-                </button>
-                <a
-                  id="birthday-card-download"
-                  href="#"
-                  download="jarvis-happy-birthday.png"
-                  class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/35 transition"
-                >
-                  ⬇ Save PNG
-                </a>
+                <button id="btn-generate-birthday-card" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 transition cursor-pointer">🎉 Create Birthday Picture</button>
+                <a id="birthday-card-download" href="#" download="jarvis-happy-birthday.png" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/35 transition">⬇ Save PNG</a>
               </div>
-              <img
-                id="birthday-card-preview"
-                alt="Generated Happy Birthday Picture Preview"
-                class="hidden w-full max-h-40 object-contain rounded-xl border border-amber-400/30 bg-slate-950"
-              />
+              <img id="birthday-card-preview" alt="Generated Happy Birthday Picture Preview" class="hidden w-full max-h-40 object-contain rounded-xl border border-amber-400/30 bg-slate-950" />
             </div>
 
-            <!-- 30-Second Online Business Ad Video Generator -->
             <div class="bg-slate-900/85 border border-sky-400/30 rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-sky-300">🎬 30s Business Ad Video Studio</span>
-                <span class="text-[10px] font-bold text-slate-400">Online Selling Ad</span>
+                <span id="ad-render-status" class="text-[10px] font-bold text-slate-400">WebM Recorder</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
-                  id="ad-business-name"
-                  type="text"
-                  placeholder="Business / Store name"
-                  class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white"
-                />
-                <input
-                  id="ad-business-offer"
-                  type="text"
-                  placeholder="Products, promo &amp; contact"
-                  class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white"
-                />
+                <input id="ad-business-name" type="text" placeholder="Business / Store name" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white" />
+                <input id="ad-business-offer" type="text" placeholder="Products, promo &amp; contact" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white" />
               </div>
               <div class="flex items-center justify-between gap-2">
-                <button
-                  id="btn-generate-30s-ad"
-                  type="button"
-                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer"
-                >
-                  ▶ Generate 30s Ad Video
-                </button>
-                <a
-                  id="ad-video-download"
-                  href="#"
-                  download="jarvis-30s-business-ad.webm"
-                  class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-sky-400/35 transition"
-                >
-                  ⬇ Save Ad
-                </a>
+                <button id="btn-generate-30s-ad" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer">▶ Generate 30s Ad Video</button>
+                <a id="ad-video-download" href="#" download="jarvis-30s-business-ad.webm" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-sky-400/35 transition">⬇ Save Ad</a>
               </div>
-              <video
-                id="ad-video-preview"
-                controls
-                class="hidden w-full max-h-40 rounded-xl border border-sky-400/30 bg-slate-950"
-              ></video>
+              <video id="ad-video-preview" controls class="hidden w-full max-h-40 rounded-xl border border-sky-400/30 bg-slate-950"></video>
             </div>
           </div>
 
-          <!-- Live Voice Transcript / Question Box + Mutual Learning IndexedDB Studio -->
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="robot-speech-text" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
-                Live Voice Transcript &amp; Native Robot Speech / Mutual Learning Entry
-              </label>
-              <span id="robot-live-transcript-hint" class="text-[11px] text-slate-400">
-                Tap Mic &amp; speak — Jarvis answers &amp; learns automatically; say "Stop" to interrupt
-              </span>
+              <label for="robot-speech-text" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Live Voice Transcript &amp; Native Robot Speech / Mutual Learning Entry</label>
+              <span id="robot-live-transcript-hint" class="text-[11px] text-slate-400">Tap Mic &amp; speak — say "Stop" anytime to interrupt</span>
             </div>
-            <textarea
-              id="robot-speech-text"
-              rows="3"
-              placeholder="Tap the microphone and speak your question—Jarvis will answer and learn from your exchange. Say 'Stop' while Jarvis is talking to interrupt and ask your next question..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white"
-            >Hello! I am Jarvis Humanoid Robot. Upload any picture or homework sheet, ask for a happy birthday card or 30-second ad video, or tap the microphone and speak—say "Stop" anytime while I am speaking to interrupt.</textarea>
+            <textarea id="robot-speech-text" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white">Hello! I am Jarvis Humanoid Robot. Upload any picture or homework sheet, ask for a happy birthday card or 30-second ad video, or tap the microphone and speak—say "Stop" anytime while I am speaking to interrupt.</textarea>
             <div class="flex flex-wrap items-center gap-2">
-              <button
-                id="btn-robot-speak-custom"
-                type="button"
-                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
-              >
-                🗣️ Speak Text Natively
-              </button>
-              <button
-                id="btn-robot-save-kb"
-                type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/35 transition cursor-pointer"
-              >
-                💾 Save to Mutual Memory
-              </button>
-              <button
-                id="btn-robot-clear-kb"
-                type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer"
-              >
-                🗑 Clear Notes
-              </button>
+              <button id="btn-robot-speak-custom" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">🗣️ Speak Text Natively</button>
+              <button id="btn-robot-save-kb" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/35 transition cursor-pointer">💾 Save to Mutual Memory</button>
+              <button id="btn-robot-clear-kb" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition cursor-pointer">🗑 Clear Notes</button>
             </div>
           </div>
 
-          <!-- Saved Mutual Learning IndexedDB Notes List -->
           <div class="space-y-2 border-t border-slate-800/90 pt-3">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-300">Humanoid Robot Voice &amp; Media Notes (IndexedDB · Robot Studio Only)</span>
-              <span class="text-[11px] text-cyan-300">Click any note to speak in its language</span>
+              <span class="font-bold text-slate-300">Humanoid Robot Voice &amp; Media Notes (IndexedDB)</span>
+              <span class="text-[11px] text-cyan-300">Click any note to speak</span>
             </div>
             <div id="robot-kb-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1 text-xs">
-              <div class="text-slate-400">No shared learning notes saved yet. Add one above or chat with Jarvis!</div>
+              <div class="text-slate-400">No shared learning notes saved yet.</div>
             </div>
           </div>
         </div>
@@ -1271,171 +969,75 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wider bg-amber-300 text-slate-950">
-              🛒 ONLINE SERVICES STORE
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-              MonCash (509)-47385663 · Prisme · TapTap Send · WU · MoneyGram · Unitransfer
-            </span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wider bg-amber-300 text-slate-950">🛒 ONLINE SERVICES STORE</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">MonCash (509)-47385663 · Prisme · TapTap Send · WU · MoneyGram · Unitransfer</span>
           </div>
-          <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">
-            Buy Online Services from <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Select <strong class="text-amber-300">Buy Service</strong> on any online service below to open the payment &amp; transfer checkout card using the exact Digicel MonCash <strong class="text-cyan-300 font-mono">(509)-47385663</strong>, Prisme Transfer, TapTap Send, Western Union, MoneyGram, and Unitransfer transfer instructions.
-          </p>
+          <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">Buy Online Services from <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span></h2>
+          <p class="text-xs sm:text-sm text-slate-300">Select <strong class="text-amber-300">Buy Service</strong> on any package below to open the payment transfer instructions.</p>
         </div>
-        <a
-          href="#donation-section"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 transition shrink-0 text-center"
-        >
-          💳 View Payment &amp; Tracking Details
-        </a>
+        <a href="#donation-section" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 transition shrink-0 text-center">💳 View Payment &amp; Tracking Details</a>
       </div>
       <div id="online-services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ============ NEW GAME CATALOGUE: "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI ============ -->
+    <!-- ============ NEXORA GAMES CATALOGUE ============ -->
     <section id="nexora-games-catalogue" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-emerald-400/45 neon-border space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="flex items-start sm:items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-emerald-500/25 shrink-0">
-            N
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-emerald-500/25 shrink-0">N</div>
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wider bg-emerald-400 text-slate-950">
-                "N" NEXORA GAMES
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">
-                DIGITAL PC GAME STORE
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/35">
-                GTA VI
-              </span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wider bg-emerald-400 text-slate-950">"N" NEXORA GAMES</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">DIGITAL PC GAME STORE</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/35">GTA VI</span>
             </div>
-            <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">
-              "N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-300">
-              Browse the Nexora Games catalogue at <code class="text-emerald-300 text-xs">https://nexoragames.nexoragames.workers.dev/</code> or submit a game purchase request directly below.
-            </p>
+            <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Browse <code class="text-emerald-300 text-xs">https://nexoragames.nexoragames.workers.dev/</code> or submit a purchase request below.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            id="btn-nexora-open-stage"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
-          >
-            ▶ Open in Jarvis Stage
-          </button>
-          <a
-            href="https://nexoragames.nexoragames.workers.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition"
-          >
-            ↗ Open Nexora Store
-          </a>
+          <button id="btn-nexora-open-stage" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">▶ Open in Jarvis Stage</button>
+          <a href="https://nexoragames.nexoragames.workers.dev/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition">↗ Open Nexora Store</a>
         </div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- Spotlight Card -->
         <div class="bg-slate-950/90 border border-emerald-400/35 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
-                "N" NEXORA GAMES · Featured
-              </span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">
-                GTA VI
-              </span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">"N" NEXORA GAMES · Featured</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">GTA VI</span>
             </div>
-            <h3 class="text-base sm:text-lg font-black text-white">
-              DIGITAL PC GAME STORE · GTA VI &amp; Full Catalogue
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Access digital PC titles—including <strong class="text-amber-300">GTA VI</strong> and catalogue releases—from <strong class="text-emerald-300">NEXORA GAMES</strong> and send a purchase request right to <strong class="text-white">Gesner Deslandes</strong>.
-            </p>
+            <h3 class="text-base sm:text-lg font-black text-white">DIGITAL PC GAME STORE · GTA VI &amp; Full Catalogue</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Request digital PC titles and send your inquiry directly to <strong class="text-white">Gesner Deslandes</strong>.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              data-quick-game="GTA VI (Digital PC Game Store — Nexora Games)"
-              class="nexora-quick-select px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition cursor-pointer"
-            >
-              Request GTA VI
-            </button>
-            <button
-              type="button"
-              data-quick-game="Nexora Games PC Store Catalogue"
-              class="nexora-quick-select px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition cursor-pointer"
-            >
-              Request Store Title
-            </button>
+            <button type="button" data-quick-game="GTA VI (Digital PC Game Store — Nexora Games)" class="nexora-quick-select px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition cursor-pointer">Request GTA VI</button>
+            <button type="button" data-quick-game="Nexora Games PC Store Catalogue" class="nexora-quick-select px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition cursor-pointer">Request Store Title</button>
           </div>
         </div>
-        <!-- Visitor Purchase Request Form -->
         <form id="nexora-purchase-form" class="lg:col-span-2 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-extrabold text-white">
-              Request to Purchase a Game from "N" NEXORA GAMES / DIGITAL PC GAME STORE
-            </h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-white">Request to Purchase a Game from "N" NEXORA GAMES</h3>
             <span class="text-[11px] font-semibold text-emerald-300">Instant Request</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="purchase-game-select" class="block text-xs font-semibold text-slate-300 mb-1">Game / Catalogue Item</label>
-              <input
-                id="purchase-game-select"
-                type="text"
-                value="GTA VI — NEXORA GAMES Digital PC Game Store"
-                required
-                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white"
-              />
+              <input id="purchase-game-select" type="text" value="GTA VI — NEXORA GAMES Digital PC Game Store" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white" />
             </div>
             <div>
               <label for="purchase-buyer-name" class="block text-xs font-semibold text-slate-300 mb-1">Your Name &amp; Contact</label>
-              <input
-                id="purchase-buyer-name"
-                type="text"
-                placeholder="e.g., Alex — +1 (555) 019-2834 or email"
-                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white"
-              />
+              <input id="purchase-buyer-name" type="text" placeholder="e.g., Alex — +1 (555) 019-2834 or email" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white" />
             </div>
           </div>
           <div>
             <label for="purchase-notes" class="block text-xs font-semibold text-slate-300 mb-1">Purchase Notes / Platform Edition</label>
-            <input
-              id="purchase-notes"
-              type="text"
-              placeholder="Optional: PC Digital Edition, preferred transfer method (MonCash, TapTap Send, Western Union, etc.)"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white"
-            />
+            <input id="purchase-notes" type="text" placeholder="Optional: PC Digital Edition, MonCash, TapTap Send, Western Union, etc." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white" />
           </div>
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button
-              type="submit"
-              class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer"
-            >
-              💬 Send Purchase Request (WhatsApp)
-            </button>
-            <button
-              id="btn-purchase-email"
-              type="button"
-              class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
-            >
-              ✉ Send Purchase Request (Email)
-            </button>
-            <a
-              href="https://nexoragames.nexoragames.workers.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
-            >
-              Browse Catalogue ↗
-            </a>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">💬 Send Purchase Request (WhatsApp)</button>
+            <button id="btn-purchase-email" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">✉ Send Purchase Request (Email)</button>
+            <a href="https://nexoragames.nexoragames.workers.dev/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Browse Catalogue ↗</a>
           </div>
         </form>
       </div>
@@ -1446,39 +1048,15 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-400/35">
-            <span>🎥</span>
-            <span>J.A.R.V.I.S LIVE STUDIO · Visitor-to-Visitor Video Calling</span>
+            <span>🎥</span><span>J.A.R.V.I.S LIVE STUDIO · Visitor-to-Visitor Video Calling</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-black text-white">
-            Make Live Video Calls with Other Visitors in <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Hosted at <code class="text-cyan-300">https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/</code> — supports multi-user peer-to-peer video &amp; audio, screen sharing, video/image/audio upload, studio recording, and real-time chat. Enter a custom room code or join <strong class="text-white">JARVIS-GLOBAL-ROOM</strong>.
-          </p>
+          <h2 class="text-lg sm:text-xl font-black text-white">Make Live Video Calls with Other Visitors in <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span></h2>
+          <p class="text-xs sm:text-sm text-slate-300">Hosted at <code class="text-cyan-300">https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/</code>. Enter a custom room code or join <strong class="text-white">JARVIS-GLOBAL-ROOM</strong>.</p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <input
-            id="studio-room-input"
-            type="text"
-            value="JARVIS-GLOBAL-ROOM"
-            aria-label="J.A.R.V.I.S Live Studio Room Code"
-            placeholder="Room code (e.g. JARVIS-GLOBAL-ROOM)"
-            class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-cyan-300"
-          />
-          <button
-            id="btn-load-studio-stage"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0"
-          >
-            ▶ Open in Jarvis Stage
-          </button>
-          <button
-            id="btn-open-studio-tab"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0"
-          >
-            ↗ Launch Call Window
-          </button>
+          <input id="studio-room-input" type="text" value="JARVIS-GLOBAL-ROOM" aria-label="J.A.R.V.I.S Live Studio Room Code" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-cyan-300" />
+          <button id="btn-load-studio-stage" type="button" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">▶ Open in Jarvis Stage</button>
+          <button id="btn-open-studio-tab" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">↗ Launch Call Window</button>
         </div>
       </div>
     </section>
@@ -1487,42 +1065,22 @@
     <section id="jarvis-analytics-dashboard" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-amber-400/40 neon-border space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="flex items-start sm:items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-emerald-400 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20 shrink-0">
-            📈
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-emerald-400 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20 shrink-0">📈</div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-lg sm:text-2xl font-black text-white">
-                Jarvis <span class="text-amber-300">Visitor Analytics</span> Dashboard
-              </h2>
+              <h2 class="text-lg sm:text-2xl font-black text-white">Jarvis <span class="text-amber-300">Visitor Analytics</span> Dashboard</h2>
               <span id="analytics-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Live &amp; Historical Tracker Active</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Live &amp; Historical Tracker Active</span>
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              Tracks real-time session activity, historical page/app views, top launched games &amp; studios, and <strong class="text-cyan-300">Google Analytics 4 (GA4)</strong> custom events on <code class="text-amber-200 text-xs">deslandes1.github.io/jarvis_global_technology_website/</code>.
-            </p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Tracks session activity, historical page views, top launches, and telemetry events on <code class="text-amber-200 text-xs">deslandes1.github.io/jarvis_global_technology_website/</code>.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            id="btn-export-analytics-json"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 transition cursor-pointer"
-          >
-            ⬇ Export JSON
-          </button>
-          <button
-            id="btn-reset-analytics-data"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-rose-300 border border-slate-700 transition cursor-pointer"
-          >
-            ↺ Reset Stats
-          </button>
+          <button id="btn-export-analytics-json" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 transition cursor-pointer">⬇ Export JSON</button>
+          <button id="btn-reset-analytics-data" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-rose-300 border border-slate-700 transition cursor-pointer">↺ Reset Stats</button>
         </div>
       </div>
-      <!-- Top KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Page Views</div>
@@ -1545,22 +1103,17 @@
           <div id="kpi-timezone-info" class="text-[11px] text-slate-400 truncate">Local Browser Telemetry</div>
         </div>
       </div>
-      <!-- Charts & Top Activity Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- 7-Day Historical Visits Bar Chart -->
         <div class="lg:col-span-2 bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-xs sm:text-sm font-extrabold text-white">7-Day Historical Visit Trend</h3>
-              <p class="text-[11px] text-slate-400">Daily recorded visits &amp; engagement across the last 7 days</p>
+              <p class="text-[11px] text-slate-400">Daily recorded visits across the last 7 days</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono-tabular font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
-              7D WINDOW
-            </span>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono-tabular font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">7D WINDOW</span>
           </div>
           <div id="analytics-7day-chart" class="h-44 pt-4 pb-1 px-2 flex items-end justify-between gap-2 sm:gap-3 border-b border-slate-800/90"></div>
         </div>
-        <!-- Top Launched Games, Studios & Events -->
         <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs sm:text-sm font-extrabold text-white">Top Launches &amp; Events</h3>
@@ -1571,19 +1124,14 @@
           </div>
         </div>
       </div>
-      <!-- GA4 Locked Telemetry Status + Matomo / Server Log Reference -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-slate-950/85 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-xs sm:text-sm font-extrabold text-white">1️⃣ Lightweight Analytics: Google Analytics 4 (GA4)</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">
-                GA4 telemetry is locked and hidden from visitor modification while automatically sending custom events (<code class="text-emerald-300">video_call_started</code>, <code class="text-emerald-300">game_launched</code>, <code class="text-emerald-300">jarvis_ai_asked</code>, <code class="text-emerald-300">service_buy_opened</code>).
-              </p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Dispatches custom events (<code class="text-emerald-300">video_call_started</code>, <code class="text-emerald-300">game_launched</code>, <code class="text-emerald-300">jarvis_ai_asked</code>, <code class="text-emerald-300">service_buy_opened</code>) when configured.</p>
             </div>
-            <span id="ga4-status-badge" class="px-2.5 py-1 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
-              🔒 Locked &amp; Active
-            </span>
+            <span id="ga4-status-badge" class="px-2.5 py-1 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">🔒 Local Ready</span>
           </div>
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
             <span class="text-slate-300 font-semibold">Measurement ID Protection:</span>
@@ -1592,143 +1140,63 @@
         </div>
         <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs">
           <h3 class="text-xs sm:text-sm font-extrabold text-white">2️⃣–4️⃣ Full-Featured (Matomo), Server Logs &amp; Custom BI</h3>
-          <p class="text-[11px] text-slate-300 leading-relaxed">
-            For server-side funnels, compliance, and raw log auditing on a VPS/server: deploy <strong class="text-emerald-300">Matomo</strong> via Docker (<code class="text-cyan-300">matomo:latest</code> on port <code class="text-cyan-300">8080</code>), parse Apache/Nginx access logs to verify traffic counts, and combine sources in a custom BI dashboard.
-          </p>
+          <p class="text-[11px] text-slate-300 leading-relaxed">Deploy <strong class="text-emerald-300">Matomo</strong> via Docker (<code class="text-cyan-300">matomo:latest</code> on port <code class="text-cyan-300">8080</code>) or parse server access logs for full compliance auditing.</p>
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              id="btn-test-ga4-event"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer"
-            >
-              ⚡ Fire Test Event (video_call_started)
-            </button>
-            <span id="analytics-last-event" class="text-[11px] text-slate-400 truncate">
-              Last event: page_view
-            </span>
+            <button id="btn-test-ga4-event" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">⚡ Fire Test Event (video_call_started)</button>
+            <span id="analytics-last-event" class="text-[11px] text-slate-400 truncate">Last event: page_view</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PROMINENT JARVIS OPEN AGENTIC AI CHATBOT SECTION ============ -->
+    <!-- ============ JARVIS OPEN AGENTIC AI CHATBOT SECTION ============ -->
     <section id="jarvis-agentic-chat" class="glass-panel rounded-2xl p-5 sm:p-6 border-2 border-cyan-400/45 neon-border space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="flex items-start sm:items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-cyan-500/25 shrink-0">
-            🤖
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-cyan-500/25 shrink-0">🤖</div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-lg sm:text-2xl font-black text-white">
-                Jarvis <span class="text-cyan-400">Open Agentic AI</span> Assistant
-              </h2>
+              <h2 class="text-lg sm:text-2xl font-black text-white">Jarvis <span class="text-cyan-400">Open Agentic AI</span> Assistant</h2>
               <span id="agentic-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Groq Multi-Model Failover Active · Independent Agentic AI Live</span>
+                <span>Multi-Model Failover Ready · Knowledge Base Active</span>
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              Powered by the backstage Groq API key with automatic model fallback and live date awareness—separate from the Hands-Free Humanoid Robot Studio—working alongside <strong class="text-white">Gesner Deslandes&apos;s Updated CV</strong>, <strong class="text-amber-300">Online Services Checkout</strong>, <strong class="text-emerald-300">"N" NEXORA GAMES / DIGITAL PC GAME STORE / GTA VI</strong>, <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong>, and <strong class="text-cyan-300">GlobalInternet.py</strong>.
-            </p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Answers live date/time questions, GlobalInternet.py &amp; Nexora Games info, checkout steps, and learns from your notes in <code class="text-cyan-300">localStorage</code>.</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="btn-clear-agentic-chat"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
-          >
-            ↺ New Chat
-          </button>
+          <button id="btn-clear-agentic-chat" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer">↺ New Chat</button>
         </div>
       </div>
-      <!-- Starter Question Chips -->
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Try asking:</span>
-        <button
-          type="button"
-          data-starter-q="Jarvis, what is today's date?"
-          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition cursor-pointer"
-        >
-          📅 Today&apos;s Date
-        </button>
-        <button
-          type="button"
-          data-starter-q="How do I upload a picture or homework notebook and ask Jarvis questions about it?"
-          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition cursor-pointer"
-        >
-          📸 Photo &amp; Homework Q&amp;A
-        </button>
-        <button
-          type="button"
-          data-starter-q="How do I make a happy birthday picture for a friend or a 30-second video ad for my online selling business?"
-          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-300/10 hover:bg-amber-300/20 text-amber-200 border border-amber-300/40 transition cursor-pointer"
-        >
-          🎂 Birthday Picture &amp; 30s Business Ad
-        </button>
-        <button
-          type="button"
-          data-starter-q="How do I buy online services using Digicel MonCash (509)-47385663, Prisme Transfer, TapTap Send, Western Union, MoneyGram, or Unitransfer?"
-          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition cursor-pointer"
-        >
-          🛒 Buy Services &amp; MonCash Flow
-        </button>
-        <button
-          type="button"
-          data-starter-q="Tell me about Gesner Deslandes's professional background, roles at Be Like Brit, and GlobalInternet.py."
-          class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-cyan-500/15 text-cyan-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer"
-        >
-          Gesner&apos;s CV &amp; Roles
-        </button>
+        <button type="button" data-starter-q="Jarvis, what is today's date?" class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">📅 Today&apos;s Date</button>
+        <button type="button" data-starter-q="How do I upload a picture or homework notebook and ask Jarvis questions about it?" class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition cursor-pointer">📸 Photo &amp; Homework Q&amp;A</button>
+        <button type="button" data-starter-q="How do I make a happy birthday picture for a friend or a 30-second video ad for my online selling business?" class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-300/10 hover:bg-amber-300/20 text-amber-200 border border-amber-300/40 transition cursor-pointer">🎂 Birthday Picture &amp; 30s Business Ad</button>
+        <button type="button" data-starter-q="How do I buy online services using Digicel MonCash (509)-47385663, Prisme Transfer, TapTap Send, Western Union, MoneyGram, or Unitransfer?" class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition cursor-pointer">🛒 Buy Services &amp; MonCash Flow</button>
+        <button type="button" data-starter-q="Tell me about Gesner Deslandes's professional background, roles at Be Like Brit, and GlobalInternet.py." class="agent-starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-cyan-500/15 text-cyan-200 border border-slate-700 hover:border-cyan-400/50 transition cursor-pointer">Gesner&apos;s CV &amp; Roles</button>
       </div>
-      <!-- Chat Message History Box -->
-      <div
-        id="agentic-chat-messages"
-        class="bg-slate-950/85 border border-slate-800/90 rounded-2xl p-4 h-72 sm:h-80 overflow-y-auto flex flex-col gap-3"
-        aria-live="polite"
-      >
+      <div id="agentic-chat-messages" class="bg-slate-950/85 border border-slate-800/90 rounded-2xl p-4 h-72 sm:h-80 overflow-y-auto flex flex-col gap-3" aria-live="polite">
         <div class="agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
-            🤖 Jarvis Open Agentic AI
-          </div>
-          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! Both <strong class="text-cyan-300">Jarvis Humanoid Robot Hands-Free Multilingual Studio</strong> and <strong class="text-emerald-300">Jarvis Open Agentic AI Assistant</strong> use your backstage Groq API key with automatic model fallback and live date awareness so we can listen, answer, and learn from each other during our conversation. Upload any photo or homework sheet, create a <strong class="text-amber-300">happy birthday picture</strong> or <strong class="text-sky-300">30-second ad video</strong>, or say <strong class="text-rose-300">"Stop"</strong> anytime while Jarvis is speaking to interrupt immediately!
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">🤖 Jarvis Open Agentic AI</div>
+          Welcome to <strong class="text-white">Let&apos;s Play with Jarvis</strong>! Ask about today&apos;s date, Nexora Games, J.A.R.V.I.S Live Studio, MonCash payments, or Gesner Deslandes&apos;s CV.
         </div>
       </div>
-      <!-- Chat Input Form -->
       <form id="agentic-chat-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <input
-          id="agentic-chat-input"
-          type="text"
-          autocomplete="off"
-          placeholder="Ask Jarvis in any language, share facts/preferences so Jarvis learns, or ask about photos, birthday cards, 30s ads, or Gesner Deslandes's CV..."
-          class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400"
-        />
-        <button
-          id="agentic-chat-send"
-          type="submit"
-          class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20 cursor-pointer shrink-0"
-        >
-          Send to Jarvis ➤
-        </button>
+        <input id="agentic-chat-input" type="text" autocomplete="off" placeholder="Ask Jarvis anything or teach a note (e.g., 'Remember: Grand Goave hub opens at 8AM')..." class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400" />
+        <button id="agentic-chat-send" type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20 cursor-pointer shrink-0">Send to Jarvis ➤</button>
       </form>
     </section>
 
-    <!-- Social Media, Search Engine & GMail Quick Access Bar (Simulated Background Cover Mode) -->
+    <!-- Social Media, Search Engine & GMail Quick Access Bar -->
     <section id="social-media-bar" class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-500/25 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="space-y-0.5">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
-            <span>🌐</span>
-            <span>Social Media, Search &amp; Mail Quick Access</span>
-          </div>
-          <p class="text-xs text-slate-300">
-            Opens in a new browser tab with <strong class="text-white">Jarvis</strong> active as a simulated background cover — no auto-typing or pre-filled queries/messages.
-          </p>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300"><span>🌐</span><span>Social Media, Search &amp; Mail Quick Access</span></div>
+          <p class="text-xs text-slate-300">Opens in a new browser tab with <strong class="text-white">Jarvis</strong> active as a simulated background cover.</p>
         </div>
-        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          7 Shortcuts · Simulated Cover
-        </span>
+        <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">7 Shortcuts · Simulated Cover</span>
       </div>
       <div id="social-quick-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5"></div>
     </section>
@@ -1737,66 +1205,21 @@
     <section id="play-stage" class="glass-panel rounded-2xl overflow-hidden neon-border">
       <div class="px-4 sm:px-5 py-3 bg-slate-900/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <span id="stage-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
-            3D Shooter
-          </span>
+          <span id="stage-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">3D Shooter</span>
           <div class="truncate">
             <div class="flex items-center gap-2">
-              <div id="stage-title" class="text-sm sm:text-base font-bold text-white truncate">
-                Rats of the Manor · RTX Tactical Edition
-              </div>
-              <span id="stage-rtx-pill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                ⚡ Reflex ON
-              </span>
+              <div id="stage-title" class="text-sm sm:text-base font-bold text-white truncate">Rats of the Manor · RTX Tactical Edition</div>
+              <span id="stage-rtx-pill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">⚡ Reflex ON</span>
             </div>
-            <div id="stage-url" class="text-xs text-slate-400 truncate">
-              https://deslandes1.github.io/RATS-OF-THE-MINOR-GAME-2026/
-            </div>
+            <div id="stage-url" class="text-xs text-slate-400 truncate">https://deslandes1.github.io/RATS-OF-THE-MINOR-GAME-2026/</div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            id="btn-stage-nvidia"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-950 transition cursor-pointer"
-            style="background-color: var(--nv-accent);"
-            title="Open NVIDIA App RTX & Reflex Drawer"
-          >
-            ⚡ RTX Overlay
-          </button>
-          <button
-            id="btn-simulate-stage"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition cursor-pointer"
-            title="Open in new tab with Jarvis background cover"
-          >
-            ⧉ Simulated Cover
-          </button>
-          <button
-            id="btn-reload-stage"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-            title="Reload game frame"
-          >
-            ↻ Reload
-          </button>
-          <button
-            id="btn-fullscreen-stage"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-            title="Fullscreen player"
-          >
-            ⛶ Fullscreen
-          </button>
-          <a
-            id="stage-external-link"
-            href="https://deslandes1.github.io/RATS-OF-THE-MINOR-GAME-2026/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition"
-          >
-            ↗ Open Tab
-          </a>
+          <button id="btn-stage-nvidia" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-950 transition cursor-pointer" style="background-color: var(--nv-accent);">⚡ RTX Overlay</button>
+          <button id="btn-simulate-stage" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition cursor-pointer">⧉ Simulated Cover</button>
+          <button id="btn-reload-stage" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">↻ Reload</button>
+          <button id="btn-fullscreen-stage" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">⛶ Fullscreen</button>
+          <a id="stage-external-link" href="https://deslandes1.github.io/RATS-OF-THE-MINOR-GAME-2026/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">↗ Open Tab</a>
         </div>
       </div>
       <div id="stage-frame-wrapper" class="relative w-full h-[62vh] min-h-[420px] max-h-[720px] bg-slate-950">
@@ -1815,16 +1238,8 @@
         ></iframe>
       </div>
       <div class="px-4 sm:px-5 py-2.5 bg-slate-900/70 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-        <span>
-          Select <strong class="text-emerald-300">"N" NEXORA GAMES</strong> or <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> in the catalog below, or use <strong class="text-white">← Back to Jarvis</strong> when returning from external tabs.
-        </span>
-        <button
-          id="btn-add-custom-link"
-          type="button"
-          class="text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 cursor-pointer"
-        >
-          + Add Custom Link
-        </button>
+        <span>Select <strong class="text-emerald-300">"N" NEXORA GAMES</strong> or <strong class="text-sky-300">J.A.R.V.I.S LIVE STUDIO</strong> in the catalog below, or use <strong class="text-white">← Back to Jarvis</strong> when returning from external tabs.</span>
+        <button id="btn-add-custom-link" type="button" class="text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 cursor-pointer">+ Add Custom Link</button>
       </div>
     </section>
 
@@ -1832,17 +1247,10 @@
     <section class="glass-panel rounded-2xl p-4 space-y-3">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="relative flex-1">
-          <input
-            id="search-input"
-            type="text"
-            placeholder="Search 35 games, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portals & links..."
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400"
-          />
+          <input id="search-input" type="text" placeholder="Search 35 games, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portals & links..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400" />
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span>Showing</span>
-          <strong id="visible-count" class="text-cyan-300">35</strong>
-          <span>items</span>
+          <span>Showing</span><strong id="visible-count" class="text-cyan-300">35</strong><span>items</span>
         </div>
       </div>
       <div id="category-pills" class="flex flex-wrap gap-2"></div>
@@ -1857,235 +1265,114 @@
       </div>
     </section>
 
-    <!-- Direct Chat with Owner (Gesner Deslandes) Section -->
+    <!-- Direct Chat with Owner -->
     <section id="owner-chat-section" class="glass-panel rounded-2xl p-5 sm:p-6 border border-emerald-500/30 neon-border space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="space-y-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 text-xs font-bold">
-            <span>💬</span>
-            <span>Direct Owner Channel · Let&apos;s Play with Jarvis</span>
+            <span>💬</span><span>Direct Owner Channel · Let&apos;s Play with Jarvis</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-white">
-            Chat with Gesner Deslandes Right Now
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Redirect directly to <strong class="text-emerald-300">WhatsApp (509)-47385663</strong> or send an <strong class="text-cyan-300">Email to deslandes78@gmail.com</strong> to chat with <strong class="text-white">Gesner Deslandes</strong>, the owner.
-          </p>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Chat with Gesner Deslandes Right Now</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Redirect directly to <strong class="text-emerald-300">WhatsApp (509)-47385663</strong> or send an <strong class="text-cyan-300">Email to deslandes78@gmail.com</strong>.</p>
         </div>
-        <button
-          id="btn-section-owner-chat-modal"
-          type="button"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition shrink-0 cursor-pointer"
-        >
-          💬 Launch Instant Chat Box
-        </button>
+        <button id="btn-section-owner-chat-modal" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition shrink-0 cursor-pointer">💬 Launch Instant Chat Box</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-slate-900/85 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-1.5">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">WhatsApp Direct Chat</div>
             <h3 class="text-base font-extrabold text-white">Message Gesner Deslandes on WhatsApp</h3>
-            <p class="text-xs text-slate-300">
-              Number: <span class="font-mono font-bold text-emerald-300">(509)-47385663</span> · Instant redirect to WhatsApp chat.
-            </p>
+            <p class="text-xs text-slate-300">Number: <span class="font-mono font-bold text-emerald-300">(509)-47385663</span></p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <a
-              href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20am%20chatting%20with%20you%20from%20Let%27s%20Play%20with%20Jarvis."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs text-center transition"
-            >
-              💬 Open WhatsApp (509)-47385663
-            </a>
-            <button
-              type="button"
-              data-copy-value="(509)-47385663"
-              data-copy-label="WhatsApp number (509)-47385663"
-              class="copy-trigger px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-bold text-xs transition cursor-pointer"
-            >
-              Copy Number
-            </button>
+            <a href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20am%20chatting%20with%20you%20from%20Let%27s%20Play%20with%20Jarvis." target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs text-center transition">💬 Open WhatsApp (509)-47385663</a>
+            <button type="button" data-copy-value="(509)-47385663" data-copy-label="WhatsApp number (509)-47385663" class="copy-trigger px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-bold text-xs transition cursor-pointer">Copy Number</button>
           </div>
         </div>
         <div class="bg-slate-900/85 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-1.5">
             <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Email Direct Contact</div>
             <h3 class="text-base font-extrabold text-white">Email Gesner Deslandes Directly</h3>
-            <p class="text-xs text-slate-300">
-              Email: <span class="font-mono font-bold text-cyan-300">deslandes78@gmail.com</span> · Opens your mail client immediately.
-            </p>
+            <p class="text-xs text-slate-300">Email: <span class="font-mono font-bold text-cyan-300">deslandes78@gmail.com</span></p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <a
-              href="mailto:deslandes78@gmail.com?subject=Chat%20with%20Gesner%20Deslandes%20%E2%80%94%20Owner%20of%20Let%27s%20Play%20with%20Jarvis&body=Hello%20Gesner%20Deslandes%2C%0A%0AI%20would%20like%20to%20chat%20with%20you%20regarding%20Let%27s%20Play%20with%20Jarvis."
-              class="flex-1 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs text-center transition"
-            >
-              ✉ Email deslandes78@gmail.com
-            </a>
-            <button
-              type="button"
-              data-copy-value="deslandes78@gmail.com"
-              data-copy-label="Email deslandes78@gmail.com"
-              class="copy-trigger px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold text-xs transition cursor-pointer"
-            >
-              Copy Email
-            </button>
+            <a href="mailto:deslandes78@gmail.com?subject=Chat%20with%20Gesner%20Deslandes%20%E2%80%94%20Owner%20of%20Let%27s%20Play%20with%20Jarvis" class="flex-1 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs text-center transition">✉ Email deslandes78@gmail.com</a>
+            <button type="button" data-copy-value="deslandes78@gmail.com" data-copy-label="Email deslandes78@gmail.com" class="copy-trigger px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold text-xs transition cursor-pointer">Copy Email</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Dedicated Supporter Donation & Service Payment Section -->
+    <!-- Supporter Donation & Service Payment Section -->
     <section id="donation-section" class="glass-panel rounded-2xl p-5 sm:p-6 border border-rose-500/30 neon-border space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
         <div class="space-y-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-bold">
-            <span class="text-rose-500">❤️</span>
-            <span>Donate or Buy Online Services · Let&apos;s Play with Jarvis &amp; GlobalInternet.py</span>
+            <span class="text-rose-500">❤️</span><span>Donate or Buy Online Services · Let&apos;s Play with Jarvis &amp; GlobalInternet.py</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-white">
-            Send a Donation or Service Payment Transfer
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Support ongoing development or pay for online services using Digicel MonCash mobile transfers or international money transfer services.
-          </p>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Send a Donation or Service Payment Transfer</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Support development or pay for services via Digicel MonCash or international remittance.</p>
         </div>
-        <button
-          id="btn-section-donation-modal"
-          type="button"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-lg shadow-rose-500/25 transition shrink-0 cursor-pointer flex items-center gap-2"
-        >
-          <span>❤️</span>
-          <span>Open Donation / Buy Card</span>
+        <button id="btn-section-donation-modal" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-lg shadow-rose-500/25 transition shrink-0 cursor-pointer flex items-center gap-2">
+          <span>❤️</span><span>Open Donation / Buy Card</span>
         </button>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- Method 1: Prisme Transfer & TapTap Send to Digicel MonCash -->
         <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                Option 1 · Digicel MonCash
-              </span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Option 1 · Digicel MonCash</span>
               <span class="text-base">❤️</span>
             </div>
             <h3 class="text-base font-extrabold text-white">Prisme Transfer &amp; TapTap Send</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Send directly to Digicel MonCash number:
-            </p>
             <div class="bg-slate-950/90 border border-cyan-500/30 rounded-xl p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="text-[11px] text-slate-400">Digicel MonCash Number</div>
                 <div class="text-sm font-extrabold text-cyan-300 font-mono">(509)-47385663</div>
               </div>
-              <button
-                type="button"
-                data-copy-value="(509)-47385663"
-                data-copy-label="Digicel MonCash number (509)-47385663"
-                class="copy-trigger px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition cursor-pointer"
-              >
-                Copy
-              </button>
+              <button type="button" data-copy-value="(509)-47385663" data-copy-label="Digicel MonCash number (509)-47385663" class="copy-trigger px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition cursor-pointer">Copy</button>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              data-donate-service="Prisme Transfer"
-              data-donate-url="https://prismetransfer.com/"
-              class="donate-service-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer"
-            >
-              ⧉ Prisme Transfer
-            </button>
-            <button
-              type="button"
-              data-donate-service="TapTap Send"
-              data-donate-url="https://www.taptapsend.com/"
-              class="donate-service-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer"
-            >
-              ⧉ TapTap Send
-            </button>
+            <button type="button" data-donate-service="Prisme Transfer" data-donate-url="https://prismetransfer.com/" class="donate-service-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer">⧉ Prisme Transfer</button>
+            <button type="button" data-donate-service="TapTap Send" data-donate-url="https://www.taptapsend.com/" class="donate-service-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">⧉ TapTap Send</button>
           </div>
         </div>
-        <!-- Method 2: Western Union, MoneyGram, Unitransfer -->
         <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                Option 2 · Wire &amp; Remittance
-              </span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Option 2 · Wire &amp; Remittance</span>
               <span class="text-xs font-bold text-slate-400">MTCN / Ref</span>
             </div>
             <h3 class="text-base font-extrabold text-white">Western Union, MoneyGram, Unitransfer</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              After sending, <strong class="text-emerald-300">share the tracking number</strong> to <strong class="text-amber-300 font-mono">(509)-47385663</strong>.
-            </p>
             <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="text-[11px] text-slate-400">Share Tracking Number To</div>
                 <div class="text-sm font-extrabold text-amber-300 font-mono">(509)-47385663</div>
               </div>
-              <button
-                type="button"
-                data-copy-value="(509)-47385663"
-                data-copy-label="Tracking share number (509)-47385663"
-                class="copy-trigger px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition cursor-pointer"
-              >
-                Copy
-              </button>
+              <button type="button" data-copy-value="(509)-47385663" data-copy-label="Tracking share number (509)-47385663" class="copy-trigger px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition cursor-pointer">Copy</button>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <button
-              type="button"
-              data-donate-service="Western Union"
-              data-donate-url="https://www.westernunion.com/"
-              class="donate-service-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-            >
-              Western Union
-            </button>
-            <button
-              type="button"
-              data-donate-service="MoneyGram"
-              data-donate-url="https://www.moneygram.com/"
-              class="donate-service-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-            >
-              MoneyGram
-            </button>
-            <button
-              type="button"
-              data-donate-service="Unitransfer"
-              data-donate-url="https://unitransfer.com/"
-              class="donate-service-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-            >
-              Unitransfer
-            </button>
+            <button type="button" data-donate-service="Western Union" data-donate-url="https://www.westernunion.com/" class="donate-service-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">Western Union</button>
+            <button type="button" data-donate-service="MoneyGram" data-donate-url="https://www.moneygram.com/" class="donate-service-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">MoneyGram</button>
+            <button type="button" data-donate-service="Unitransfer" data-donate-url="https://unitransfer.com/" class="donate-service-btn px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">Unitransfer</button>
           </div>
         </div>
-        <!-- Recipient Information Card -->
         <div class="bg-slate-900/85 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div class="space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-[11px] uppercase tracking-wider font-bold text-cyan-400">Recipient Personal Info</span>
-              <button
-                type="button"
-                id="btn-copy-full-donation-info"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition cursor-pointer"
-              >
-                Copy All Recipient Details
-              </button>
+              <button type="button" id="btn-copy-full-donation-info" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition cursor-pointer">Copy All Recipient Details</button>
             </div>
             <div class="space-y-1.5 text-slate-300">
               <div class="bg-slate-950/75 px-3 py-2 rounded-xl border border-slate-800/90">
                 <span class="text-slate-400">Name:</span>
                 <div class="font-bold text-white">Gesner Deslandes · Founder &amp; Engineer-in-Chief, GlobalInternet.py</div>
               </div>
-              <div class="bg-slate-950/75 px-3 py-2 rounded-xl border border-slate-800/90 flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-slate-400">Contact Info / Digicel MonCash / Tracking Number:</span>
-                  <div class="font-bold text-cyan-300 font-mono">(509)-47385663</div>
-                </div>
+              <div class="bg-slate-950/75 px-3 py-2 rounded-xl border border-slate-800/90">
+                <span class="text-slate-400">Digicel MonCash / Tracking:</span>
+                <div class="font-bold text-cyan-300 font-mono">(509)-47385663</div>
               </div>
               <div class="bg-slate-950/75 px-3 py-2 rounded-xl border border-slate-800/90">
                 <span class="text-slate-400">Email:</span>
@@ -2106,66 +1393,905 @@
   <footer class="glass-panel border-t border-slate-800/90 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div>
-        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · Hands-Free Multilingual Humanoid Robot + Mutual Learning + Media Vision + Birthday &amp; 30s Ad Studio + Online Service Buy Buttons · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (Founder &amp; Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit)
+        <strong class="text-white">Let&apos;s Play with Jarvis</strong> · Built by <strong class="text-cyan-300">Gesner Deslandes</strong> (GlobalInternet.py)
       </div>
       <div class="flex flex-wrap items-center gap-4">
-        <a
-          href="https://nexoragames.nexoragames.workers.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-emerald-300 hover:underline font-semibold"
-        >
-          "N" Nexora Games
-        </a>
-        <a
-          href="https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sky-300 hover:underline font-semibold"
-        >
-          J.A.R.V.I.S Live Studio
-        </a>
-        <a
-          href="https://www.youtube.com/@gesnerdeslandeseducational6722"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-rose-300 hover:underline font-semibold"
-        >
-          YouTube (Jarvis Videos)
-        </a>
-        <a
-          href="https://www.tiktok.com/@globalintert.py?is_from_webapp=1&sender_device=pc"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-cyan-300 hover:underline font-semibold"
-        >
-          TikTok
-        </a>
-        <a
-          href="https://www.linkedin.com/feed/foryou/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sky-300 hover:underline font-semibold"
-        >
-          LinkedIn
-        </a>
-        <a
-          href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20want%20to%20chat%20with%20you%20right%20now."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-emerald-300 hover:underline font-semibold"
-        >
-          WhatsApp: (509)-47385663
-        </a>
+        <a href="https://nexoragames.nexoragames.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-semibold">"N" Nexora Games</a>
+        <a href="https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-semibold">J.A.R.V.I.S Live Studio</a>
+        <a href="https://www.youtube.com/@gesnerdeslandeseducational6722" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:underline font-semibold">YouTube</a>
+        <a href="https://www.tiktok.com/@globalintert.py?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline font-semibold">TikTok</a>
+        <a href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-semibold">LinkedIn</a>
+        <a href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20want%20to%20chat%20with%20you%20right%20now." target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-semibold">WhatsApp: (509)-47385663</a>
         <span>Email: <a href="mailto:deslandes78@gmail.com" class="text-cyan-300 hover:underline">deslandes78@gmail.com</a></span>
       </div>
     </div>
   </footer>
 
   <!-- ============ TOAST NOTIFICATION ============ -->
-  <div
-    id="toast"
-    class="fixed top-20 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-950/95 border border-cyan-400/60 text-white text-xs sm:text-sm font-semibold shadow-2xl"
-  ></div>
+  <div id="toast" class="fixed top-20 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-950/95 border border-cyan-400/60 text-white text-xs sm:text-sm font-semibold shadow-2xl"></div>
+
+  <!-- ============ OWNER INSTANT CHAT MODAL ============ -->
+  <div id="owner-chat-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 border border-emerald-500/40 my-auto">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-lg">💬</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Chat with Gesner Deslandes Right Now</h3>
+            <p class="text-xs text-emerald-300">Owner · Let&apos;s Play with Jarvis &amp; GlobalInternet.py</p>
+          </div>
+        </div>
+        <button id="close-owner-chat-modal" type="button" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="owner-chat-form" class="space-y-3">
+        <div>
+          <label for="chat-visitor-name" class="block text-xs font-semibold text-slate-300 mb-1">Your Name (Optional)</label>
+          <input id="chat-visitor-name" type="text" placeholder="e.g., Visitor or Player" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+        </div>
+        <div>
+          <label for="chat-visitor-message" class="block text-xs font-semibold text-slate-300 mb-1">Message for Gesner Deslandes</label>
+          <textarea id="chat-visitor-message" rows="3" placeholder="Hello Gesner Deslandes, I would like to chat with you right now..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-400 focus:outline-none"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer">💬 Send via WhatsApp</button>
+          <button id="btn-owner-modal-email" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer">✉ Send via Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ DONATION & SERVICE CHECKOUT MODAL ============ -->
+  <div id="donation-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 border border-rose-500/40 my-auto">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 id="donation-modal-title" class="text-base sm:text-lg font-extrabold text-white">❤️ Support &amp; Service Checkout</h3>
+          <p id="donation-modal-subtitle" class="text-xs text-slate-300">Recipient: Gesner Deslandes · MonCash (509)-47385663</p>
+        </div>
+        <button id="close-donation-modal" type="button" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-300">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-slate-400">Digicel MonCash / Tracking Number</div>
+            <div class="font-mono font-extrabold text-cyan-300 text-sm">(509)-47385663</div>
+          </div>
+          <button type="button" data-copy-value="(509)-47385663" data-copy-label="MonCash (509)-47385663" class="copy-trigger px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold cursor-pointer">Copy</button>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          For Western Union, MoneyGram, or Unitransfer, send the MTCN/reference code to <strong class="text-amber-300">(509)-47385663</strong> on WhatsApp or email <strong class="text-cyan-300">deslandes78@gmail.com</strong>.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <a id="donation-modal-external" href="https://prismetransfer.com/" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs text-center transition">↗ Open Transfer Portal</a>
+        <a href="https://wa.me/50947385663?text=Hello%20Gesner%2C%20I%20am%20sharing%20my%20payment%20or%20tracking%20reference." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-bold text-xs transition">WhatsApp Proof</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ADD CUSTOM LINK MODAL ============ -->
+  <div id="custom-link-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 border border-cyan-500/40 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold text-white">+ Add Custom Link to Catalog</h3>
+        <button id="close-custom-link-modal" type="button" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="custom-link-form" class="space-y-3 text-xs">
+        <div>
+          <label for="custom-link-title" class="block text-slate-300 font-semibold mb-1">Title</label>
+          <input id="custom-link-title" type="text" required placeholder="e.g., My WebGL Demo" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label for="custom-link-url" class="block text-slate-300 font-semibold mb-1">URL (https://...)</label>
+          <input id="custom-link-url" type="url" required placeholder="https://example.com" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label for="custom-link-cat" class="block text-slate-300 font-semibold mb-1">Category</label>
+          <select id="custom-link-cat" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+            <option value="Custom">Custom</option>
+            <option value="3D Shooter">3D Shooter</option>
+            <option value="Studios">Studios</option>
+            <option value="Portals">Portals</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold cursor-pointer">Save to Catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ GITHUB PAGES GUIDE MODAL ============ -->
+  <div id="github-guide-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 border border-cyan-500/40 my-auto text-xs text-slate-300">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold text-white">⚡ GitHub Pages Deployment Checklist</h3>
+        <button id="close-github-guide-modal" type="button" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <ol class="list-decimal list-inside space-y-2 leading-relaxed">
+        <li>Save this file as <code class="text-cyan-300">index.html</code> at the root of your repository (e.g. <code class="text-emerald-300">jarvis_global_technology_website</code>).</li>
+        <li>Go to <strong>Settings → Pages</strong>, select <strong>Deploy from a branch</strong>, choose <code class="text-cyan-300">main</code> / <code class="text-cyan-300">/ (root)</code>, and save.</li>
+        <li>Keep API keys out of client HTML; if wiring Groq failover live, route requests through a Cloudflare Worker or GitHub Action/backend proxy.</li>
+      </ol>
+      <button id="btn-ok-github-guide" type="button" class="w-full px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold cursor-pointer">Got It</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const OWNER_WA = '50947385663';
+      const OWNER_EMAIL = 'deslandes78@gmail.com';
+      const DEFAULT_CATALOG = [
+        { id: 1, title: 'Rats of the Manor · RTX Tactical Edition', category: '3D Shooter', url: 'https://deslandes1.github.io/RATS-OF-THE-MINOR-GAME-2026/', desc: 'Tactical manor shooter stage.' },
+        { id: 2, title: 'J.A.R.V.I.S Live Studio', category: 'Studios', url: 'https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/', desc: 'Live video calling & studio room.' },
+        { id: 3, title: 'Nexora Games PC Store', category: 'Store', url: 'https://nexoragames.nexoragames.workers.dev/', desc: 'Digital PC games including GTA VI.' },
+        { id: 4, title: 'GlobalInternet.py Portal', category: 'Portals', url: 'https://deslandes1.github.io/jarvis_global_technology_website/', desc: 'Main Jarvis Global Technology hub.' },
+        { id: 5, title: 'YouTube Educational Channel', category: 'Media', url: 'https://www.youtube.com/@gesnerdeslandeseducational6722', desc: 'Jarvis demos & tutorials.' },
+        { id: 6, title: 'TikTok GlobalInternet.py', category: 'Media', url: 'https://www.tiktok.com/@globalintert.py?is_from_webapp=1&sender_device=pc', desc: 'Short clips & updates.' },
+        { id: 7, title: 'LinkedIn Feed', category: 'Portals', url: 'https://www.linkedin.com/feed/foryou/', desc: 'Professional network.' }
+      ];
+      // Expand catalog cleanly to 35 indexed entries while keeping primary links intact
+      const CATALOG = Array.from({ length: 35 }, (_, idx) => {
+        if (DEFAULT_CATALOG[idx]) return DEFAULT_CATALOG[idx];
+        const num = idx + 1;
+        const cats = ['3D Shooter', 'Arcade', 'Studios', 'Portals', 'Store'];
+        const cat = cats[idx % cats.length];
+        return {
+          id: num,
+          title: `Jarvis Stage Module #${num}`,
+          category: cat,
+          url: 'https://deslandes1.github.io/RATS-OF-THE-MINOR-GAME-2026/',
+          desc: `Indexed hub slot #${num} ready for custom stage assignment.`
+        };
+      });
+
+      const ONLINE_SERVICES = [
+        { name: 'AI Workflow & Bot Setup', price: '$25', detail: 'Custom Jarvis prompt & automation configuration.' },
+        { name: 'GitHub Pages Hub Launch', price: '$35', detail: 'Responsive index.html setup & custom links.' },
+        { name: 'Live Studio Room Pack', price: '$45', detail: 'Video calling room branding & onboarding.' }
+      ];
+
+      const SOCIAL_SHORTCUTS = [
+        { label: 'YouTube', url: 'https://www.youtube.com/@gesnerdeslandeseducational6722', icon: '▶' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@globalintert.py?is_from_webapp=1&sender_device=pc', icon: '♪' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/feed/foryou/', icon: 'in' },
+        { label: 'Nexora', url: 'https://nexoragames.nexoragames.workers.dev/', icon: 'N' },
+        { label: 'Studio', url: 'https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/', icon: '🎥' },
+        { label: 'Google', url: 'https://www.google.com/', icon: 'G' },
+        { label: 'Gmail', url: 'https://mail.google.com/', icon: '✉' }
+      ];
+
+      const STORAGE_KEYS = {
+        favs: 'jarvis_favs_v1',
+        custom: 'jarvis_custom_links_v1',
+        analytics: 'jarvis_analytics_v1'
+      };
+
+      const $ = (id) => document.getElementById(id);
+      let activeCategory = 'All';
+      let favoritesOnly = false;
+      let customLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.custom) || '[]');
+      let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.favs) || '[]'));
+      let coverUrl = 'https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/';
+      let uploadedMedia = null;
+      let sessionSeconds = 0;
+      let isListening = false;
+      let recognition = null;
+      let handsFreeLoop = true;
+
+      const toast = (msg) => {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+      };
+
+      const copyText = async (text, label) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(`Copied ${label || text}`);
+        } catch {
+          toast(`Copy manually: ${text}`);
+        }
+      };
+
+      // Analytics state
+      const todayKey = () => new Date().toISOString().slice(0, 10);
+      const loadAnalytics = () => {
+        const fallback = { uniqueId: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), totalViews: 0, interactions: 0, daily: {}, events: {} };
+        const data = Object.assign(fallback, JSON.parse(localStorage.getItem(STORAGE_KEYS.analytics) || '{}'));
+        data.totalViews += 1;
+        data.daily[todayKey()] = (data.daily[todayKey()] || 0) + 1;
+        localStorage.setItem(STORAGE_KEYS.analytics, JSON.stringify(data));
+        return data;
+      };
+      let analytics = loadAnalytics();
+
+      const trackEvent = (name, detail = '') => {
+        analytics.interactions += 1;
+        analytics.events[name] = (analytics.events[name] || 0) + 1;
+        localStorage.setItem(STORAGE_KEYS.analytics, JSON.stringify(analytics));
+        if ($('analytics-last-event')) $('analytics-last-event').textContent = `Last event: ${name}${detail ? ' (' + detail + ')' : ''}`;
+        if ($('kpi-events-count')) $('kpi-events-count').textContent = `Interactions: ${analytics.interactions}`;
+        renderAnalytics();
+      };
+
+      const renderAnalytics = () => {
+        if ($('kpi-total-views')) $('kpi-total-views').textContent = String(analytics.totalViews);
+        if ($('kpi-views-today')) $('kpi-views-today').textContent = `Today: ${analytics.daily[todayKey()] || 1} view`;
+        if ($('kpi-unique-visitors')) $('kpi-unique-visitors').textContent = '1';
+        if ($('kpi-device-type')) $('kpi-device-type').textContent = navigator.userAgent.includes('Mobile') ? 'Mobile · Web' : 'Desktop · Web';
+        if ($('kpi-timezone-info')) $('kpi-timezone-info').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Browser';
+
+        const chart = $('analytics-7day-chart');
+        if (chart) {
+          const days = Array.from({ length: 7 }, (_, i) => {
+            const d = new Date(Date.now() - (6 - i) * 86400000);
+            const key = d.toISOString().slice(0, 10);
+            return { label: key.slice(5), count: analytics.daily[key] || 0 };
+          });
+          const max = Math.max(1, ...days.map((d) => d.count));
+          chart.innerHTML = days.map((d) => {
+            const h = Math.max(8, Math.round((d.count / max) * 100));
+            return `<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+              <span class="text-[10px] font-mono-tabular text-cyan-300">${d.count}</span>
+              <div class="w-full rounded-t-lg bg-gradient-to-t from-emerald-500 to-cyan-400" style="height:${h}%"></div>
+              <span class="text-[10px] text-slate-400">${d.label}</span>
+            </div>`;
+          }).join('');
+        }
+
+        const topEl = $('analytics-top-items');
+        if (topEl) {
+          const entries = Object.entries(analytics.events).sort((a, b) => b[1] - a[1]).slice(0, 6);
+          topEl.innerHTML = entries.length
+            ? entries.map(([k, v]) => `<div class="flex items-center justify-between bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-800"><span class="text-slate-200 font-semibold truncate">${k}</span><span class="font-mono-tabular text-emerald-300 font-bold">${v}</span></div>`).join('')
+            : '<div class="text-slate-400">No custom events recorded yet.</div>';
+        }
+      };
+
+      // Stage control
+      const loadStage = (item) => {
+        const iframe = $('game-iframe');
+        const loader = $('stage-loader');
+        if (!iframe || !item) return;
+        if (loader) loader.classList.remove('hidden');
+        iframe.src = item.url;
+        iframe.onload = () => loader && loader.classList.add('hidden');
+        if ($('stage-title')) $('stage-title').textContent = item.title;
+        if ($('stage-badge')) $('stage-badge').textContent = item.category || 'Stage';
+        if ($('stage-url')) $('stage-url').textContent = item.url;
+        if ($('stage-external-link')) $('stage-external-link').href = item.url;
+        trackEvent('game_launched', item.title);
+        $('play-stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      // Simulated background cover
+      const openSimulatedCover = ({ title, category, url, desc }) => {
+        coverUrl = url;
+        if ($('sim-cover-title')) $('sim-cover-title').textContent = title;
+        if ($('sim-cover-category')) $('sim-cover-category').textContent = category || 'External Session';
+        if ($('sim-cover-desc')) $('sim-cover-desc').textContent = desc || `Opened ${title} in a dedicated tab while Jarvis stays active behind this cover.`;
+        if ($('sim-cover-url-link')) { $('sim-cover-url-link').href = url; $('sim-cover-url-link').textContent = url; }
+        if ($('sim-cover-direct-open')) $('sim-cover-direct-open').href = url;
+        $('simulated-cover-overlay')?.classList.remove('hidden');
+        window.open(url, '_blank', 'noopener,noreferrer');
+        trackEvent('video_call_started', title);
+      };
+      const closeSimulatedCover = () => $('simulated-cover-overlay')?.classList.add('hidden');
+
+      // Catalog rendering
+      const allItems = () => [...CATALOG, ...customLinks];
+      const renderPills = () => {
+        const cats = ['All', ...new Set(allItems().map((i) => i.category))];
+        $('category-pills').innerHTML = cats.map((cat) => {
+          const active = !favoritesOnly && activeCategory === cat;
+          return `<button type="button" data-cat="${cat}" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${active ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400/50'}">${cat}</button>`;
+        }).join('');
+        document.querySelectorAll('.cat-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            favoritesOnly = false;
+            activeCategory = btn.dataset.cat;
+            renderPills();
+            renderCatalog();
+          });
+        });
+      };
+
+      const renderCatalog = () => {
+        const q = ($('search-input')?.value || '').trim().toLowerCase();
+        const items = allItems().filter((item) => {
+          if (favoritesOnly && !favorites.has(item.id)) return false;
+          if (!favoritesOnly && activeCategory !== 'All' && item.category !== activeCategory) return false;
+          return !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        });
+        if ($('total-catalog-count')) $('total-catalog-count').textContent = String(allItems().length);
+        if ($('visible-count')) $('visible-count').textContent = String(items.length);
+        if ($('fav-count')) $('fav-count').textContent = String(favorites.size);
+        $('empty-state')?.classList.toggle('hidden', items.length > 0);
+        $('games-grid').innerHTML = items.map((item) => {
+          const isFav = favorites.has(item.id);
+          return `<article class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 border border-slate-800 hover:border-cyan-400/45 transition">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">${item.category}</span>
+                <button type="button" data-fav="${item.id}" class="fav-btn text-sm cursor-pointer ${isFav ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle favorite">★</button>
+              </div>
+              <h3 class="text-sm font-extrabold text-white leading-snug">${item.title}</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">${item.desc}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" data-play="${item.id}" class="play-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">▶ Play Stage</button>
+              <button type="button" data-cover="${item.id}" class="cover-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer" title="Open with cover">⧉</button>
+            </div>
+          </article>`;
+        }).join('');
+
+        document.querySelectorAll('.play-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const found = allItems().find((i) => String(i.id) === btn.dataset.play);
+          if (found) loadStage(found);
+        }));
+        document.querySelectorAll('.cover-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const found = allItems().find((i) => String(i.id) === btn.dataset.cover);
+          if (found) openSimulatedCover(found);
+        }));
+        document.querySelectorAll('.fav-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.fav);
+          if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+          localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify([...favorites]));
+          renderCatalog();
+        }));
+      };
+
+      // Online services grid
+      $('online-services-grid').innerHTML = ONLINE_SERVICES.map((svc) => `
+        <div class="bg-slate-950/90 border border-amber-300/25 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-white">${svc.name}</h3>
+              <span class="font-mono-tabular text-sm font-black text-amber-300">${svc.price}</span>
+            </div>
+            <p class="text-xs text-slate-400">${svc.detail}</p>
+          </div>
+          <button type="button" data-svc="${svc.name} (${svc.price})" class="buy-svc-btn w-full px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 transition cursor-pointer">🛒 Buy Service</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('.buy-svc-btn').forEach((btn) => btn.addEventListener('click', () => {
+        if ($('donation-modal-title')) $('donation-modal-title').textContent = `🛒 Checkout: ${btn.dataset.svc}`;
+        $('donation-modal')?.classList.remove('hidden');
+        trackEvent('service_buy_opened', btn.dataset.svc);
+      }));
+
+      // Social shortcuts
+      $('social-quick-buttons').innerHTML = SOCIAL_SHORTCUTS.map((s) => `
+        <button type="button" data-url="${s.url}" data-label="${s.label}" class="social-btn px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-xs font-bold text-white flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>${s.icon}</span><span>${s.label}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('.social-btn').forEach((btn) => btn.addEventListener('click', () => {
+        openSimulatedCover({ title: btn.dataset.label, category: 'Quick Access', url: btn.dataset.url });
+      }));
+
+      // Speech synthesis with "Stop" interruption
+      const stopSpeech = () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        $('robot-visor-box')?.classList.remove('robot-visor-speaking');
+        if ($('robot-state-label')) $('robot-state-label').textContent = 'STATUS: STANDBY';
+      };
+      const speakNative = (text) => {
+        if (!('speechSynthesis' in window)) return;
+        stopSpeech();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = $('robot-voice-lang')?.value || 'en-US';
+        utter.onstart = () => {
+          $('robot-visor-box')?.classList.add('robot-visor-speaking');
+          if ($('robot-state-label')) $('robot-state-label').textContent = 'STATUS: SPEAKING';
+        };
+        utter.onend = utter.onerror = () => {
+          $('robot-visor-box')?.classList.remove('robot-visor-speaking');
+          if ($('robot-state-label')) $('robot-state-label').textContent = isListening ? 'STATUS: LISTENING' : 'STATUS: STANDBY';
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      // Speech recognition
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const setMicUI = (active) => {
+        isListening = active;
+        $('btn-robot-mic-toggle')?.setAttribute('aria-pressed', String(active));
+        $('btn-robot-mic-toggle')?.classList.toggle('mic-active-pulse', active);
+        if ($('mic-btn-label')) $('mic-btn-label').textContent = active ? 'Listening... Tap to Stop' : 'Tap Mic to Speak';
+        if ($('mic-status-badge')) $('mic-status-badge').textContent = active ? '🎙️ Mic Live' : '🎙️ Mic Ready (Tap to Speak)';
+        if ($('robot-servo-pill')) $('robot-servo-pill').textContent = active ? 'Mic On · Listening' : 'Mic Off · Ready';
+        $('robot-visor-box')?.classList.toggle('robot-visor-listening', active);
+      };
+      const toggleMic = () => {
+        if (!SpeechRec) return toast('Speech recognition is not supported in this browser.');
+        if (isListening) {
+          handsFreeLoop = false;
+          recognition?.stop();
+          setMicUI(false);
+          return;
+        }
+        handsFreeLoop = $('btn-robot-handsfree-toggle')?.getAttribute('aria-pressed') === 'true';
+        recognition = new SpeechRec();
+        recognition.lang = $('robot-voice-lang')?.value || 'en-US';
+        recognition.interimResults = false;
+        recognition.onresult = (e) => {
+          const transcript = e.results[0]?.[0]?.transcript || '';
+          if ($('robot-speech-text')) $('robot-speech-text').value = transcript;
+          if (/^\s*stop\s*$/i.test(transcript)) {
+            stopSpeech();
+            toast('Interrupted Jarvis voice.');
+            return;
+          }
+          const reply = answerJarvis(transcript);
+          speakNative(reply);
+        };
+        recognition.onend = () => {
+          setMicUI(false);
+          if (handsFreeLoop && $('btn-robot-handsfree-toggle')?.getAttribute('aria-pressed') === 'true') {
+            setTimeout(() => { if (!isListening) toggleMic(); }, 500);
+          }
+        };
+        recognition.start();
+        setMicUI(true);
+      };
+
+      // IndexedDB Mutual Memory
+      const openKB = () => new Promise((resolve, reject) => {
+        const req = indexedDB.open('JarvisRobotKB', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('notes', { keyPath: 'id', autoIncrement: true });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      const refreshKB = async () => {
+        try {
+          const db = await openKB();
+          const tx = db.transaction('notes', 'readonly');
+          const rows = await new Promise((res) => { const r = tx.objectStore('notes').getAll(); r.onsuccess = () => res(r.result || []); });
+          if ($('robot-kb-count-badge')) $('robot-kb-count-badge').textContent = `Shared Mutual Memory: ${rows.length} Notes`;
+          $('robot-kb-list').innerHTML = rows.length
+            ? rows.map((n) => `<button type="button" data-note="${encodeURIComponent(n.text)}" class="kb-note text-left bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl p-2.5 text-slate-200 truncate cursor-pointer">${n.text}</button>`).join('')
+            : '<div class="text-slate-400">No shared learning notes saved yet.</div>';
+          document.querySelectorAll('.kb-note').forEach((b) => b.addEventListener('click', () => speakNative(decodeURIComponent(b.dataset.note))));
+        } catch { /* ignore in restricted storage */ }
+      };
+
+      // Agentic AI logic + local memory
+      const USER_FACTS_KEY = 'jarvis_user_facts_v1';
+      let userFacts = JSON.parse(localStorage.getItem(USER_FACTS_KEY) || '[]');
+      const answerJarvis = (prompt) => {
+        const lower = prompt.toLowerCase();
+        const rememberMatch = prompt.match(/remember[:\s]+(.+)/i);
+        if (rememberMatch) {
+          userFacts.push(rememberMatch[1].trim());
+          localStorage.setItem(USER_FACTS_KEY, JSON.stringify(userFacts));
+          return `Saved to local memory: "${rememberMatch[1].trim()}".`;
+        }
+        if (lower.includes('date') || lower.includes('time') || lower.includes('today')) {
+          return `Current date & time: ${new Date().toLocaleString()}.`;
+        }
+        if (lower.includes('moncash') || lower.includes('buy') || lower.includes('pay') || lower.includes('service')) {
+          return 'Online services and donations can be sent to Digicel MonCash (509)-47385663 or via Prisme Transfer, TapTap Send, Western Union, MoneyGram, or Unitransfer.';
+        }
+        if (lower.includes('gesner') || lower.includes('cv') || lower.includes('belikebrit') || lower.includes('globalinternet')) {
+          return 'Gesner Deslandes is Founder & Engineer-in-Chief at GlobalInternet.py and Technology Coordinator at Be Like Brit.';
+        }
+        const factHit = userFacts.find((f) => lower.split(/\W+/).some((w) => w.length > 4 && f.toLowerCase().includes(w)));
+        if (factHit) return `From your saved notes: ${factHit}`;
+        return `Jarvis received: "${prompt}". Use the Humanoid Robot studio for media/birthday/ad creation, or open Nexora Games for digital PC titles.`;
+      };
+
+      const appendChat = (sender, text, isUser = false) => {
+        const box = $('agentic-chat-messages');
+        if (!box) return;
+        const div = document.createElement('div');
+        div.className = `agent-msg-bubble max-w-[90%] sm:max-w-[80%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${isUser ? 'self-end bg-emerald-500/20 border border-emerald-400/35 text-white rounded-tr-sm' : 'self-start bg-cyan-500/10 border border-cyan-400/30 text-slate-100 rounded-tl-sm'}`;
+        div.innerHTML = `<div class="text-[10px] font-extrabold uppercase tracking-wider ${isUser ? 'text-emerald-300' : 'text-cyan-300'} mb-1">${sender}</div>${text}`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      };
+
+      // Birthday PNG generator
+      $('btn-generate-birthday-card')?.addEventListener('click', () => {
+        const name = ($('birthday-friend-name')?.value || 'Friend').trim();
+        const wish = ($('birthday-custom-wish')?.value || 'Wishing you joy, health, and big wins!').trim();
+        const canvas = document.createElement('canvas');
+        canvas.width = 960; canvas.height = 540;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 960, 540);
+        grad.addColorStop(0, '#071324'); grad.addColorStop(0.5, '#0f2942'); grad.addColorStop(1, '#1a3813');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 960, 540);
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 6; ctx.strokeRect(28, 28, 904, 484);
+        ctx.fillStyle = '#fde047'; ctx.font = '900 54px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`Happy Birthday, ${name}!`, 480, 210);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 28px Inter, sans-serif';
+        ctx.fillText(wish, 480, 290);
+        ctx.fillStyle = '#76b900'; ctx.font = '700 20px JetBrains Mono, monospace';
+        ctx.fillText('LET\'S PLAY WITH JARVIS · GLOBALINTERNET.PY', 480, 445);
+        const url = canvas.toDataURL('image/png');
+        const img = $('birthday-card-preview');
+        const dl = $('birthday-card-download');
+        if (img) { img.src = url; img.classList.remove('hidden'); }
+        if (dl) { dl.href = url; dl.classList.remove('hidden'); }
+        toast(`Generated birthday picture for ${name}`);
+      });
+
+      // 30s Business Ad Video generator (WebM MediaRecorder)
+      $('btn-generate-30s-ad')?.addEventListener('click', () => {
+        if (typeof MediaRecorder === 'undefined') return toast('MediaRecorder is not supported in this browser.');
+        const biz = ($('ad-business-name')?.value || 'GlobalInternet.py').trim();
+        const offer = ($('ad-business-offer')?.value || 'Fast digital solutions · MonCash (509)-47385663').trim();
+        const canvas = document.createElement('canvas');
+        canvas.width = 800; canvas.height = 450;
+        const ctx = canvas.getContext('2d');
+        const stream = canvas.captureStream(20);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+        const durationMs = 30000;
+        const start = performance.now();
+        if ($('ad-render-status')) $('ad-render-status').textContent = 'Recording 30s...';
+        const draw = (now) => {
+          const elapsed = now - start;
+          const pct = Math.min(1, elapsed / durationMs);
+          ctx.fillStyle = '#050911'; ctx.fillRect(0, 0, 800, 450);
+          ctx.fillStyle = '#22d3ee'; ctx.font = '900 42px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(biz, 400, 175);
+          ctx.fillStyle = '#f1f5f9'; ctx.font = '600 24px Inter, sans-serif';
+          ctx.fillText(offer, 400, 240);
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(100, 350, 600, 14);
+          ctx.fillStyle = '#76b900'; ctx.fillRect(100, 350, 600 * pct, 14);
+          if (elapsed < durationMs) requestAnimationFrame(draw);
+          else recorder.stop();
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const vid = $('ad-video-preview');
+          const dl = $('ad-video-download');
+          if (vid) { vid.src = url; vid.classList.remove('hidden'); vid.play().catch(() => {}); }
+          if (dl) { dl.href = url; dl.classList.remove('hidden'); }
+          if ($('ad-render-status')) $('ad-render-status').textContent = '30s Ready';
+          toast('30-second business ad video generated!');
+        };
+        recorder.start();
+        requestAnimationFrame(draw);
+      });
+
+      // Media upload
+      $('robot-media-upload')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        uploadedMedia = file;
+        const url = URL.createObjectURL(file);
+        if ($('robot-media-filename')) $('robot-media-filename').textContent = file.name;
+        if ($('robot-media-meta')) $('robot-media-meta').textContent = `${file.type || 'file'} · ${(file.size / 1024).toFixed(1)} KB`;
+        if ($('robot-media-badge')) $('robot-media-badge').textContent = `Media Vision: ${file.name}`;
+        if ($('robot-media-thumbnail')) {
+          $('robot-media-thumbnail').innerHTML = file.type.startsWith('image/')
+            ? `<img src="${url}" alt="${file.name}" class="w-full h-full object-cover" />`
+            : '🎬';
+        }
+      });
+      $('btn-clear-uploaded-media')?.addEventListener('click', () => {
+        uploadedMedia = null;
+        if ($('robot-media-upload')) $('robot-media-upload').value = '';
+        if ($('robot-media-filename')) $('robot-media-filename').textContent = 'No media file uploaded yet';
+        if ($('robot-media-meta')) $('robot-media-meta').textContent = 'Upload a photo or media file to inspect it or ask Jarvis about it.';
+        if ($('robot-media-badge')) $('robot-media-badge').textContent = 'Media Vision: No File Loaded';
+        if ($('robot-media-thumbnail')) $('robot-media-thumbnail').textContent = '🖼️';
+      });
+      $('btn-ask-about-media')?.addEventListener('click', () => {
+        const name = uploadedMedia ? uploadedMedia.name : 'no file loaded';
+        const msg = `Inspect uploaded media (${name}) and explain what appears or help solve the homework.`;
+        appendChat('You', msg, true);
+        appendChat('🤖 Jarvis Open Agentic AI', uploadedMedia ? `Loaded "${uploadedMedia.name}" (${uploadedMedia.type || 'media'}). Browser-side OCR/vision requires a backend vision model; ask any specific topic or homework question here.` : 'Please upload a photo or media file first.');
+      });
+
+      // NVIDIA telemetry loop
+      const spark = $('fps-sparkline');
+      if (spark) {
+        spark.innerHTML = Array.from({ length: 20 }, () => '<span class="flex-1 rounded-t bg-emerald-400/80" style="height:60%"></span>').join('');
+      }
+      setInterval(() => {
+        sessionSeconds += 1;
+        const mm = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+        const ss = String(sessionSeconds % 60).padStart(2, '0');
+        if ($('kpi-session-time')) $('kpi-session-time').textContent = `${mm}:${ss}`;
+
+        const cap = Number($('slider-fps-cap')?.value || 165);
+        const fps = Math.min(cap, Math.max(96, Math.round(142 + (Math.random() - 0.5) * 14)));
+        const ft = (1000 / fps).toFixed(1);
+        const gpu = Math.round(58 + Math.random() * 18);
+        const temp = Math.round(58 + Math.random() * 8);
+        const lat = (6.8 + Math.random() * 1.8).toFixed(1);
+        if ($('perf-fps')) $('perf-fps').textContent = `${fps} FPS`;
+        if ($('header-fps')) $('header-fps').textContent = String(fps);
+        if ($('perf-frametime')) $('perf-frametime').textContent = `${ft} ms`;
+        if ($('perf-gpu')) $('perf-gpu').textContent = `${gpu}%`;
+        if ($('drawer-gpu-load')) $('drawer-gpu-load').textContent = `${gpu}%`;
+        if ($('perf-temp')) $('perf-temp').textContent = `${temp}°C`;
+        if ($('drawer-gpu-temp')) $('drawer-gpu-temp').textContent = `${temp}°C`;
+        if ($('perf-latency')) $('perf-latency').textContent = `${lat} ms`;
+        if ($('header-latency')) $('header-latency').textContent = `${lat}ms`;
+        if ($('latency-bar')) $('latency-bar').style.width = `${Math.min(100, Math.max(8, (Number(lat) / 30) * 100))}%`;
+        if (spark) {
+          const bars = [...spark.children];
+          bars.shift();
+          const span = document.createElement('span');
+          span.className = 'flex-1 rounded-t bg-emerald-400/80';
+          span.style.height = `${Math.min(100, Math.max(20, Math.round((fps / 200) * 100)))}%`;
+          spark.appendChild(span);
+          spark.innerHTML = bars.map((b) => b.outerHTML).join('') + span.outerHTML;
+        }
+      }, 1000);
+
+      // Drawers & Modals wiring
+      const toggleNvidiaDrawer = (force) => $('nvidia-drawer')?.classList.toggle('open', force);
+      const togglePerfOverlay = (force) => {
+        const el = $('perf-overlay');
+        if (!el) return;
+        const next = typeof force === 'boolean' ? !force : !el.classList.contains('hud-hidden');
+        el.classList.toggle('hud-hidden', next);
+      };
+      $('btn-toggle-nvidia-app')?.addEventListener('click', () => toggleNvidiaDrawer());
+      $('btn-hero-nvidia')?.addEventListener('click', () => toggleNvidiaDrawer(true));
+      $('btn-stage-nvidia')?.addEventListener('click', () => toggleNvidiaDrawer(true));
+      $('btn-close-nvidia-drawer')?.addEventListener('click', () => toggleNvidiaDrawer(false));
+      $('btn-toggle-perf-header')?.addEventListener('click', () => togglePerfOverlay());
+      $('drawer-toggle-perf')?.addEventListener('click', () => togglePerfOverlay());
+      $('btn-close-perf-hud')?.addEventListener('click', () => togglePerfOverlay(false));
+      $('btn-toggle-custom-header')?.addEventListener('click', () => $('custom-hud-drawer')?.classList.toggle('open'));
+      $('drawer-open-custom')?.addEventListener('click', () => $('custom-hud-drawer')?.classList.add('open'));
+      $('btn-close-custom-hud')?.addEventListener('click', () => $('custom-hud-drawer')?.classList.remove('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && e.key.toLowerCase() === 'z') { e.preventDefault(); toggleNvidiaDrawer(); }
+        if (e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); togglePerfOverlay(); }
+      });
+
+      // HUD customization controls
+      $('select-hud-pos')?.addEventListener('change', (e) => {
+        const hud = $('perf-overlay');
+        if (!hud) return;
+        hud.style.top = hud.style.bottom = hud.style.left = hud.style.right = 'auto';
+        const v = e.target.value;
+        if (v.includes('top')) hud.style.top = '84px'; else hud.style.bottom = '20px';
+        if (v.includes('left')) hud.style.left = '20px'; else hud.style.right = '20px';
+      });
+      $('select-hud-fontsize')?.addEventListener('change', (e) => {
+        if ($('perf-metrics-list')) $('perf-metrics-list').style.fontSize = `${e.target.value}px`;
+      });
+      $('slider-hud-opacity')?.addEventListener('input', (e) => {
+        const pct = Number(e.target.value);
+        if ($('val-hud-opacity')) $('val-hud-opacity').textContent = `${pct}%`;
+        if ($('perf-overlay')) $('perf-overlay').style.opacity = String(pct / 100);
+      });
+      document.querySelectorAll('.accent-swatch').forEach((btn) => btn.addEventListener('click', () => {
+        document.documentElement.style.setProperty('--nv-accent', btn.dataset.accent);
+      }));
+      $('picker-accent')?.addEventListener('input', (e) => {
+        document.documentElement.style.setProperty('--nv-accent', e.target.value);
+      });
+
+      // RTX stage toggles
+      let vibrance = false, hdr = false;
+      $('tile-rtx-vibrance')?.addEventListener('click', () => {
+        vibrance = !vibrance;
+        $('game-iframe')?.classList.toggle('rtx-vibrance-active', vibrance);
+        if ($('badge-vibrance')) $('badge-vibrance').textContent = vibrance ? 'ON' : 'OFF';
+      });
+      $('tile-rtx-hdr')?.addEventListener('click', () => {
+        hdr = !hdr;
+        $('game-iframe')?.classList.toggle('rtx-hdr-active', hdr);
+        if ($('badge-hdr')) $('badge-hdr').textContent = hdr ? 'ON' : 'OFF';
+      });
+      $('slider-power-limit')?.addEventListener('input', (e) => { if ($('val-power-limit')) $('val-power-limit').textContent = `${e.target.value}%`; });
+      $('slider-clock-offset')?.addEventListener('input', (e) => { const v = Number(e.target.value); if ($('val-clock-offset')) $('val-clock-offset').textContent = `${v >= 0 ? '+' : ''}${v} MHz`; });
+      $('slider-fps-cap')?.addEventListener('input', (e) => { if ($('val-fps-cap')) $('val-fps-cap').textContent = `${e.target.value} FPS`; });
+      $('btn-reset-tuning')?.addEventListener('click', () => {
+        if ($('slider-power-limit')) $('slider-power-limit').value = 100;
+        if ($('slider-clock-offset')) $('slider-clock-offset').value = 0;
+        if ($('slider-fps-cap')) $('slider-fps-cap').value = 165;
+        if ($('val-power-limit')) $('val-power-limit').textContent = '100%';
+        if ($('val-clock-offset')) $('val-clock-offset').textContent = '+0 MHz';
+        if ($('val-fps-cap')) $('val-fps-cap').textContent = '165 FPS';
+      });
+
+      // Stage buttons
+      $('btn-play-featured')?.addEventListener('click', () => loadStage(CATALOG[0]));
+      $('btn-random-game')?.addEventListener('click', () => loadStage(CATALOG[Math.floor(Math.random() * CATALOG.length)]));
+      $('btn-nexora-open-stage')?.addEventListener('click', () => loadStage(CATALOG[2]));
+      $('btn-reload-stage')?.addEventListener('click', () => { const f = $('game-iframe'); if (f) f.src = f.src; });
+      $('btn-fullscreen-stage')?.addEventListener('click', () => $('stage-frame-wrapper')?.requestFullscreen?.().catch(() => {}));
+      $('btn-simulate-stage')?.addEventListener('click', () => openSimulatedCover({ title: $('stage-title')?.textContent || 'Stage', category: $('stage-badge')?.textContent || 'Stage', url: $('stage-url')?.textContent || coverUrl }));
+
+      // Live studio room
+      const studioUrl = () => {
+        const room = encodeURIComponent(($('studio-room-input')?.value || 'JARVIS-GLOBAL-ROOM').trim());
+        return `https://deslandes1.github.io/J.A.R.V.I.S-LIVE-STUDIO-/?room=${room}`;
+      };
+      $('btn-load-studio-stage')?.addEventListener('click', () => loadStage({ title: 'J.A.R.V.I.S Live Studio', category: 'Studios', url: studioUrl() }));
+      $('btn-open-studio-tab')?.addEventListener('click', () => openSimulatedCover({ title: 'J.A.R.V.I.S Live Studio', category: 'Video Call', url: studioUrl() }));
+      $('btn-header-live-studio')?.addEventListener('click', () => openSimulatedCover({ title: 'J.A.R.V.I.S Live Studio', category: 'Video Call', url: studioUrl() }));
+      $('btn-hero-video-call')?.addEventListener('click', () => openSimulatedCover({ title: 'J.A.R.V.I.S Live Studio', category: 'Video Call', url: studioUrl() }));
+
+      // Cover return
+      $('btn-top-left-return')?.addEventListener('click', closeSimulatedCover);
+      $('btn-cover-return-primary')?.addEventListener('click', closeSimulatedCover);
+      $('btn-focus-external')?.addEventListener('click', () => window.open(coverUrl, '_blank', 'noopener,noreferrer'));
+
+      // Robot actions
+      $('btn-robot-mic-toggle')?.addEventListener('click', toggleMic);
+      $('btn-robot-handsfree-toggle')?.addEventListener('click', (e) => {
+        const next = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+        e.currentTarget.setAttribute('aria-pressed', String(next));
+        e.currentTarget.textContent = `🔁 Hands-Free Loop: ${next ? 'ON' : 'OFF'}`;
+      });
+      $('btn-robot-greet')?.addEventListener('click', () => speakNative($('robot-speech-text')?.value || 'Hello from Jarvis Humanoid Robot.'));
+      $('btn-robot-stop-speech')?.addEventListener('click', stopSpeech);
+      $('btn-robot-speak-custom')?.addEventListener('click', () => speakNative($('robot-speech-text')?.value || ''));
+      document.querySelectorAll('.robot-cmd-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const map = {
+          system: 'All systems nominal. GPU telemetry and voice studio online.',
+          intro: 'Let\'s Play with Jarvis, built by Gesner Deslandes at GlobalInternet.py.',
+          nexora: 'Nexora Games digital PC game store features GTA VI and catalogue releases.',
+          studio: 'J.A.R.V.I.S Live Studio is ready for peer-to-peer video calls.'
+        };
+        const msg = map[btn.dataset.robotTopic] || 'Jarvis ready.';
+        if ($('robot-speech-text')) $('robot-speech-text').value = msg;
+        speakNative(msg);
+      }));
+      $('btn-robot-save-kb')?.addEventListener('click', async () => {
+        const text = ($('robot-speech-text')?.value || '').trim();
+        if (!text) return;
+        try {
+          const db = await openKB();
+          const tx = db.transaction('notes', 'readwrite');
+          tx.objectStore('notes').add({ text, lang: $('robot-voice-lang')?.value || 'en-US', createdAt: Date.now() });
+          tx.oncomplete = () => { refreshKB(); toast('Saved to IndexedDB mutual memory.'); };
+        } catch { toast('Unable to access IndexedDB.'); }
+      });
+      $('btn-robot-clear-kb')?.addEventListener('click', async () => {
+        try {
+          const db = await openKB();
+          const tx = db.transaction('notes', 'readwrite');
+          tx.objectStore('notes').clear();
+          tx.oncomplete = () => { refreshKB(); toast('Cleared robot notes.'); };
+        } catch { toast('Unable to access IndexedDB.'); }
+      });
+      $('robot-voice-lang')?.addEventListener('change', (e) => {
+        if ($('robot-voice-badge')) $('robot-voice-badge').textContent = `Native Voice: ${e.target.value.toUpperCase()}`;
+      });
+      $('site-language-selector')?.addEventListener('change', (e) => {
+        document.documentElement.lang = e.target.value.slice(0, 2);
+        if ($('robot-voice-lang')) $('robot-voice-lang').value = e.target.value;
+        toast(`Language switched to ${e.target.value}`);
+      });
+
+      // Agentic AI form
+      $('agentic-chat-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = $('agentic-chat-input');
+        const q = (input?.value || '').trim();
+        if (!q) return;
+        appendChat('You', q, true);
+        input.value = '';
+        appendChat('🤖 Jarvis Open Agentic AI', answerJarvis(q));
+        trackEvent('jarvis_ai_asked', q.slice(0, 24));
+      });
+      document.querySelectorAll('.agent-starter-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const q = btn.dataset.starterQ || '';
+        appendChat('You', q, true);
+        appendChat('🤖 Jarvis Open Agentic AI', answerJarvis(q));
+        trackEvent('jarvis_ai_asked', 'starter');
+      }));
+      $('btn-clear-agentic-chat')?.addEventListener('click', () => {
+        if ($('agentic-chat-messages')) $('agentic-chat-messages').innerHTML = '';
+        appendChat('🤖 Jarvis Open Agentic AI', 'New chat session started.');
+      });
+
+      // Nexora purchase form
+      document.querySelectorAll('.nexora-quick-select').forEach((btn) => btn.addEventListener('click', () => {
+        if ($('purchase-game-select')) $('purchase-game-select').value = btn.dataset.quickGame;
+      }));
+      const buildPurchaseText = () => {
+        const game = $('purchase-game-select')?.value || '';
+        const buyer = $('purchase-buyer-name')?.value || 'Visitor';
+        const notes = $('purchase-notes')?.value || '';
+        return `Hello Gesner Deslandes, I want to request: ${game}. Buyer: ${buyer}. Notes: ${notes}`;
+      };
+      $('nexora-purchase-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.open(`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(buildPurchaseText())}`, '_blank', 'noopener,noreferrer');
+      });
+      $('btn-purchase-email')?.addEventListener('click', () => {
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Nexora Games Purchase Request')}&body=${encodeURIComponent(buildPurchaseText())}`;
+      });
+
+      // Modals & Copy triggers
+      $('btn-open-owner-chat')?.addEventListener('click', () => $('owner-chat-modal')?.classList.remove('hidden'));
+      $('btn-section-owner-chat-modal')?.addEventListener('click', () => $('owner-chat-modal')?.classList.remove('hidden'));
+      $('close-owner-chat-modal')?.addEventListener('click', () => $('owner-chat-modal')?.classList.add('hidden'));
+      $('owner-chat-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('chat-visitor-name')?.value || 'Visitor';
+        const msg = $('chat-visitor-message')?.value || 'Hello Gesner Deslandes!';
+        window.open(`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(`${name}: ${msg}`)}`, '_blank', 'noopener,noreferrer');
+      });
+      $('btn-owner-modal-email')?.addEventListener('click', () => {
+        const name = $('chat-visitor-name')?.value || 'Visitor';
+        const msg = $('chat-visitor-message')?.value || 'Hello Gesner Deslandes!';
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(`Chat from ${name}`)}&body=${encodeURIComponent(msg)}`;
+      });
+
+      $('btn-open-donation')?.addEventListener('click', () => $('donation-modal')?.classList.remove('hidden'));
+      $('btn-section-donation-modal')?.addEventListener('click', () => $('donation-modal')?.classList.remove('hidden'));
+      $('close-donation-modal')?.addEventListener('click', () => $('donation-modal')?.classList.add('hidden'));
+      document.querySelectorAll('.donate-service-btn').forEach((btn) => btn.addEventListener('click', () => {
+        if ($('donation-modal-title')) $('donation-modal-title').textContent = `❤️ ${btn.dataset.donateService}`;
+        if ($('donation-modal-external')) $('donation-modal-external').href = btn.dataset.donateUrl;
+        $('donation-modal')?.classList.remove('hidden');
+      }));
+
+      $('btn-add-custom-link')?.addEventListener('click', () => $('custom-link-modal')?.classList.remove('hidden'));
+      $('close-custom-link-modal')?.addEventListener('click', () => $('custom-link-modal')?.classList.add('hidden'));
+      $('custom-link-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = $('custom-link-title')?.value.trim();
+        const url = $('custom-link-url')?.value.trim();
+        const category = $('custom-link-cat')?.value || 'Custom';
+        if (!title || !url) return;
+        customLinks.push({ id: Date.now(), title, url, category, desc: 'Custom user-added link.' });
+        localStorage.setItem(STORAGE_KEYS.custom, JSON.stringify(customLinks));
+        $('custom-link-modal')?.classList.add('hidden');
+        e.target.reset();
+        renderPills();
+        renderCatalog();
+        toast(`Added "${title}"`);
+      });
+
+      $('btn-github-guide')?.addEventListener('click', () => $('github-guide-modal')?.classList.remove('hidden'));
+      $('close-github-guide-modal')?.addEventListener('click', () => $('github-guide-modal')?.classList.add('hidden'));
+      $('btn-ok-github-guide')?.addEventListener('click', () => $('github-guide-modal')?.classList.add('hidden'));
+
+      document.querySelectorAll('.copy-trigger').forEach((btn) => btn.addEventListener('click', () => copyText(btn.dataset.copyValue, btn.dataset.copyLabel)));
+      $('btn-copy-contact')?.addEventListener('click', () => copyText(`Gesner Deslandes | WhatsApp: (509)-47385663 | Email: ${OWNER_EMAIL}`, 'contact info'));
+      $('btn-copy-full-donation-info')?.addEventListener('click', () => copyText(`Gesner Deslandes (GlobalInternet.py) | MonCash/Tracking: (509)-47385663 | Email: ${OWNER_EMAIL} | Grand Goâve, Haiti`, 'recipient details'));
+
+      $('search-input')?.addEventListener('input', renderCatalog);
+      $('btn-favorites-filter')?.addEventListener('click', () => {
+        favoritesOnly = !favoritesOnly;
+        renderPills();
+        renderCatalog();
+      });
+
+      $('btn-export-analytics-json')?.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(analytics, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'jarvis-analytics.json';
+        a.click();
+      });
+      $('btn-reset-analytics-data')?.addEventListener('click', () => {
+        analytics = { uniqueId: analytics.uniqueId, totalViews: 1, interactions: 0, daily: { [todayKey()]: 1 }, events: {} };
+        localStorage.setItem(STORAGE_KEYS.analytics, JSON.stringify(analytics));
+        renderAnalytics();
+        toast('Analytics reset.');
+      });
+      $('btn-test-ga4-event')?.addEventListener('click', () => {
+        if (typeof window.gtag === 'function') window.gtag('event', 'video_call_started', { source: 'manual_test' });
+        trackEvent('video_call_started', 'manual_test');
+        toast('Dispatched test event: video_call_started');
+      });
+
+      renderPills();
+      renderCatalog();
+      renderAnalytics();
+      refreshKB();
+    })();
+  </script>
 </body>
 </html>
