@@ -1,9 +1,9 @@
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Play with Jarvis — Humanoid Robot Assistant, NVIDIA RTX Game Hub, Live Video Studio &amp; Open Agentic AI</title>
+  <title>JARVIS GLOBAL TECHNOLOGY WEBSITE</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -4295,603 +4295,56 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         if (!onlineServicesGrid) return;
         onlineServicesGrid.innerHTML = '';
         ONLINE_SERVICES.forEach((srv) => {
-          const card = document.createElement('div');
-          card.className =
-            'bg-slate-950/90 border border-slate-800 hover:border-amber-300/50 rounded-2xl p-4 flex flex-col justify-between gap-3.5 transition';
+          const card = document.createElement('article');
+          card.className = 'bg-slate-950/90 border border-slate-800 hover:border-amber-300/50 rounded-2xl p-4 flex flex-col justify-between gap-3 transition';
           card.innerHTML = `
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-300/15 text-amber-200 border border-amber-300/35">
-                  ${escapeHtml(srv.badge)}
-                </span>
-                <span class="font-mono-tabular text-xs font-extrabold text-emerald-300">
-                  ${escapeHtml(srv.priceLabel)}
-                </span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-300/15 text-amber-200 border border-amber-300/35">${escapeHtml(srv.badge)}</span>
+                <span class="font-mono text-xs font-extrabold text-emerald-300">${escapeHtml(srv.priceLabel)}</span>
               </div>
-              <h3 class="text-sm sm:text-base font-extrabold text-white">
-                ${escapeHtml(srv.title)}
-              </h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                ${escapeHtml(srv.desc)}
-              </p>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">${escapeHtml(srv.title)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(srv.desc)}</p>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-              <span class="text-[11px] font-mono text-cyan-300">MonCash ${OWNER_WHATSAPP_DISPLAY}</span>
+            <div class="pt-2 border-t border-slate-800/90 flex items-center gap-2">
               <button
                 type="button"
-                class="buy-service-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 to-emerald-400 hover:from-amber-200 hover:to-emerald-300 text-slate-950 transition cursor-pointer shrink-0"
+                data-service-id="${escapeHtml(srv.id)}"
+                class="btn-buy-service flex-1 px-3 py-2 rounded-xl text-xs font-black bg-amber-300 hover:bg-amber-200 text-slate-950 transition cursor-pointer"
               >
                 🛒 Buy Service
               </button>
+              <a
+                href="https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(`Hello ${OWNER_NAME}, I would like to buy the online service: ${srv.title} (${srv.priceLabel}).`)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 transition"
+              >
+                Ask
+              </a>
             </div>
           `;
-          card.querySelector('.buy-service-btn').addEventListener('click', () => openServiceCheckout(srv));
+          card.querySelector('.btn-buy-service').addEventListener('click', () => {
+            openServiceCheckout(srv);
+          });
           onlineServicesGrid.appendChild(card);
         });
       }
 
-      // ============ GROQ MULTI-MODEL FAILOVER ENGINE ============
-      let availableGroqModelsCache = null;
-
-      async function discoverGroqModelIds(apiKey) {
-        if (Array.isArray(availableGroqModelsCache) && availableGroqModelsCache.length > 0) {
-          return availableGroqModelsCache;
-        }
-        const preferredOrder = [..._jarvisBackstageConfig.fallbackModels];
-        try {
-          const resp = await fetch(_jarvisBackstageConfig.modelsEndpoint, {
-            method: 'GET',
-            headers: {
-              Authorization: `Bearer ${apiKey}`
-            }
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            const liveIds = Array.isArray(data?.data)
-              ? data.data
-                  .map((m) => m && m.id)
-                  .filter((id) => typeof id === 'string' && !/whisper|guard|tts|orpheus/i.test(id))
-              : [];
-            const ordered = [];
-            for (const p of preferredOrder) {
-              if (liveIds.includes(p)) ordered.push(p);
-            }
-            for (const id of liveIds) {
-              if (!ordered.includes(id)) ordered.push(id);
-            }
-            if (ordered.length > 0) {
-              availableGroqModelsCache = ordered.slice(0, 8);
-              return availableGroqModelsCache;
-            }
-          }
-        } catch (err) {
-          // Fall back to static list
-        }
-        return preferredOrder;
-      }
-
-      function buildLocalFallbackAnswer(userText, langCode) {
-        const dt = getCurrentDateTimeInfo();
-        const cfg = getLangConfig(langCode);
-        const lower = (userText || '').toLowerCase();
-
-        if (cfg.prefix === 'fr') {
-          if (lower.includes('date') || lower.includes('jour') || lower.includes('heure')) {
-            return `Aujourd'hui, nous sommes le ${dt.localDate} et il est ${dt.localTime} (${dt.timeZone}).`;
-          }
-          return `Je suis Jarvis sur Let's Play with Jarvis (créé par ${OWNER_NAME}, GlobalInternet.py). Nous sommes le ${dt.localDate}. Vous pouvez utiliser le studio vocal, l'analyse de photo/devoirs, la carte d'anniversaire, la vidéo pub 30s ou la boutique de services (${OWNER_WHATSAPP_DISPLAY}).`;
-        }
-        if (cfg.prefix === 'es') {
-          if (lower.includes('fecha') || lower.includes('hoy') || lower.includes('día') || lower.includes('hora')) {
-            return `Hoy es ${dt.localDate} y son las ${dt.localTime} (${dt.timeZone}).`;
-          }
-          return `Soy Jarvis en Let's Play with Jarvis (creado por ${OWNER_NAME}, GlobalInternet.py). Hoy es ${dt.localDate}. Puedes usar el estudio de voz, el análisis de fotos/tareas, la tarjeta de cumpleaños, el anuncio de 30s o la tienda de servicios (${OWNER_WHATSAPP_DISPLAY}).`;
-        }
-        if (cfg.prefix === 'pt') {
-          if (lower.includes('data') || lower.includes('hoje') || lower.includes('dia') || lower.includes('hora')) {
-            return `Hoje é ${dt.localDate} e agora são ${dt.localTime} (${dt.timeZone}).`;
-          }
-          return `Sou o Jarvis no Let's Play with Jarvis (criado por ${OWNER_NAME}, GlobalInternet.py). Hoje é ${dt.localDate}. Você pode usar o estúdio de voz, análise de foto/lição, cartão de aniversário, vídeo de 30s ou serviços (${OWNER_WHATSAPP_DISPLAY}).`;
-        }
-        if (cfg.prefix === 'zh') {
-          if (lower.includes('日期') || lower.includes('今天') || lower.includes('几号') || lower.includes('时间')) {
-            return `今天是 ${dt.localDate}，当前时间是 ${dt.localTime}（${dt.timeZone}）。`;
-          }
-          return `我是 Let's Play with Jarvis 的 Jarvis（由 GlobalInternet.py 的 ${OWNER_NAME} 构建）。今天是 ${dt.localDate}。你可以使用语音工作室、照片/作业问答、生日贺图、30秒广告视频或在线服务（${OWNER_WHATSAPP_DISPLAY}）。`;
-        }
-
-        if (lower.includes('date') || lower.includes('today') || lower.includes('day') || lower.includes('time')) {
-          return `Today is ${dt.localDate}, and the current local time is ${dt.localTime} (${dt.timeZone}).`;
-        }
-        return `I'm Jarvis on Let's Play with Jarvis (built by ${OWNER_NAME}, GlobalInternet.py). Today is ${dt.localDate}. You can use Hands-Free Voice Robot, Photo & Homework Q&A, Birthday Picture Maker, 30s Business Ad Studio, Nexora Games, or Online Services via MonCash ${OWNER_WHATSAPP_DISPLAY}.`;
-      }
-
-      async function queryGroqChat(systemPrompt, historyMessages, userText, maxTokens = 520) {
-        const apiKey = (_jarvisBackstageConfig.getGroqApiKey() || '').trim();
-        if (!apiKey) {
-          throw new Error('Groq API key is missing in backstage configuration.');
-        }
-
-        const modelsToTry = await discoverGroqModelIds(apiKey);
-        const messages = [
-          { role: 'system', content: systemPrompt },
-          ...(Array.isArray(historyMessages) ? historyMessages.slice(-8) : []),
-          { role: 'user', content: userText }
-        ];
-
-        let lastErrorMessage = '';
-
-        for (const modelId of modelsToTry) {
-          for (let attempt = 0; attempt < 2; attempt++) {
-            try {
-              const response = await fetch(_jarvisBackstageConfig.endpoint, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: `Bearer ${apiKey}`
-                },
-                body: JSON.stringify({
-                  model: modelId,
-                  messages,
-                  temperature: 0.65,
-                  max_tokens: maxTokens
-                })
-              });
-
-              const rawBody = await response.text();
-              let data = null;
-              try {
-                data = rawBody ? JSON.parse(rawBody) : null;
-              } catch (parseErr) {
-                data = null;
-              }
-
-              if (response.ok) {
-                const reply = data?.choices?.[0]?.message?.content?.trim();
-                if (reply) {
-                  return reply;
-                }
-                lastErrorMessage = `Empty reply from ${modelId}`;
-                break;
-              }
-
-              const errDetail = data?.error?.message || rawBody || `HTTP ${response.status}`;
-              lastErrorMessage = `${modelId} (${response.status}): ${errDetail}`;
-
-              if (response.status === 401 || response.status === 403) {
-                break;
-              }
-              if (response.status === 404 || /does not exist|decommissioned|no longer supported|model/i.test(errDetail)) {
-                break;
-              }
-              if (response.status === 429 || response.status >= 500) {
-                if (attempt === 0) {
-                  await new Promise((r) => setTimeout(r, 450));
-                  continue;
-                }
-                break;
-              }
-              break;
-            } catch (networkErr) {
-              lastErrorMessage = networkErr?.message || 'Network error contacting Groq API';
-              if (attempt === 0) {
-                await new Promise((r) => setTimeout(r, 450));
-                continue;
-              }
-              break;
-            }
-          }
-        }
-
-        return buildLocalFallbackAnswer(userText, robotLangSelect ? robotLangSelect.value : 'en-US');
-      }
-
-      // ============ SEPARATE STATE FOR HUMANOID ROBOT STUDIO & OPEN AGENTIC AI ============
-      let isAgentBusy = false;
-      const robotVoiceHistory = [];
-      const agenticChatHistory = [];
-
-      function appendAgenticMessage(role, text) {
-        const bubble = document.createElement('div');
-        const isUser = role === 'user';
-        bubble.className = isUser
-          ? 'agent-msg-bubble max-w-[88%] sm:max-w-[78%] self-end rounded-2xl rounded-tr-sm bg-emerald-500/15 border border-emerald-400/35 px-4 py-3 text-xs sm:text-sm text-white leading-relaxed'
-          : 'agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed';
-        const label = document.createElement('div');
-        label.className = isUser
-          ? 'text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1 text-right'
-          : 'text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1';
-        label.textContent = isUser ? '🧑 You' : '🤖 Jarvis Open Agentic AI';
-        const body = document.createElement('div');
-        body.innerHTML = formatReplyHtml(text);
-        bubble.appendChild(label);
-        bubble.appendChild(body);
-        agenticMessagesEl.appendChild(bubble);
-        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
-      }
-
-      function showAgenticTypingIndicator() {
-        removeAgenticTypingIndicator();
-        const typing = document.createElement('div');
-        typing.id = 'agentic-typing-indicator';
-        typing.className =
-          'agent-msg-bubble self-start rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-700 px-4 py-2.5 text-xs text-cyan-300 font-semibold';
-        typing.textContent = '🤖 Jarvis Open Agentic AI is thinking...';
-        agenticMessagesEl.appendChild(typing);
-        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
-      }
-
-      function removeAgenticTypingIndicator() {
-        const existing = document.getElementById('agentic-typing-indicator');
-        if (existing) existing.remove();
-      }
-
-      async function runRobotStudioVoiceTurn(spokenText, langCode) {
-        const clean = (spokenText || '').trim();
-        if (!clean || isAgentBusy) return;
-        const cfg = getLangConfig(langCode || (robotLangSelect ? robotLangSelect.value : 'en-US'));
-
-        if (containsStopCommand(clean, cfg.code)) {
-          interruptSpeechAndListenForNextQuestion();
-          return;
-        }
-
-        isAgentBusy = true;
-        if (robotStateLabel) {
-          robotStateLabel.textContent = 'STATUS: THINKING';
-          robotStateLabel.className = 'font-mono-tabular font-bold text-amber-300';
-        }
-        if (robotLiveHint) {
-          robotLiveHint.textContent = `Jarvis Robot is responding in ${cfg.label}...`;
-        }
-        trackAnalyticsEvent('robot_voice_turn', { lang: cfg.code }, 'Jarvis Robot Voice Turn');
-
-        let promptWithMedia = clean;
-        if (uploadedMediaContext) {
-          promptWithMedia += `\n[Uploaded Media File: "${uploadedMediaContext.name}", Type: ${uploadedMediaContext.type}, Size: ${uploadedMediaContext.sizeKb}KB${uploadedMediaContext.imageStats ? `, Visual Summary: ${uploadedMediaContext.imageStats}` : ''}. Note: Only the filename, MIME type, size, and basic pixel summary are available in this text request—do not pretend to have seen hidden details not in the summary, and answer the user's question or homework help request directly in ${cfg.label}.]`;
-        }
-        promptWithMedia += `\n[Language Instruction: Respond entirely in natural ${cfg.label} (${cfg.code}) for spoken humanoid robot voice output.]`;
-
-        try {
-          const reply = await queryGroqChat(
-            buildRobotSystemPrompt(),
-            robotVoiceHistory,
-            promptWithMedia,
-            420
-          );
-          robotVoiceHistory.push({ role: 'user', content: clean });
-          robotVoiceHistory.push({ role: 'assistant', content: reply });
-          recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, clean, reply, cfg.code);
-          renderRobotNotes();
-
-          if (robotSpeechInput) robotSpeechInput.value = reply;
-          if (robotLiveHint) {
-            robotLiveHint.textContent = `Speaking in ${cfg.label} — say "Stop" anytime to interrupt!`;
-          }
-          speakRobotText(reply, cfg.code);
-        } catch (err) {
-          const fallback = buildLocalFallbackAnswer(clean, cfg.code);
-          if (robotSpeechInput) robotSpeechInput.value = fallback;
-          speakRobotText(fallback, cfg.code);
-        } finally {
-          isAgentBusy = false;
+      // ============ NVIDIA APP, TELEMETRY SPARKLINE & RTX FILTERS ============
+      function initSparklineBars() {
+        if (!fpsSparkline) return;
+        fpsSparkline.innerHTML = '';
+        for (let i = 0; i < 20; i++) {
+          const bar = document.createElement('div');
+          bar.className = 'flex-1 rounded-t-sm transition-all duration-300';
+          bar.style.height = '60%';
+          bar.style.backgroundColor = nvState.accent;
+          fpsSparkline.appendChild(bar);
         }
       }
 
-      async function sendAgenticMessage(rawMessage) {
-        const text = (rawMessage || '').trim();
-        if (!text || isAgentBusy) return;
-        const cfg = getLangConfig(robotLangSelect ? robotLangSelect.value : 'en-US');
-
-        if (isRobotSpeaking && containsStopCommand(text, cfg.code)) {
-          interruptSpeechAndListenForNextQuestion();
-          return;
-        }
-
-        isAgentBusy = true;
-        agenticInputEl.disabled = true;
-        agenticSendBtn.disabled = true;
-
-        appendAgenticMessage('user', text);
-        agenticInputEl.value = '';
-        showAgenticTypingIndicator();
-        trackAnalyticsEvent('jarvis_ai_asked', { query_preview: text.slice(0, 80) }, 'Jarvis Open Agentic AI');
-
-        let enrichedUserText = text;
-        if (uploadedMediaContext) {
-          enrichedUserText += `\n[Context note: A file named "${uploadedMediaContext.name}" (${uploadedMediaContext.type}, ${uploadedMediaContext.sizeKb}KB${uploadedMediaContext.imageStats ? `, ${uploadedMediaContext.imageStats}` : ''}) is currently loaded in the media bar.]`;
-        }
-
-        try {
-          const reply = await queryGroqChat(
-            buildAgenticSystemPrompt(),
-            agenticChatHistory,
-            enrichedUserText,
-            600
-          );
-          removeAgenticTypingIndicator();
-          agenticChatHistory.push({ role: 'user', content: text });
-          agenticChatHistory.push({ role: 'assistant', content: reply });
-          recordModuleLearning(agenticLearnedFacts, STORAGE_AGENTIC_LEARNING, text, reply, cfg.code);
-          appendAgenticMessage('assistant', reply);
-        } catch (err) {
-          removeAgenticTypingIndicator();
-          const fallback = buildLocalFallbackAnswer(text, cfg.code);
-          appendAgenticMessage('assistant', fallback);
-        } finally {
-          isAgentBusy = false;
-          agenticInputEl.disabled = false;
-          agenticSendBtn.disabled = false;
-          agenticInputEl.focus();
-        }
-      }
-
-      agenticFormEl.addEventListener('submit', (e) => {
-        e.preventDefault();
-        sendAgenticMessage(agenticInputEl.value);
-      });
-
-      document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const q = btn.getAttribute('data-starter-q') || '';
-          agenticInputEl.value = q;
-          sendAgenticMessage(q);
-        });
-      });
-
-      document.getElementById('btn-clear-agentic-chat').addEventListener('click', () => {
-        agenticChatHistory.length = 0;
-        agenticLearnedFacts = [];
-        safeWriteJson(STORAGE_AGENTIC_LEARNING, []);
-        agenticMessagesEl.innerHTML = `
-          <div class="agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
-              🤖 Jarvis Open Agentic AI
-            </div>
-            New conversation started! Ask me anything—including today&apos;s date, photos or homework, birthday cards, 30s ads, or <strong class="text-white">Gesner Deslandes&apos;s CV</strong>—or share new context so we can learn together.
-          </div>
-        `;
-        showToast('Started a fresh Jarvis Open Agentic AI chat');
-      });
-
-      // ============ OWNER LIVE CHAT & DONATION FLOW ============
-      const ownerChatModal = document.getElementById('owner-chat-modal');
-      const donationModal = document.getElementById('donation-modal');
-
-      function buildOwnerWhatsAppUrl(customMsg) {
-        const msg =
-          (customMsg && customMsg.trim()) ||
-          `Hello ${OWNER_NAME}, I am visiting Let's Play with Jarvis and want to chat with you right now.`;
-        return `https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(msg)}`;
-      }
-
-      function buildOwnerMailtoUrl(visitorName, customMsg) {
-        const serviceNote = selectedServiceForCheckout
-          ? `\nService / Item: ${selectedServiceForCheckout.title} (${selectedServiceForCheckout.priceLabel})`
-          : '';
-        const body =
-          (customMsg && customMsg.trim()) ||
-          `Hello ${OWNER_NAME},\n\nI am reaching out from Let's Play with Jarvis.${serviceNote}\n${visitorName ? `From: ${visitorName}\n` : ''}`;
-        const subject = selectedServiceForCheckout
-          ? `Service Inquiry: ${selectedServiceForCheckout.title} — Let's Play with Jarvis`
-          : `Chat with ${OWNER_NAME} — Let's Play with Jarvis`;
-        return `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
-
-      function openOwnerChatModal() {
-        trackAnalyticsEvent('owner_chat_modal_opened', {}, 'Chat with Owner');
-        ownerChatModal.classList.remove('hidden');
-        document.getElementById('chat-visitor-message').focus();
-      }
-
-      function closeOwnerChatModal() {
-        ownerChatModal.classList.add('hidden');
-      }
-
-      function openDonationModal() {
-        selectedServiceForCheckout = null;
-        trackAnalyticsEvent('donation_modal_opened', {}, 'Donation Modal');
-        const heading = document.getElementById('donation-modal-heading');
-        const banner = document.getElementById('donation-modal-service-banner');
-        if (heading) heading.textContent = 'Donate to Gesner Deslandes';
-        if (banner) banner.classList.add('hidden');
-        donationModal.classList.remove('hidden');
-      }
-
-      function closeDonationModal() {
-        donationModal.classList.add('hidden');
-      }
-
-      function getAllRecipientDetailsText() {
-        return [
-          `Recipient: ${OWNER_NAME} — Founder & Engineer-in-Chief, GlobalInternet.py`,
-          `Contact Info / Digicel MonCash / Tracking Number: ${OWNER_WHATSAPP_DISPLAY}`,
-          `Email: ${OWNER_EMAIL}`,
-          `Location: ${OWNER_LOCATION}`,
-          `Option 1: Prisme Transfer & TapTap Send directly to Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}`,
-          `Option 2: Western Union, MoneyGram, Unitransfer — share tracking number to ${OWNER_WHATSAPP_DISPLAY}`
-        ].join('\n');
-      }
-
-      function copyTextToClipboard(text, label) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(text)
-            .then(() => showToast(`Copied ${label}`))
-            .catch(() => showToast(`${label}: ${text}`));
-        } else {
-          showToast(`${label}: ${text}`);
-        }
-      }
-
-      document.getElementById('btn-open-owner-chat').addEventListener('click', openOwnerChatModal);
-      document.getElementById('btn-section-owner-chat-modal').addEventListener('click', openOwnerChatModal);
-      document.getElementById('close-owner-chat-modal').addEventListener('click', closeOwnerChatModal);
-      ownerChatModal.addEventListener('click', (e) => {
-        if (e.target === ownerChatModal) closeOwnerChatModal();
-      });
-
-      document.getElementById('owner-chat-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const visitorName = document.getElementById('chat-visitor-name').value.trim();
-        const msg = document.getElementById('chat-visitor-message').value.trim();
-        const combined = visitorName
-          ? `Hello ${OWNER_NAME}, my name is ${visitorName}. ${msg || 'I would like to chat with you right now.'}`
-          : msg;
-        trackAnalyticsEvent('owner_chat_whatsapp_redirect', {}, 'WhatsApp Owner Chat');
-        window.open(buildOwnerWhatsAppUrl(combined), '_blank', 'noopener,noreferrer');
-        showToast('Redirecting to WhatsApp (509)-47385663...');
-      });
-
-      document.getElementById('btn-redirect-email-now').addEventListener('click', () => {
-        const visitorName = document.getElementById('chat-visitor-name').value.trim();
-        const msg = document.getElementById('chat-visitor-message').value.trim();
-        trackAnalyticsEvent('owner_chat_email_redirect', {}, 'Email Owner Chat');
-        window.location.href = buildOwnerMailtoUrl(visitorName, msg);
-        showToast(`Opening email to ${OWNER_EMAIL}...`);
-      });
-
-      document.getElementById('btn-open-donation').addEventListener('click', openDonationModal);
-      document.getElementById('btn-section-donation-modal').addEventListener('click', openDonationModal);
-      document.getElementById('close-donation-modal').addEventListener('click', closeDonationModal);
-      document.getElementById('close-donation-modal-btn').addEventListener('click', closeDonationModal);
-      donationModal.addEventListener('click', (e) => {
-        if (e.target === donationModal) closeDonationModal();
-      });
-
-      document.querySelectorAll('.donate-service-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const serviceName = btn.getAttribute('data-donate-service') || 'Transfer Service';
-          const serviceUrl = btn.getAttribute('data-donate-url') || '';
-          const fakeItem = {
-            id: serviceName.toLowerCase().replace(/\s+/g, '-'),
-            title: `${serviceName} → Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}`,
-            category: 'Donation / Transfer',
-            url: serviceUrl,
-            badge: 'Transfer Service',
-            desc: `Send via ${serviceName} to ${OWNER_NAME} — Digicel MonCash / Tracking Number: ${OWNER_WHATSAPP_DISPLAY}.`
-          };
-          closeDonationModal();
-          openWithSimulatedCover(fakeItem);
-        });
-      });
-
-      document.getElementById('btn-modal-confirm-whatsapp').addEventListener('click', () => {
-        const svcText = selectedServiceForCheckout
-          ? ` regarding service "${selectedServiceForCheckout.title}" (${selectedServiceForCheckout.priceLabel})`
-          : ' regarding a donation / transfer';
-        window.open(
-          buildOwnerWhatsAppUrl(`Hello ${OWNER_NAME}, I am sending a transfer${svcText} to ${OWNER_WHATSAPP_DISPLAY}.`),
-          '_blank',
-          'noopener,noreferrer'
-        );
-      });
-
-      document.querySelectorAll('.copy-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          copyTextToClipboard(
-            btn.getAttribute('data-copy-value') || OWNER_WHATSAPP_DISPLAY,
-            btn.getAttribute('data-copy-label') || 'Copied value'
-          );
-        });
-      });
-
-      document.getElementById('btn-copy-full-donation-info').addEventListener('click', () => {
-        copyTextToClipboard(getAllRecipientDetailsText(), 'all recipient & transfer details');
-      });
-      document.getElementById('btn-modal-copy-all').addEventListener('click', () => {
-        copyTextToClipboard(getAllRecipientDetailsText(), 'all recipient & transfer details');
-      });
-
-      // ============ "N" NEXORA GAMES PURCHASE REQUEST FORM ============
-      const nexoraPurchaseForm = document.getElementById('nexora-purchase-form');
-      const purchaseGameInput = document.getElementById('purchase-game-select');
-      const purchaseBuyerInput = document.getElementById('purchase-buyer-name');
-      const purchaseNotesInput = document.getElementById('purchase-notes');
-
-      document.querySelectorAll('.nexora-quick-select').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const g = btn.getAttribute('data-quick-game') || 'GTA VI — NEXORA GAMES Digital PC Game Store';
-          purchaseGameInput.value = g;
-          purchaseBuyerInput.focus();
-          showToast(`Selected "${g}" for purchase request`);
-        });
-      });
-
-      function buildNexoraPurchaseMessage() {
-        const gameTitle = purchaseGameInput.value.trim() || 'GTA VI — NEXORA GAMES Digital PC Game Store';
-        const buyer = purchaseBuyerInput.value.trim() || 'Visitor';
-        const notes = purchaseNotesInput.value.trim();
-        return `Hello ${OWNER_NAME}, I want to request a purchase from "N" NEXORA GAMES / DIGITAL PC GAME STORE:\n- Item: ${gameTitle}\n- Buyer: ${buyer}${notes ? `\n- Notes: ${notes}` : ''}\n- Store URL: ${NEXORA_GAMES_URL}`;
-      }
-
-      nexoraPurchaseForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const msg = buildNexoraPurchaseMessage();
-        trackAnalyticsEvent('nexora_purchase_whatsapp', { item: purchaseGameInput.value.trim() }, 'Nexora Purchase Request');
-        window.open(buildOwnerWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
-        showToast('Opening WhatsApp purchase request for Nexora Games...');
-      });
-
-      document.getElementById('btn-purchase-email').addEventListener('click', () => {
-        const msg = buildNexoraPurchaseMessage();
-        const subject = `Nexora Games Purchase Request: ${purchaseGameInput.value.trim() || 'GTA VI'}`;
-        trackAnalyticsEvent('nexora_purchase_email', { item: purchaseGameInput.value.trim() }, 'Nexora Purchase Email');
-        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-        showToast(`Opening email purchase request to ${OWNER_EMAIL}...`);
-      });
-
-      document.getElementById('btn-nexora-open-stage').addEventListener('click', () => {
-        const nexoraItem = getAllGames().find((g) => g.id === 'nexora-games-pc-store') || {
-          id: 'nexora-games-pc-store',
-          title: '"N" NEXORA GAMES · DIGITAL PC GAME STORE · GTA VI',
-          category: 'Nexora PC Store',
-          url: NEXORA_GAMES_URL,
-          badge: 'N · PC Store · GTA VI',
-          desc: 'Official "N" NEXORA GAMES Digital PC Game Store catalogue featuring GTA VI and digital PC titles.'
-        };
-        launchGame(nexoraItem, { scrollToStage: true });
-      });
-
-      // ============ J.A.R.V.I.S LIVE STUDIO VIDEO CALL INTEGRATION ============
-      function getCurrentStudioUrl() {
-        return buildStudioUrlWithRoom(studioRoomInput ? studioRoomInput.value : 'JARVIS-GLOBAL-ROOM');
-      }
-
-      function launchJarvisLiveStudio(options = {}) {
-        const roomCode = ((studioRoomInput && studioRoomInput.value) || 'JARVIS-GLOBAL-ROOM').trim() || 'JARVIS-GLOBAL-ROOM';
-        const studioUrl = buildStudioUrlWithRoom(roomCode);
-        const studioItem = {
-          id: 'jarvis-live-studio-room',
-          title: `J.A.R.V.I.S LIVE STUDIO · Room: ${roomCode}`,
-          category: 'Video Call Studio',
-          url: studioUrl,
-          badge: 'Live Video Call',
-          desc: `Multi-user video call room "${roomCode}" in J.A.R.V.I.S LIVE STUDIO with camera, mic, screen share, media upload, recording, and chat.`
-        };
-        trackAnalyticsEvent('video_call_started', { room: roomCode }, `Live Studio (${roomCode})`);
-        if (options.externalCover) {
-          openWithSimulatedCover(studioItem);
-        } else {
-          launchGame(studioItem, { scrollToStage: options.scrollToStage !== false });
-        }
-      }
-
-      document.getElementById('btn-header-live-studio').addEventListener('click', () => {
-        launchJarvisLiveStudio({ scrollToStage: true });
-      });
-      document.getElementById('btn-hero-video-call').addEventListener('click', () => {
-        launchJarvisLiveStudio({ scrollToStage: true });
-      });
-      document.getElementById('btn-load-studio-stage').addEventListener('click', () => {
-        launchJarvisLiveStudio({ scrollToStage: true });
-      });
-      document.getElementById('btn-open-studio-tab').addEventListener('click', () => {
-        launchJarvisLiveStudio({ externalCover: true });
-      });
-
-      // ============ NVIDIA APP OVERLAY, RTX STAGE & TELEMETRY ENGINE ============
-      function applyRtxStageFilters() {
+      function applyRtxFiltersToStage() {
         gameIframe.classList.toggle('rtx-vibrance-active', nvState.rtxVibrance);
         gameIframe.classList.toggle('rtx-hdr-active', nvState.rtxHdr);
         const badgeVibrance = document.getElementById('badge-vibrance');
@@ -4911,7 +4364,10 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
             : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
         }
         if (badgeReflex) {
-          badgeReflex.textContent = nvState.reflexBoost ? 'ON + BOOST' : 'ON';
+          badgeReflex.textContent = nvState.reflexBoost ? 'ON + BOOST' : 'STANDARD';
+          badgeReflex.className = nvState.reflexBoost
+            ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
+            : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
         }
         if (badgeReplay) {
           badgeReplay.textContent = nvState.instantReplay ? 'ON' : 'OFF';
@@ -4920,28 +4376,74 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
             : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
         }
         if (stageRtxPill) {
-          const activeModes = ['⚡ Reflex'];
-          if (nvState.rtxVibrance) activeModes.push('Vibrance');
-          if (nvState.rtxHdr) activeModes.push('HDR');
-          stageRtxPill.textContent = activeModes.join(' · ') + ' ON';
+          const activeTags = [];
+          if (nvState.reflexBoost) activeTags.push('Reflex');
+          if (nvState.rtxHdr) activeTags.push('HDR');
+          if (nvState.rtxVibrance) activeTags.push('Vibrance');
+          stageRtxPill.textContent = activeTags.length > 0 ? `⚡ ${activeTags.join(' · ')}` : 'Standard Mode';
+        }
+      }
+
+      function updateTelemetryTick() {
+        const powerFactor = nvState.powerLimit / 100;
+        const clockBonus = nvState.clockOffset * 0.14;
+        const baseFps = Math.min(nvState.fpsCap, Math.max(48, Math.round(138 * powerFactor + clockBonus + (Math.random() * 14 - 7))));
+        const frameTime = (1000 / Math.max(1, baseFps)).toFixed(1);
+        const gpuLoad = Math.min(99, Math.max(28, Math.round(58 * powerFactor + (nvState.rtxHdr ? 8 : 0) + (Math.random() * 8 - 4))));
+        const temp = Math.min(89, Math.max(46, Math.round(54 + (nvState.powerLimit - 50) * 0.22 + nvState.clockOffset * 0.02 + (Math.random() * 3 - 1.5))));
+        const powerW = Math.round(245 * powerFactor + (nvState.rtxHdr ? 14 : 0) + (Math.random() * 12 - 6));
+        const vram = (4.1 + (nvState.rtxHdr ? 0.8 : 0) + (nvState.rtxVibrance ? 0.3 : 0) + (Math.random() * 0.2)).toFixed(1);
+        const baseLatency = nvState.reflexBoost ? 7.2 : 17.5;
+        const latency = Math.max(3.8, baseLatency + (144 - Math.min(baseFps, 144)) * 0.06 + (Math.random() * 0.8 - 0.4)).toFixed(1);
+
+        const setEl = (id, text) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = text;
+        };
+        setEl('perf-fps', `${baseFps} FPS`);
+        setEl('perf-frametime', `${frameTime} ms`);
+        setEl('perf-gpu', `${gpuLoad}%`);
+        setEl('perf-temp', `${temp}°C`);
+        setEl('perf-vram', `${vram} / 24 GB`);
+        setEl('perf-latency', `${latency} ms`);
+        setEl('header-fps', String(baseFps));
+        setEl('header-latency', `${latency}ms`);
+        setEl('drawer-gpu-load', `${gpuLoad}%`);
+        setEl('drawer-gpu-temp', `${temp}°C`);
+        setEl('drawer-gpu-power', `${powerW}W`);
+
+        const latencyBar = document.getElementById('latency-bar');
+        if (latencyBar) {
+          const pct = Math.min(100, Math.max(10, Math.round((parseFloat(latency) / 30) * 100)));
+          latencyBar.style.width = `${pct}%`;
+        }
+
+        nvState.fpsHistory.shift();
+        nvState.fpsHistory.push(baseFps);
+        if (fpsSparkline) {
+          const bars = fpsSparkline.children;
+          for (let i = 0; i < bars.length; i++) {
+            const val = nvState.fpsHistory[i] || 120;
+            const heightPct = Math.min(100, Math.max(18, Math.round((val / Math.max(120, nvState.fpsCap)) * 100)));
+            bars[i].style.height = `${heightPct}%`;
+            bars[i].style.backgroundColor = nvState.accent;
+            bars[i].style.opacity = i === bars.length - 1 ? '1' : '0.68';
+          }
         }
       }
 
       function toggleNvidiaDrawer(forceState) {
         nvState.drawerOpen = typeof forceState === 'boolean' ? forceState : !nvState.drawerOpen;
         nvidiaDrawer.classList.toggle('open', nvState.drawerOpen);
-        if (nvState.drawerOpen) {
-          trackAnalyticsEvent('nvidia_drawer_opened', {}, 'NVIDIA App Drawer');
-        }
       }
 
-      function setPerfOverlayVisible(visible) {
-        nvState.perfVisible = visible;
-        perfOverlay.classList.toggle('hud-hidden', !visible);
-        const sw = document.getElementById('toggle-perf-switch');
-        if (sw) {
-          sw.textContent = visible ? 'VISIBLE' : 'HIDDEN';
-          sw.className = visible
+      function togglePerfOverlay(forceState) {
+        nvState.perfVisible = typeof forceState === 'boolean' ? forceState : !nvState.perfVisible;
+        perfOverlay.classList.toggle('hud-hidden', !nvState.perfVisible);
+        const switchBtn = document.getElementById('toggle-perf-switch');
+        if (switchBtn) {
+          switchBtn.textContent = nvState.perfVisible ? 'VISIBLE' : 'HIDDEN';
+          switchBtn.className = nvState.perfVisible
             ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500 text-slate-950 cursor-pointer'
             : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-700 text-slate-300 cursor-pointer';
         }
@@ -4952,170 +4454,14 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         customHudDrawer.classList.toggle('open', nvState.customOpen);
       }
 
-      function applyAccentColor(hex) {
-        nvState.accent = hex;
-        document.documentElement.style.setProperty('--nv-accent', hex);
-        const logoBadge = document.getElementById('nv-logo-badge');
-        if (logoBadge) logoBadge.style.backgroundColor = hex;
-        renderSparkline();
+      function setNvidiaAccent(color) {
+        nvState.accent = color;
+        document.documentElement.style.setProperty('--nv-accent', color);
+        document.documentElement.style.setProperty('--nv-accent-glow', color + '40');
+        updateTelemetryTick();
       }
 
-      function renderSparkline() {
-        if (!fpsSparkline) return;
-        fpsSparkline.innerHTML = '';
-        const maxVal = Math.max(120, nvState.fpsCap, ...nvState.fpsHistory);
-        nvState.fpsHistory.forEach((val) => {
-          const pct = Math.max(15, Math.min(100, Math.round((val / maxVal) * 100)));
-          const bar = document.createElement('div');
-          bar.className = 'flex-1 rounded-t-sm transition-all duration-300';
-          bar.style.height = `${pct}%`;
-          bar.style.backgroundColor = nvState.accent;
-          bar.style.opacity = '0.85';
-          fpsSparkline.appendChild(bar);
-        });
-      }
-
-      function tickTelemetry() {
-        const powerFactor = nvState.powerLimit / 100;
-        const clockFactor = nvState.clockOffset / 200;
-        const jitter = Math.floor(Math.random() * 9) - 4;
-        const baseFps = Math.min(
-          nvState.fpsCap,
-          Math.max(58, Math.round(144 * (0.85 + 0.15 * powerFactor + 0.08 * clockFactor)) + jitter)
-        );
-        const frameTime = (1000 / Math.max(1, baseFps)).toFixed(1);
-        const gpuLoad = Math.min(99, Math.max(25, Math.round(62 * powerFactor + clockFactor * 10 + jitter)));
-        const gpuTemp = Math.min(86, Math.max(44, Math.round(58 + (gpuLoad - 50) * 0.25 + Math.random() * 2)));
-        const gpuPower = Math.max(110, Math.round(245 * powerFactor + clockFactor * 25 + jitter * 2));
-        const vramUsed = (3.8 + ((gpuLoad - 40) / 100) * 2.4 + Math.random() * 0.2).toFixed(1);
-        const latencyMs = nvState.reflexBoost
-          ? (6.4 + Math.max(0, (165 - baseFps) * 0.025) + Math.random() * 0.7).toFixed(1)
-          : (12.8 + Math.max(0, (165 - baseFps) * 0.04) + Math.random() * 1.1).toFixed(1);
-
-        nvState.fpsHistory.push(baseFps);
-        if (nvState.fpsHistory.length > 20) nvState.fpsHistory.shift();
-
-        const setText = (id, txt) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = txt;
-        };
-
-        setText('perf-fps', `${baseFps} FPS`);
-        setText('perf-frametime', `${frameTime} ms`);
-        setText('perf-gpu', `${gpuLoad}%`);
-        setText('perf-temp', `${gpuTemp}°C`);
-        setText('perf-vram', `${vramUsed} / 24 GB`);
-        setText('perf-latency', `${latencyMs} ms`);
-        setText('header-fps', `${baseFps}`);
-        setText('header-latency', `${latencyMs}ms`);
-        setText('drawer-gpu-load', `${gpuLoad}%`);
-        setText('drawer-gpu-temp', `${gpuTemp}°C`);
-        setText('drawer-gpu-power', `${gpuPower}W`);
-
-        const barEl = document.getElementById('latency-bar');
-        if (barEl) {
-          const pct = Math.max(8, Math.min(100, Math.round((parseFloat(latencyMs) / 30) * 100)));
-          barEl.style.width = `${pct}%`;
-        }
-        renderSparkline();
-      }
-
-      document.getElementById('btn-toggle-nvidia-app').addEventListener('click', () => toggleNvidiaDrawer());
-      document.getElementById('btn-hero-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
-      document.getElementById('btn-stage-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
-      document.getElementById('btn-close-nvidia-drawer').addEventListener('click', () => toggleNvidiaDrawer(false));
-
-      document.getElementById('btn-toggle-perf-header').addEventListener('click', () => {
-        setPerfOverlayVisible(!nvState.perfVisible);
-      });
-      document.getElementById('drawer-toggle-perf').addEventListener('click', () => {
-        setPerfOverlayVisible(!nvState.perfVisible);
-      });
-      document.getElementById('btn-close-perf-hud').addEventListener('click', () => {
-        setPerfOverlayVisible(false);
-      });
-      document.getElementById('toggle-perf-switch').addEventListener('click', () => {
-        setPerfOverlayVisible(!nvState.perfVisible);
-      });
-
-      document.getElementById('btn-toggle-custom-header').addEventListener('click', () => toggleCustomHudDrawer());
-      document.getElementById('drawer-open-custom').addEventListener('click', () => {
-        toggleNvidiaDrawer(false);
-        toggleCustomHudDrawer(true);
-      });
-      document.getElementById('btn-close-custom-hud').addEventListener('click', () => toggleCustomHudDrawer(false));
-
-      document.getElementById('tile-instant-replay').addEventListener('click', () => {
-        nvState.instantReplay = !nvState.instantReplay;
-        applyRtxStageFilters();
-        showToast(nvState.instantReplay ? 'Instant Replay (4K 120FPS AV1) Enabled' : 'Instant Replay Paused');
-      });
-
-      document.getElementById('tile-photo-mode').addEventListener('click', () => {
-        const fpsNow = document.getElementById('perf-fps')?.textContent || '144 FPS';
-        const latNow = document.getElementById('perf-latency')?.textContent || '7.4 ms';
-        trackAnalyticsEvent('rtx_photo_snapshot', { fps: fpsNow, latency: latNow }, 'RTX Photo Mode');
-        showToast(`📸 Captured RTX Snapshot — ${currentGame.title} (${fpsNow}, ${latNow})`);
-      });
-
-      document.getElementById('tile-rtx-vibrance').addEventListener('click', () => {
-        nvState.rtxVibrance = !nvState.rtxVibrance;
-        applyRtxStageFilters();
-        showToast(`RTX Dynamic Vibrance ${nvState.rtxVibrance ? 'ON' : 'OFF'}`);
-      });
-
-      document.getElementById('tile-rtx-hdr').addEventListener('click', () => {
-        nvState.rtxHdr = !nvState.rtxHdr;
-        applyRtxStageFilters();
-        showToast(`RTX HDR ${nvState.rtxHdr ? 'ON' : 'OFF'}`);
-      });
-
-      document.getElementById('tile-nv-reflex').addEventListener('click', () => {
-        nvState.reflexBoost = !nvState.reflexBoost;
-        applyRtxStageFilters();
-        tickTelemetry();
-        showToast(`NVIDIA Reflex ${nvState.reflexBoost ? 'ON + BOOST' : 'Standard ON'}`);
-      });
-
-      const sliderPower = document.getElementById('slider-power-limit');
-      const sliderClock = document.getElementById('slider-clock-offset');
-      const sliderFpsCap = document.getElementById('slider-fps-cap');
-
-      sliderPower.addEventListener('input', (e) => {
-        nvState.powerLimit = Number(e.target.value);
-        document.getElementById('val-power-limit').textContent = `${nvState.powerLimit}%`;
-        tickTelemetry();
-      });
-
-      sliderClock.addEventListener('input', (e) => {
-        nvState.clockOffset = Number(e.target.value);
-        document.getElementById('val-clock-offset').textContent =
-          `${nvState.clockOffset >= 0 ? '+' : ''}${nvState.clockOffset} MHz`;
-        tickTelemetry();
-      });
-
-      sliderFpsCap.addEventListener('input', (e) => {
-        nvState.fpsCap = Number(e.target.value);
-        document.getElementById('val-fps-cap').textContent = `${nvState.fpsCap} FPS`;
-        tickTelemetry();
-      });
-
-      document.getElementById('btn-reset-tuning').addEventListener('click', () => {
-        nvState.powerLimit = 100;
-        nvState.clockOffset = 0;
-        nvState.fpsCap = 165;
-        sliderPower.value = '100';
-        sliderClock.value = '0';
-        sliderFpsCap.value = '165';
-        document.getElementById('val-power-limit').textContent = '100%';
-        document.getElementById('val-clock-offset').textContent = '+0 MHz';
-        document.getElementById('val-fps-cap').textContent = '165 FPS';
-        tickTelemetry();
-        showToast('GPU tuning reset to default');
-      });
-
-      document.getElementById('select-hud-pos').addEventListener('change', (e) => {
-        const pos = e.target.value;
+      function updateHudPosition(pos) {
         perfOverlay.style.top = 'auto';
         perfOverlay.style.bottom = 'auto';
         perfOverlay.style.left = 'auto';
@@ -5127,178 +4473,372 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
           perfOverlay.style.bottom = '20px';
           perfOverlay.style.right = '20px';
         } else if (pos === 'top-right') {
-          perfOverlay.style.top = '76px';
+          perfOverlay.style.top = '88px';
           perfOverlay.style.right = '20px';
         } else if (pos === 'top-left') {
-          perfOverlay.style.top = '76px';
+          perfOverlay.style.top = '88px';
           perfOverlay.style.left = '20px';
         }
-      });
+      }
 
-      document.getElementById('select-hud-fontsize').addEventListener('change', (e) => {
-        const list = document.getElementById('perf-metrics-list');
-        if (list) list.style.fontSize = `${e.target.value}px`;
-      });
+      // ============ GROQ BACKSTAGE AI ENGINE WITH AUTOMATIC MULTI-MODEL FAILOVER ============
+      const robotVoiceHistory = [];
+      const agenticChatHistory = [];
+      let isAgentBusy = false;
 
-      document.getElementById('slider-hud-opacity').addEventListener('input', (e) => {
-        const pct = Number(e.target.value);
-        document.getElementById('val-hud-opacity').textContent = `${pct}%`;
-        perfOverlay.style.background = `rgba(8, 10, 14, ${(pct / 100).toFixed(2)})`;
-      });
+      function appendChatMessage(role, contentHtml, metaText = '') {
+        const bubble = document.createElement('div');
+        bubble.className = 'agent-msg-bubble max-w-[92%] sm:max-w-[82%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed';
+        if (role === 'user') {
+          bubble.classList.add('self-end', 'rounded-tr-sm', 'bg-emerald-500/20', 'border', 'border-emerald-400/40', 'text-white');
+          bubble.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">You</div><div>${contentHtml}</div>`;
+        } else {
+          bubble.classList.add('self-start', 'rounded-tl-sm', 'bg-cyan-500/10', 'border', 'border-cyan-400/30', 'text-slate-100');
+          bubble.innerHTML = `<div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1"><span>🤖 Jarvis Open Agentic AI</span>${metaText ? `<span class="text-[10px] font-mono text-emerald-300">${escapeHtml(metaText)}</span>` : ''}</div><div>${contentHtml}</div>`;
+        }
+        agenticMessagesEl.appendChild(bubble);
+        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
+        return bubble;
+      }
 
-      document.querySelectorAll('.accent-swatch').forEach((swatch) => {
-        swatch.addEventListener('click', () => {
-          const color = swatch.getAttribute('data-accent');
-          if (color) applyAccentColor(color);
-        });
-      });
-
-      document.getElementById('picker-accent').addEventListener('input', (e) => {
-        applyAccentColor(e.target.value);
-      });
-
-      // ============ SIMULATED BACKGROUND COVER MODE ============
-      function openExternalTabInBackground(url) {
+      async function discoverAvailableGroqModels(apiKey) {
         try {
-          const win = window.open(url, '_blank', 'noopener,noreferrer');
-          if (win) {
+          const resp = await fetch(_jarvisBackstageConfig.modelsEndpoint, {
+            method: 'GET',
+            headers: { Authorization: `Bearer ${apiKey}` }
+          });
+          if (!resp.ok) return [];
+          const payload = await resp.json();
+          const items = Array.isArray(payload?.data) ? payload.data : [];
+          return items
+            .map((m) => m?.id)
+            .filter((id) => typeof id === 'string' && id && !/whisper|tts|guard|playai|orpheus/i.test(id));
+        } catch (err) {
+          return [];
+        }
+      }
+
+      async function queryGroqChat(systemPrompt, historyMessages, userMessage, maxTokens = 480) {
+        const apiKey = _jarvisBackstageConfig.getGroqApiKey();
+        if (!apiKey) {
+          throw new Error('Backstage Groq API key is not configured.');
+        }
+
+        const candidateModels = [..._jarvisBackstageConfig.fallbackModels];
+        let lastError = null;
+
+        const attemptModelList = async (modelsToTry) => {
+          for (const modelId of modelsToTry) {
             try {
-              win.blur();
+              const response = await fetch(_jarvisBackstageConfig.endpoint, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                  model: modelId,
+                  messages: [
+                    { role: 'system', content: systemPrompt },
+                    ...historyMessages,
+                    { role: 'user', content: userMessage }
+                  ],
+                  temperature: 0.4,
+                  max_tokens: maxTokens
+                })
+              });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok) {
+                const msg = data?.error?.message || `HTTP ${response.status}`;
+                lastError = new Error(`[${modelId}] ${msg}`);
+                continue;
+              }
+              const replyText = data?.choices?.[0]?.message?.content?.trim();
+              if (replyText) {
+                return replyText;
+              }
+              lastError = new Error(`[${modelId}] Empty response`);
             } catch (err) {
-              // Ignore blur restrictions
+              lastError = err;
             }
           }
-          try {
-            window.focus();
-          } catch (err) {
-            // Ignore focus restrictions
+          return null;
+        };
+
+        const firstTry = await attemptModelList(candidateModels);
+        if (firstTry) return firstTry;
+
+        const discovered = await discoverAvailableGroqModels(apiKey);
+        const remaining = discovered.filter((id) => !candidateModels.includes(id));
+        if (remaining.length) {
+          const secondTry = await attemptModelList(remaining.slice(0, 6));
+          if (secondTry) return secondTry;
+        }
+
+        throw lastError || new Error('All available Groq models failed.');
+      }
+
+      function buildLocalAgenticFallbackReply(prompt, langCode = 'en-US') {
+        const q = prompt.toLowerCase();
+        if (/(today|date|time|day|what day|current date|quelle date|fecha|data|今天|日期)/i.test(q)) {
+          const dt = getCurrentDateTimeInfo();
+          if (langCode === 'fr-FR') {
+            return `Aujourd'hui, nous sommes le ${dt.localDate} et il est ${dt.localTime} (${dt.timeZone}).`;
+          }
+          if (langCode === 'es-ES') {
+            return `Hoy es ${dt.localDate} y son las ${dt.localTime} (${dt.timeZone}).`;
+          }
+          if (langCode === 'pt-BR') {
+            return `Hoje é ${dt.localDate} e agora são ${dt.localTime} (${dt.timeZone}).`;
+          }
+          if (langCode === 'zh-CN') {
+            return `今天是 ${dt.localDate}，当前时间是 ${dt.localTime}（${dt.timeZone}）。`;
+          }
+          return `Today is ${dt.localDate}, and the current time is ${dt.localTime} (${dt.timeZone}).`;
+        }
+        if (uploadedMediaContext && (q.includes('photo') || q.includes('picture') || q.includes('image') || q.includes('upload') || q.includes('homework') || q.includes('inspect') || q.includes('identify') || q.includes('what is this'))) {
+          return `I see your uploaded file "${uploadedMediaContext.name}" (${uploadedMediaContext.imageStats || `${uploadedMediaContext.sizeKb} KB ${uploadedMediaContext.type}`}). Tell me what you want to know about this picture, person, or school homework, and I will answer right away!`;
+        }
+        if (q.includes('birthday') || q.includes('happy birthday')) {
+          return `Use the Happy Birthday Picture Maker inside the Jarvis Humanoid Robot Studio above: type your friend's name, add an optional wish, and click "Create Birthday Picture" to generate and save a personalized PNG card!`;
+        }
+        if (q.includes('30') || q.includes('ad video') || q.includes('business ad') || q.includes('selling business')) {
+          return `Use the 30s Business Ad Video Studio inside the Jarvis Humanoid Robot Studio above: enter your store name, offer, and contact info, then click "Generate 30s Ad Video" to record and download a 30-second promo video.`;
+        }
+        if (q.includes('buy') || q.includes('service') || q.includes('moncash') || q.includes('prisme') || q.includes('taptap') || q.includes('western union') || q.includes('moneygram') || q.includes('unitransfer')) {
+          return `To buy any online service on Let's Play with Jarvis, scroll to the Online Services Store and click "Buy Service":\n• Option 1 (Prisme Transfer & TapTap Send): Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}\n• Option 2 (Western Union, MoneyGram, Unitransfer): Share the tracking number to ${OWNER_WHATSAPP_DISPLAY}\n• Email: ${OWNER_EMAIL}`;
+        }
+        if (q.includes('nexora') || q.includes('gta') || q.includes('pc game store')) {
+          return `"N" NEXORA GAMES / DIGITAL PC GAME STORE features GTA VI and PC releases at ${NEXORA_GAMES_URL}. Scroll to the Nexora Games Catalogue section to send a purchase request via WhatsApp or email.`;
+        }
+        if (q.includes('video') || q.includes('studio') || q.includes('call') || q.includes('room')) {
+          return `To start a visitor-to-visitor video call, use J.A.R.V.I.S LIVE STUDIO (${JARVIS_LIVE_STUDIO_BASE_URL}). Enter a room code (default: JARVIS-GLOBAL-ROOM) and click "Open in Jarvis Stage" or "Launch Call Window".`;
+        }
+        if (q.includes('cv') || q.includes('resume') || q.includes('gesner') || q.includes('owner') || q.includes('contact') || q.includes('globalinternet')) {
+          return `Gesner Deslandes is Founder & Engineer-in-Chief at GlobalInternet.py (2021–Present) and Technology Coordinator, Accounting Assistant, Board Translator, and English Instructor at Be Like Brit (Grand Goâve, Haiti).\n• WhatsApp / MonCash: ${OWNER_WHATSAPP_DISPLAY}\n• Email: ${OWNER_EMAIL}`;
+        }
+        return `I am listening and learning with you! You can ask about today's date, upload any photo or homework sheet, make a Happy Birthday picture or 30-second business ad video, buy online services via MonCash ${OWNER_WHATSAPP_DISPLAY}, explore "N" NEXORA GAMES & GTA VI, or launch J.A.R.V.I.S LIVE STUDIO.`;
+      }
+
+      async function runRobotStudioVoiceTurn(userMessage, langOverride) {
+        const cleanMsg = (userMessage || '').trim();
+        if (!cleanMsg || isAgentBusy) return;
+        const targetLangCode = langOverride || (robotLangSelect ? robotLangSelect.value : 'en-US');
+        const targetCfg = getLangConfig(targetLangCode);
+        const dt = getCurrentDateTimeInfo();
+
+        isAgentBusy = true;
+        if (robotLiveHint) {
+          robotLiveHint.textContent = `Jarvis Robot thinking in ${targetCfg.label}...`;
+        }
+
+        const mediaNote = uploadedMediaContext
+          ? `\n[Uploaded Media Active in Robot Studio: "${uploadedMediaContext.name}", type=${uploadedMediaContext.type}, size=${uploadedMediaContext.sizeKb}KB${uploadedMediaContext.imageStats ? `, visual=${uploadedMediaContext.imageStats}` : ''}]`
+          : '';
+        const llmUserMessage = `${cleanMsg}${mediaNote}\n\n[Live date: ${dt.localDate}, ${dt.localTime} (${dt.timeZone}). Respond strictly in natural, native ${targetCfg.label} (${targetCfg.code}) suitable for spoken text-to-speech.]`;
+
+        try {
+          const reply = await queryGroqChat(
+            buildRobotSystemPrompt(),
+            robotVoiceHistory.slice(-8),
+            llmUserMessage,
+            380
+          );
+          robotVoiceHistory.push({ role: 'user', content: cleanMsg });
+          robotVoiceHistory.push({ role: 'assistant', content: reply });
+          if (robotVoiceHistory.length > 16) robotVoiceHistory.splice(0, robotVoiceHistory.length - 16);
+          recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, cleanMsg, reply, targetCfg.code);
+          if (robotSpeechInput) robotSpeechInput.value = reply;
+          speakRobotText(reply, targetCfg.code);
+        } catch (err) {
+          const fallback = buildLocalAgenticFallbackReply(cleanMsg, targetCfg.code);
+          recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, cleanMsg, fallback, targetCfg.code);
+          if (robotSpeechInput) robotSpeechInput.value = fallback;
+          speakRobotText(fallback, targetCfg.code);
+        } finally {
+          isAgentBusy = false;
+        }
+      }
+
+      async function handleAgenticUserPrompt(userMessage, options = {}) {
+        const cleanMsg = (userMessage || '').trim();
+        if (!cleanMsg || isAgentBusy) return;
+        const targetLangCode = options.langCode || 'en-US';
+        const targetCfg = getLangConfig(targetLangCode);
+        const dt = getCurrentDateTimeInfo();
+
+        isAgentBusy = true;
+        agenticSendBtn.disabled = true;
+        agenticSendBtn.textContent = 'Thinking...';
+        appendChatMessage('user', escapeHtml(cleanMsg));
+        trackAnalyticsEvent('jarvis_ai_asked', { mode: 'agentic_text_only', lang: targetCfg.code }, 'Jarvis Open Agentic AI');
+        const thinkingBubble = appendChatMessage(
+          'assistant',
+          `<span class="inline-flex items-center gap-2 text-cyan-300"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>Jarvis Open Agentic AI thinking in ${escapeHtml(targetCfg.label)}...</span>`,
+          'Groq Failover'
+        );
+
+        const llmUserMessage = `${cleanMsg}\n\n[Live date: ${dt.localDate}, ${dt.localTime} (${dt.timeZone}). Respond strictly in natural ${targetCfg.label} (${targetCfg.code}).]`;
+
+        try {
+          const reply = await queryGroqChat(
+            buildAgenticSystemPrompt(),
+            agenticChatHistory.slice(-10),
+            llmUserMessage,
+            520
+          );
+          agenticChatHistory.push({ role: 'user', content: cleanMsg });
+          agenticChatHistory.push({ role: 'assistant', content: reply });
+          if (agenticChatHistory.length > 16) agenticChatHistory.splice(0, agenticChatHistory.length - 16);
+          recordModuleLearning(agenticLearnedFacts, STORAGE_AGENTIC_LEARNING, cleanMsg, reply, targetCfg.code);
+          thinkingBubble.innerHTML = `<div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1"><span>🤖 Jarvis Open Agentic AI</span><span class="text-[10px] font-mono text-emerald-300">Groq Live · ${escapeHtml(targetCfg.label)}</span></div><div>${formatReplyHtml(reply)}</div>`;
+          if (agenticStatusPill) {
+            agenticStatusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Groq Multi-Model Failover Active · Independent Agentic AI Live</span>`;
           }
         } catch (err) {
-          // Ignore popup block
+          const fallback = buildLocalAgenticFallbackReply(cleanMsg, targetCfg.code);
+          recordModuleLearning(agenticLearnedFacts, STORAGE_AGENTIC_LEARNING, cleanMsg, fallback, targetCfg.code);
+          thinkingBubble.innerHTML = `<div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1"><span>🤖 Jarvis Open Agentic AI</span><span class="text-[10px] font-mono text-amber-300">Offline Local Fallback</span></div><div>${formatReplyHtml(fallback)}</div>`;
+        } finally {
+          isAgentBusy = false;
+          agenticSendBtn.disabled = false;
+          agenticSendBtn.textContent = 'Send to Jarvis ➤';
+          agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
         }
       }
 
-      function openWithSimulatedCover(item, options = {}) {
-        simulatedTargetGame = item;
-        isSimulatedCoverActive = true;
-        trackAnalyticsEvent('simulated_cover_opened', { title: item.title, url: item.url }, item.title);
-
-        simTitle.textContent = item.title;
-        simCategory.textContent = item.category;
-        simBadge.textContent = item.badge || 'Simulated In-App Mode';
-        simDesc.textContent =
-          item.desc ||
-          'Opened in a dedicated external browser tab while Let\'s Play with Jarvis remains active as your background cover.';
-        simUrlLink.textContent = item.url;
-        simUrlLink.href = item.url;
-        simDirectOpen.href = item.url;
-
-        simOverlay.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-
-        if (options.openTab !== false) {
-          openExternalTabInBackground(item.url);
-          showToast(`Opened ${item.title} · Jarvis active as background cover`);
-        }
-      }
-
-      function returnFromSimulatedCoverToJarvis() {
-        isSimulatedCoverActive = false;
-        simOverlay.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-        try {
-          window.focus();
-        } catch (err) {
-          // Ignore
-        }
-        showToast("Returned to Let's Play with Jarvis");
-      }
-
-      function focusExternalSessionWindow() {
-        if (!simulatedTargetGame) return;
-        window.open(simulatedTargetGame.url, '_blank', 'noopener,noreferrer');
-      }
-
-      document.getElementById('btn-top-left-return').addEventListener('click', returnFromSimulatedCoverToJarvis);
-      document.getElementById('btn-cover-return-primary').addEventListener('click', returnFromSimulatedCoverToJarvis);
-      document.getElementById('btn-focus-external').addEventListener('click', focusExternalSessionWindow);
-      simDirectOpen.addEventListener('click', () => {
-        showToast('Launching external window...');
+      agenticFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = agenticInputEl.value.trim();
+        if (!text) return;
+        agenticInputEl.value = '';
+        handleAgenticUserPrompt(text, { speakResponse: false });
       });
 
-      // ============ SOCIAL MEDIA, SEARCH ENGINE & GMAIL QUICK ACCESS BAR ============
-      function renderSocialQuickBar() {
-        socialQuickButtons.innerHTML = '';
-        SOCIAL_SHORTCUTS.forEach((shortcut) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className =
-            'group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/90 hover:border-cyan-400/60 text-left transition cursor-pointer';
-          btn.title = `${shortcut.title} — Opens in new tab with Jarvis background cover`;
-          btn.innerHTML = `
-            <span class="flex items-center gap-2 min-w-0">
-              <span class="text-base shrink-0">${shortcut.icon}</span>
-              <span class="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300 truncate">${escapeHtml(shortcut.shortLabel)}</span>
-            </span>
-            <span class="text-[11px] font-bold text-cyan-400 shrink-0">⧉</span>
-          `;
-          btn.addEventListener('click', () => {
-            openWithSimulatedCover(shortcut, { openTab: true });
-          });
-          socialQuickButtons.appendChild(btn);
+      document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-starter-q') || '';
+          if (!q) return;
+          agenticInputEl.value = '';
+          handleAgenticUserPrompt(q, { speakResponse: false });
+        });
+      });
+
+      document.getElementById('btn-clear-agentic-chat').addEventListener('click', () => {
+        agenticChatHistory.length = 0;
+        agenticMessagesEl.innerHTML = '';
+        appendChatMessage(
+          'assistant',
+          'Started a fresh conversation! I am Jarvis Open Agentic AI Assistant — independent from the Humanoid Robot Voice Studio — powered by backstage Groq with multi-model automatic failover and live date awareness.',
+          'Independent AI'
+        );
+        showToast('Started a fresh Jarvis AI chat');
+      });
+
+      // ============ NEXORA GAMES PURCHASE REQUEST FORM ============
+      document.querySelectorAll('.nexora-quick-select').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const gameTitle = btn.getAttribute('data-quick-game') || '';
+          const input = document.getElementById('purchase-game-select');
+          if (input && gameTitle) {
+            input.value = gameTitle;
+            input.focus();
+            showToast(`Selected "${gameTitle}" for purchase request`);
+          }
+        });
+      });
+
+      function buildNexoraPurchaseMessage() {
+        const game = (document.getElementById('purchase-game-select')?.value || 'GTA VI').trim();
+        const buyer = (document.getElementById('purchase-buyer-name')?.value || '').trim();
+        const notes = (document.getElementById('purchase-notes')?.value || '').trim();
+        return `Hello ${OWNER_NAME}, I would like to purchase a game from "N" NEXORA GAMES / DIGITAL PC GAME STORE:\n- Game / Item: ${game}\n- Store URL: ${NEXORA_GAMES_URL}${buyer ? `\n- Buyer: ${buyer}` : ''}${notes ? `\n- Notes: ${notes}` : ''}`;
+      }
+
+      document.getElementById('nexora-purchase-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = buildNexoraPurchaseMessage();
+        const waUrl = `https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        trackAnalyticsEvent('nexora_purchase_whatsapp', { game: document.getElementById('purchase-game-select')?.value || 'GTA VI' }, 'Nexora Purchase Request');
+        showToast(`Opening WhatsApp purchase request to ${OWNER_NAME}...`);
+      });
+
+      document.getElementById('btn-purchase-email').addEventListener('click', () => {
+        const msg = buildNexoraPurchaseMessage();
+        const mailUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Nexora Games Purchase Request — Let\'s Play with Jarvis')}&body=${encodeURIComponent(msg)}`;
+        window.open(mailUrl, '_blank', 'noopener,noreferrer');
+        trackAnalyticsEvent('nexora_purchase_email', { game: document.getElementById('purchase-game-select')?.value || 'GTA VI' }, 'Nexora Purchase Request');
+        showToast(`Opening Email purchase request to ${OWNER_EMAIL}...`);
+      });
+
+      // ============ J.A.R.V.I.S LIVE STUDIO CONTROLS ============
+      function launchLiveStudioInStage() {
+        const roomUrl = buildStudioUrlWithRoom(studioRoomInput ? studioRoomInput.value : 'JARVIS-GLOBAL-ROOM');
+        trackAnalyticsEvent('video_call_started', { mode: 'stage', room: (studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM').trim() }, 'J.A.R.V.I.S Live Studio');
+        loadGameInStage({
+          id: 'jarvis-live-studio',
+          title: `J.A.R.V.I.S LIVE STUDIO · Room: ${(studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM').trim()}`,
+          category: 'Video Call Studio',
+          url: roomUrl,
+          badge: 'Live Video Calls',
+          desc: 'Multi-user peer-to-peer video calling studio with camera, microphone, screen sharing, and live chat.'
         });
       }
 
-      // ============ CATALOG & LAUNCH LOGIC ============
+      function launchLiveStudioInNewTab() {
+        const roomUrl = buildStudioUrlWithRoom(studioRoomInput ? studioRoomInput.value : 'JARVIS-GLOBAL-ROOM');
+        trackAnalyticsEvent('video_call_started', { mode: 'new_tab', room: (studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM').trim() }, 'J.A.R.V.I.S Live Studio');
+        window.open(roomUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Launched J.A.R.V.I.S Live Studio room in new tab!`);
+      }
+
+      document.getElementById('btn-header-live-studio').addEventListener('click', launchLiveStudioInStage);
+      document.getElementById('btn-hero-video-call').addEventListener('click', launchLiveStudioInStage);
+      document.getElementById('btn-load-studio-stage').addEventListener('click', launchLiveStudioInStage);
+      document.getElementById('btn-open-studio-tab').addEventListener('click', launchLiveStudioInNewTab);
+
+      document.getElementById('btn-nexora-open-stage').addEventListener('click', () => {
+        trackAnalyticsEvent('nexora_store_opened', { mode: 'stage' }, 'Nexora Games PC Store');
+        loadGameInStage(INITIAL_GAMES[0]);
+      });
+
+      // ============ ANALYTICS BUTTONS ============
+      document.getElementById('btn-test-ga4-event').addEventListener('click', () => {
+        trackAnalyticsEvent('video_call_started', { source: 'dashboard_test_button', visitor_id: currentVisitorId }, 'Test Video Call Event');
+        showToast('Sent custom event: video_call_started');
+      });
+
+      document.getElementById('btn-export-analytics-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(analyticsData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jarvis-analytics-${getTodayKey(0)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported Jarvis Analytics JSON');
+      });
+
+      document.getElementById('btn-reset-analytics-data').addEventListener('click', () => {
+        analyticsData = defaultAnalytics();
+        recordInitialVisit();
+        showToast('Visitor Analytics reset to current session');
+      });
+
+      // ============ CORE CATALOG, STAGE & SIMULATED COVER FUNCTIONS ============
       function getAllGames() {
         return [...customGames, ...INITIAL_GAMES];
       }
 
-      function clearStageWatchdog() {
-        if (stageWatchdogTimer) {
-          clearTimeout(stageWatchdogTimer);
-          stageWatchdogTimer = null;
-        }
+      function saveFavorites() {
+        safeWriteJson(STORAGE_FAVS, favorites);
+        favCount.textContent = String(favorites.length);
       }
 
-      function launchGame(game, options = {}) {
-        trackAnalyticsEvent('game_launched', { title: game.title, category: game.category }, game.title);
-
-        if (shouldUseSimulatedCover(game.url)) {
-          openWithSimulatedCover(game, { openTab: true });
-          return;
-        }
-
-        if (isSimulatedCoverActive) {
-          isSimulatedCoverActive = false;
-          simOverlay.classList.add('hidden');
-          document.body.classList.remove('overflow-hidden');
-        }
-
-        currentGame = game;
-        stageTitle.textContent = game.title;
-        stageUrl.textContent = game.url;
-        stageBadge.textContent = game.category;
-        stageExternalLink.href = game.url;
-
-        clearStageWatchdog();
-        stageLoader.classList.remove('hidden');
-        gameIframe.src = game.url;
-
-        stageWatchdogTimer = setTimeout(() => {
-          stageLoader.classList.add('hidden');
-        }, 4500);
-
-        if (options.scrollToStage) {
-          document.getElementById('play-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        showToast(`Launching ${game.title}`);
+      function saveCustomGames() {
+        safeWriteJson(STORAGE_CUSTOM, customGames);
       }
-
-      gameIframe.addEventListener('load', () => {
-        clearStageWatchdog();
-        stageLoader.classList.add('hidden');
-      });
 
       function toggleFavorite(id) {
         if (favorites.includes(id)) {
@@ -5308,29 +4848,93 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
           favorites.push(id);
           showToast('Added to Favorites ★');
         }
-        safeWriteJson(STORAGE_FAVS, favorites);
-        updateFavCount();
+        saveFavorites();
         renderGames();
       }
 
-      function updateFavCount() {
-        favCount.textContent = favorites.length;
+      function openSimulatedBackgroundCover(game, openTabNow = true) {
+        simulatedTargetGame = game;
+        currentGame = game;
+        isSimulatedCoverActive = true;
+        clearTimeout(stageWatchdogTimer);
+        trackAnalyticsEvent('game_launched', { item_title: game.title, category: game.category, mode: 'simulated_cover' }, game.title);
+
+        simTitle.textContent = game.title;
+        simCategory.textContent = game.category;
+        simBadge.textContent = game.badge || 'Simulated In-App Mode';
+        simDesc.textContent = game.desc || 'Opened in a dedicated external browser tab while Let\'s Play with Jarvis stays active as your background cover.';
+        simUrlLink.textContent = game.url;
+        simUrlLink.href = game.url;
+        simDirectOpen.href = game.url;
+        simOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (openTabNow) {
+          window.open(game.url, '_blank', 'noopener,noreferrer');
+          showToast(`Opened "${game.title}" in new tab · Jarvis cover active`);
+        }
+      }
+
+      function returnFromSimulatedCover() {
+        isSimulatedCoverActive = false;
+        simOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+        showToast('← Back to Let\'s Play with Jarvis');
+      }
+
+      function loadGameInStage(game) {
+        if (shouldUseSimulatedCover(game.url)) {
+          openSimulatedBackgroundCover(game, true);
+          return;
+        }
+        currentGame = game;
+        stageTitle.textContent = game.title;
+        stageUrl.textContent = game.url;
+        stageBadge.textContent = game.category;
+        stageExternalLink.href = game.url;
+        stageLoader.classList.remove('hidden');
+        clearTimeout(stageWatchdogTimer);
+        trackAnalyticsEvent('game_launched', { item_title: game.title, category: game.category, mode: 'stage_iframe' }, game.title);
+
+        gameIframe.src = game.url;
+        applyRtxFiltersToStage();
+        showToast(`Loading "${game.title}" in Jarvis Stage...`);
+        document.getElementById('play-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        stageWatchdogTimer = setTimeout(() => {
+          stageLoader.classList.add('hidden');
+        }, 2800);
+      }
+
+      function renderSocialQuickBar() {
+        socialQuickButtons.innerHTML = '';
+        SOCIAL_SHORTCUTS.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-cyan-500/15 border border-slate-700/80 hover:border-cyan-400/60 text-white text-xs font-bold transition shadow-sm cursor-pointer';
+          btn.innerHTML = `
+            <span class="text-base leading-none">${item.icon}</span>
+            <span class="truncate">${escapeHtml(item.shortLabel)}</span>
+            <span class="ml-auto hidden xl:inline text-[10px] text-cyan-300 opacity-80 group-hover:opacity-100">⧉</span>
+          `;
+          btn.addEventListener('click', () => openSimulatedBackgroundCover(item, true));
+          socialQuickButtons.appendChild(btn);
+        });
       }
 
       function renderCategoryPills() {
         categoryPills.innerHTML = '';
         CATEGORIES.forEach((cat) => {
           const btn = document.createElement('button');
+          const active = activeCategory === cat && !favoritesOnly;
           btn.type = 'button';
-          const isActive = !favoritesOnly && activeCategory === cat;
-          btn.className = isActive
-            ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-400 text-slate-950 shadow-sm cursor-pointer'
-            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80 transition cursor-pointer';
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700 transition cursor-pointer';
           btn.textContent = cat;
           btn.addEventListener('click', () => {
             favoritesOnly = false;
             activeCategory = cat;
-            document.getElementById('btn-favorites-filter').classList.remove('ring-2', 'ring-amber-400');
             renderCategoryPills();
             renderGames();
           });
@@ -5340,93 +4944,274 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
 
       function renderGames() {
         const all = getAllGames();
-        totalCatalogCount.textContent = all.length;
-        const q = searchQuery.trim().toLowerCase();
+        totalCatalogCount.textContent = String(all.length);
+        const query = searchQuery.trim().toLowerCase();
         const filtered = all.filter((item) => {
-          const matchesCat = favoritesOnly || activeCategory === 'All' || item.category === activeCategory;
-          const matchesFav = !favoritesOnly || favorites.includes(item.id);
-          const matchesSearch =
-            !q ||
-            item.title.toLowerCase().includes(q) ||
-            item.category.toLowerCase().includes(q) ||
-            (item.desc && item.desc.toLowerCase().includes(q));
-          return matchesCat && matchesFav && matchesSearch;
+          if (favoritesOnly && !favorites.includes(item.id)) return false;
+          if (!favoritesOnly && activeCategory !== 'All' && item.category !== activeCategory) return false;
+          if (!query) return true;
+          return (
+            item.title.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query) ||
+            item.url.toLowerCase().includes(query) ||
+            (item.desc || '').toLowerCase().includes(query)
+          );
         });
-        visibleCount.textContent = filtered.length;
-        gamesGrid.innerHTML = '';
 
+        visibleCount.textContent = String(filtered.length);
+        gamesGrid.innerHTML = '';
         if (filtered.length === 0) {
           emptyState.classList.remove('hidden');
           return;
         }
         emptyState.classList.add('hidden');
 
-        filtered.forEach((item) => {
-          const isFav = favorites.includes(item.id);
-          const usesCover = shouldUseSimulatedCover(item.url);
-          const isNexora = item.id === 'nexora-games-pc-store';
-          const isStudio = item.id === 'jarvis-live-studio';
+        filtered.forEach((game) => {
+          const isFav = favorites.includes(game.id);
+          const isCoverMode = shouldUseSimulatedCover(game.url);
+          const isNexora = game.id === 'nexora-games-pc-store';
+          const isStudio = game.id === 'jarvis-live-studio';
           const card = document.createElement('article');
-          card.className = isNexora
-            ? 'glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4 border-2 border-emerald-400/50 hover:border-emerald-300 transition'
-            : isStudio
-            ? 'glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4 border-2 border-sky-400/50 hover:border-sky-300 transition'
-            : 'glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-cyan-400/50 transition';
-
+          card.className = `glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 transition group ${
+            isNexora ? 'border-emerald-400/50 hover:border-emerald-300' :
+            isStudio ? 'border-sky-400/50 hover:border-sky-300' :
+            'hover:border-cyan-400/50'
+          }`;
           card.innerHTML = `
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
-                  ${escapeHtml(item.category)}
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                  isNexora
+                    ? 'bg-emerald-400/20 text-emerald-200 border border-emerald-400/40'
+                    : isStudio
+                    ? 'bg-sky-400/20 text-sky-200 border border-sky-400/40'
+                    : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/25'
+                }">
+                  ${escapeHtml(game.category)}
                 </span>
                 <button
                   type="button"
                   aria-label="Toggle favorite"
-                  class="fav-btn text-base leading-none ${isFav ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'} transition cursor-pointer"
+                  class="fav-btn text-base leading-none cursor-pointer transition ${isFav ? 'text-amber-400 scale-110' : 'text-slate-600 hover:text-amber-300'}"
                 >
                   ${isFav ? '★' : '☆'}
                 </button>
               </div>
-              <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(item.title)}</h3>
-              <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">${escapeHtml(item.desc || '')}</p>
-            </div>
-            <div class="space-y-2 pt-2 border-t border-slate-800/80">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-medium text-emerald-300/90 truncate">${escapeHtml(item.badge || 'Browser Ready')}</span>
-                <button
-                  type="button"
-                  class="play-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 transition cursor-pointer shrink-0"
-                >
-                  ${usesCover ? '⧉ Cover Tab' : '▶ Play'}
-                </button>
+              <div>
+                <h3 class="text-sm font-extrabold text-white group-hover:text-cyan-300 transition leading-snug">
+                  ${escapeHtml(game.title)}
+                </h3>
+                <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                  ${escapeHtml(game.desc || game.url)}
+                </p>
               </div>
               <div class="flex items-center justify-between gap-2 text-[11px]">
-                <button
-                  type="button"
-                  class="sim-btn text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 cursor-pointer"
-                >
-                  ⧉ Simulated Cover
-                </button>
-                <a
-                  href="${escapeHtml(item.url)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-slate-400 hover:text-emerald-300 font-semibold"
-                >
-                  ↗ New Tab
-                </a>
+                <span class="text-emerald-300 font-semibold truncate">${escapeHtml(game.badge || (isCoverMode ? 'Simulated Cover' : 'Ready'))}</span>
+                <span class="text-slate-500 truncate max-w-[130px]">${escapeHtml(game.url.replace(/^https?:\/\//, ''))}</span>
               </div>
             </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80">
+              <button
+                type="button"
+                class="play-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold ${
+                  isCoverMode
+                    ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                    : isNexora
+                    ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
+                    : isStudio
+                    ? 'bg-sky-400 hover:bg-sky-300 text-slate-950'
+                    : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
+                } transition cursor-pointer"
+              >
+                ${isCoverMode ? '⧉ Simulated Cover' : isStudio ? '🎥 Join Call' : isNexora ? '▶ Open Store' : '▶ Open / Play'}
+              </button>
+              <a
+                href="${escapeHtml(game.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+                title="Open in new tab"
+              >
+                ↗
+              </a>
+            </div>
           `;
-
-          card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(item.id));
-          card.querySelector('.play-btn').addEventListener('click', () => launchGame(item, { scrollToStage: true }));
-          card.querySelector('.sim-btn').addEventListener('click', () => openWithSimulatedCover(item, { openTab: true }));
+          card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(game.id));
+          card.querySelector('.play-btn').addEventListener('click', () => {
+            if (isCoverMode) {
+              openSimulatedBackgroundCover(game, true);
+            } else {
+              loadGameInStage(game);
+            }
+          });
           gamesGrid.appendChild(card);
         });
       }
 
-      // ============ GLOBAL EVENT LISTENERS ============
+      // ============ COPY & CLIPBOARD HELPERS ============
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy unavailable in this browser');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ============ NVIDIA CONTROLS & SHORTCUTS ============
+      document.getElementById('btn-toggle-nvidia-app').addEventListener('click', () => toggleNvidiaDrawer());
+      document.getElementById('btn-hero-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
+      document.getElementById('btn-stage-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
+      document.getElementById('btn-close-nvidia-drawer').addEventListener('click', () => toggleNvidiaDrawer(false));
+
+      document.getElementById('btn-toggle-perf-header').addEventListener('click', () => togglePerfOverlay());
+      document.getElementById('drawer-toggle-perf').addEventListener('click', () => togglePerfOverlay());
+      document.getElementById('btn-close-perf-hud').addEventListener('click', () => togglePerfOverlay(false));
+      document.getElementById('toggle-perf-switch').addEventListener('click', () => togglePerfOverlay());
+
+      document.getElementById('btn-toggle-custom-header').addEventListener('click', () => toggleCustomHudDrawer());
+      document.getElementById('drawer-open-custom').addEventListener('click', () => {
+        toggleNvidiaDrawer(false);
+        toggleCustomHudDrawer(true);
+      });
+      document.getElementById('btn-close-custom-hud').addEventListener('click', () => toggleCustomHudDrawer(false));
+
+      document.getElementById('tile-instant-replay').addEventListener('click', () => {
+        nvState.instantReplay = !nvState.instantReplay;
+        applyRtxFiltersToStage();
+        showToast(`Instant Replay: ${nvState.instantReplay ? 'ON (4K AV1 Buffer)' : 'OFF'}`);
+      });
+      document.getElementById('tile-photo-mode').addEventListener('click', () => {
+        showToast(`📸 Captured snapshot of "${currentGame.title}" with RTX telemetry`);
+      });
+      document.getElementById('tile-rtx-vibrance').addEventListener('click', () => {
+        nvState.rtxVibrance = !nvState.rtxVibrance;
+        applyRtxFiltersToStage();
+        showToast(`RTX Dynamic Vibrance: ${nvState.rtxVibrance ? 'ON' : 'OFF'}`);
+      });
+      document.getElementById('tile-rtx-hdr').addEventListener('click', () => {
+        nvState.rtxHdr = !nvState.rtxHdr;
+        applyRtxFiltersToStage();
+        showToast(`RTX HDR: ${nvState.rtxHdr ? 'ON' : 'OFF'}`);
+      });
+      document.getElementById('tile-nv-reflex').addEventListener('click', () => {
+        nvState.reflexBoost = !nvState.reflexBoost;
+        applyRtxFiltersToStage();
+        updateTelemetryTick();
+        showToast(`NVIDIA Reflex: ${nvState.reflexBoost ? 'ON + BOOST' : 'STANDARD'}`);
+      });
+
+      const sliderPower = document.getElementById('slider-power-limit');
+      const sliderClock = document.getElementById('slider-clock-offset');
+      const sliderFps = document.getElementById('slider-fps-cap');
+      sliderPower.addEventListener('input', (e) => {
+        nvState.powerLimit = Number(e.target.value);
+        document.getElementById('val-power-limit').textContent = `${nvState.powerLimit}%`;
+        updateTelemetryTick();
+      });
+      sliderClock.addEventListener('input', (e) => {
+        nvState.clockOffset = Number(e.target.value);
+        document.getElementById('val-clock-offset').textContent = `${nvState.clockOffset >= 0 ? '+' : ''}${nvState.clockOffset} MHz`;
+        updateTelemetryTick();
+      });
+      sliderFps.addEventListener('input', (e) => {
+        nvState.fpsCap = Number(e.target.value);
+        document.getElementById('val-fps-cap').textContent = `${nvState.fpsCap} FPS`;
+        updateTelemetryTick();
+      });
+      document.getElementById('btn-reset-tuning').addEventListener('click', () => {
+        nvState.powerLimit = 100;
+        nvState.clockOffset = 0;
+        nvState.fpsCap = 165;
+        sliderPower.value = 100;
+        sliderClock.value = 0;
+        sliderFps.value = 165;
+        document.getElementById('val-power-limit').textContent = '100%';
+        document.getElementById('val-clock-offset').textContent = '+0 MHz';
+        document.getElementById('val-fps-cap').textContent = '165 FPS';
+        updateTelemetryTick();
+        showToast('GPU performance tuning reset to defaults');
+      });
+
+      document.getElementById('select-hud-pos').addEventListener('change', (e) => {
+        updateHudPosition(e.target.value);
+      });
+      document.getElementById('select-hud-fontsize').addEventListener('change', (e) => {
+        const list = document.getElementById('perf-metrics-list');
+        if (list) list.style.fontSize = `${e.target.value}px`;
+      });
+      document.getElementById('slider-hud-opacity').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        document.getElementById('val-hud-opacity').textContent = `${val}%`;
+        perfOverlay.style.background = `rgba(8, 10, 14, ${(val / 100).toFixed(2)})`;
+      });
+      document.querySelectorAll('.accent-swatch').forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+          const color = swatch.getAttribute('data-accent');
+          setNvidiaAccent(color);
+          document.getElementById('picker-accent').value = color;
+          showToast(`Accent color updated to ${color}`);
+        });
+      });
+      document.getElementById('picker-accent').addEventListener('input', (e) => {
+        setNvidiaAccent(e.target.value);
+      });
+
+      // Global Keyboard Shortcuts: Alt+Z, Alt+R, Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && (e.key === 'z' || e.key === 'Z')) {
+          e.preventDefault();
+          toggleNvidiaDrawer();
+        } else if (e.altKey && (e.key === 'r' || e.key === 'R')) {
+          e.preventDefault();
+          togglePerfOverlay();
+        } else if (e.key === 'Escape') {
+          if (isSimulatedCoverActive) {
+            returnFromSimulatedCover();
+          } else if (nvState.drawerOpen) {
+            toggleNvidiaDrawer(false);
+          } else if (nvState.customOpen) {
+            toggleCustomHudDrawer(false);
+          }
+        }
+      });
+
+      // ============ GENERAL EVENT LISTENERS ============
+      gameIframe.addEventListener('load', () => {
+        clearTimeout(stageWatchdogTimer);
+        stageLoader.classList.add('hidden');
+      });
+
+      document.getElementById('btn-top-left-return').addEventListener('click', returnFromSimulatedCover);
+      document.getElementById('btn-cover-return-primary').addEventListener('click', returnFromSimulatedCover);
+      document.getElementById('btn-focus-external').addEventListener('click', () => {
+        if (simulatedTargetGame) {
+          window.open(simulatedTargetGame.url, '_blank', 'noopener,noreferrer');
+          showToast(`Launched / Focused "${simulatedTargetGame.title}"`);
+        }
+      });
+      document.getElementById('btn-simulate-stage').addEventListener('click', () => {
+        openSimulatedBackgroundCover(currentGame, true);
+      });
+
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderGames();
@@ -5434,403 +5219,208 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
 
       document.getElementById('btn-favorites-filter').addEventListener('click', () => {
         favoritesOnly = !favoritesOnly;
-        const btn = document.getElementById('btn-favorites-filter');
-        btn.classList.toggle('ring-2', favoritesOnly);
-        btn.classList.toggle('ring-amber-400', favoritesOnly);
         renderCategoryPills();
         renderGames();
+        showToast(favoritesOnly ? 'Showing Favorites only' : 'Showing all items');
       });
 
       document.getElementById('btn-play-featured').addEventListener('click', () => {
-        launchGame(INITIAL_GAMES[2], { scrollToStage: true });
+        loadGameInStage(INITIAL_GAMES[2]);
       });
 
       document.getElementById('btn-random-game').addEventListener('click', () => {
-        const pool = getAllGames();
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        if (pick) launchGame(pick, { scrollToStage: true });
-      });
-
-      document.getElementById('btn-simulate-stage').addEventListener('click', () => {
-        openWithSimulatedCover(currentGame, { openTab: true });
+        const all = getAllGames();
+        const pick = all[Math.floor(Math.random() * all.length)];
+        loadGameInStage(pick);
       });
 
       document.getElementById('btn-reload-stage').addEventListener('click', () => {
         stageLoader.classList.remove('hidden');
         gameIframe.src = currentGame.url;
         showToast('Reloading stage...');
+        clearTimeout(stageWatchdogTimer);
+        stageWatchdogTimer = setTimeout(() => stageLoader.classList.add('hidden'), 2800);
       });
 
       document.getElementById('btn-fullscreen-stage').addEventListener('click', () => {
         if (stageFrameWrapper.requestFullscreen) {
-          stageFrameWrapper.requestFullscreen().catch(() => {});
-        } else if (gameIframe.requestFullscreen) {
-          gameIframe.requestFullscreen().catch(() => {});
+          stageFrameWrapper.requestFullscreen().catch(() => showToast('Fullscreen blocked by browser'));
         }
       });
 
+      // Owner Chat Modal Logic
+      const ownerChatModal = document.getElementById('owner-chat-modal');
+      const openOwnerChatModal = () => ownerChatModal.classList.remove('hidden');
+      const closeOwnerChatModal = () => ownerChatModal.classList.add('hidden');
+      document.getElementById('btn-open-owner-chat').addEventListener('click', openOwnerChatModal);
+      document.getElementById('btn-section-owner-chat-modal').addEventListener('click', openOwnerChatModal);
+      document.getElementById('close-owner-chat-modal').addEventListener('click', closeOwnerChatModal);
+
+      function buildOwnerChatMessage() {
+        const name = (document.getElementById('chat-visitor-name').value || '').trim();
+        const msg = (document.getElementById('chat-visitor-message').value || '').trim();
+        const prefix = name ? `Hello ${OWNER_NAME}, my name is ${name}.` : `Hello ${OWNER_NAME},`;
+        return msg ? `${prefix} ${msg}` : `${prefix} I am visiting Let's Play with Jarvis and would like to chat with you right now.`;
+      }
+
+      document.getElementById('owner-chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullMsg = buildOwnerChatMessage();
+        const waUrl = `https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(fullMsg)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Redirecting to WhatsApp ${OWNER_WHATSAPP_DISPLAY}...`);
+      });
+
+      document.getElementById('btn-redirect-email-now').addEventListener('click', () => {
+        const fullMsg = buildOwnerChatMessage();
+        const mailUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent("Chat with Gesner Deslandes — Let's Play with Jarvis")}&body=${encodeURIComponent(fullMsg)}`;
+        window.open(mailUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Redirecting to Email ${OWNER_EMAIL}...`);
+      });
+
+      // Donation & Buy Service Modal Logic
+      const donationModal = document.getElementById('donation-modal');
+      const openDonationModal = () => {
+        selectedServiceForCheckout = null;
+        const heading = document.getElementById('donation-modal-heading');
+        const banner = document.getElementById('donation-modal-service-banner');
+        if (heading) heading.textContent = `Donate to ${OWNER_NAME}`;
+        if (banner) banner.classList.add('hidden');
+        donationModal.classList.remove('hidden');
+      };
+      const closeDonationModal = () => donationModal.classList.add('hidden');
+      document.getElementById('btn-open-donation').addEventListener('click', openDonationModal);
+      document.getElementById('btn-section-donation-modal').addEventListener('click', openDonationModal);
+      document.getElementById('close-donation-modal').addEventListener('click', closeDonationModal);
+      document.getElementById('close-donation-modal-btn').addEventListener('click', closeDonationModal);
+
+      document.getElementById('btn-modal-confirm-whatsapp').addEventListener('click', () => {
+        const svcLine = selectedServiceForCheckout
+          ? `Online Service Purchase: ${selectedServiceForCheckout.title} (${selectedServiceForCheckout.priceLabel})`
+          : 'Donation / Support Transfer';
+        const msg = `Hello ${OWNER_NAME}, I am confirming my ${svcLine}. MonCash / Tracking Reference Number: `;
+        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        showToast('Opening WhatsApp to share transfer/tracking number...');
+      });
+
+      const fullRecipientDetails = `${OWNER_NAME} (Founder & Engineer-in-Chief, GlobalInternet.py)\nDigicel MonCash / Tracking Share Number / Contact Info: ${OWNER_WHATSAPP_DISPLAY}\nEmail: ${OWNER_EMAIL}\nLocation: ${OWNER_LOCATION}\nMethods: Option 1 (Prisme Transfer, TapTap Send -> Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}) | Option 2 (Western Union, MoneyGram, Unitransfer -> Share tracking number to ${OWNER_WHATSAPP_DISPLAY})`;
+
       document.getElementById('btn-copy-contact').addEventListener('click', () => {
-        copyTextToClipboard(
-          `${OWNER_NAME} — Founder & Engineer-in-Chief, GlobalInternet.py | WhatsApp / MonCash: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL}`,
-          'owner & developer contact info'
-        );
+        copyText(`${OWNER_NAME} | WhatsApp: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL}`, 'Developer contact copied!');
+      });
+      document.getElementById('btn-copy-full-donation-info').addEventListener('click', () => {
+        copyText(fullRecipientDetails, 'Copied all recipient & transfer details!');
+      });
+      document.getElementById('btn-modal-copy-all').addEventListener('click', () => {
+        copyText(fullRecipientDetails, 'Copied all recipient & transfer details!');
+      });
+
+      document.querySelectorAll('.copy-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy-value');
+          const label = btn.getAttribute('data-copy-label') || val;
+          copyText(val, `Copied ${label}`);
+        });
+      });
+
+      document.querySelectorAll('.donate-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const service = btn.getAttribute('data-donate-service');
+          const url = btn.getAttribute('data-donate-url');
+          donationModal.classList.add('hidden');
+          const isMonCashDirect = service === 'Prisme Transfer' || service === 'TapTap Send';
+          const instruction = isMonCashDirect
+            ? `${service} opened in a new tab. Send directly to Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}. Recipient: ${OWNER_NAME}.`
+            : `${service} opened in a new tab. After sending, share the tracking number to ${OWNER_WHATSAPP_DISPLAY}. Recipient: ${OWNER_NAME}.`;
+          openSimulatedBackgroundCover(
+            {
+              id: `donate-${service.toLowerCase().replace(/\s+/g, '-')}`,
+              title: `${selectedServiceForCheckout ? `Buy ${selectedServiceForCheckout.title}` : 'Donate'} via ${service}`,
+              category: selectedServiceForCheckout ? 'Service Purchase' : 'Donation / Transfer',
+              url,
+              badge: isMonCashDirect ? `MonCash: ${OWNER_WHATSAPP_DISPLAY}` : `Share Tracking: ${OWNER_WHATSAPP_DISPLAY}`,
+              desc: instruction
+            },
+            true
+          );
+        });
       });
 
       // Custom Link Modal
       const customModal = document.getElementById('custom-game-modal');
-      document.getElementById('btn-add-custom-link').addEventListener('click', () => customModal.classList.remove('hidden'));
-      document.getElementById('close-custom-modal').addEventListener('click', () => customModal.classList.add('hidden'));
-      document.getElementById('cancel-custom-modal').addEventListener('click', () => customModal.classList.add('hidden'));
+      const openCustomModal = () => customModal.classList.remove('hidden');
+      const closeCustomModal = () => customModal.classList.add('hidden');
+      document.getElementById('btn-add-custom-link').addEventListener('click', openCustomModal);
+      document.getElementById('close-custom-modal').addEventListener('click', closeCustomModal);
+      document.getElementById('cancel-custom-modal').addEventListener('click', closeCustomModal);
+
       document.getElementById('custom-game-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const title = document.getElementById('custom-title').value.trim();
         const url = document.getElementById('custom-url').value.trim();
         const category = document.getElementById('custom-category').value;
         if (!title || !url) return;
-        const newItem = {
+        const newGame = {
           id: 'custom-' + Date.now(),
           title,
           url,
           category,
           badge: 'Custom Link',
-          desc: 'Added by user in Let\'s Play with Jarvis.'
+          desc: 'Saved locally in your Jarvis catalog.'
         };
-        customGames.unshift(newItem);
-        safeWriteJson(STORAGE_CUSTOM, customGames);
-        customModal.classList.add('hidden');
+        customGames.unshift(newGame);
+        saveCustomGames();
+        favorites.push(newGame.id);
+        saveFavorites();
         e.target.reset();
-        renderCategoryPills();
+        closeCustomModal();
         renderGames();
-        launchGame(newItem, { scrollToStage: true });
+        loadGameInStage(newGame);
       });
 
-      // GitHub Guide Modal
+      // GitHub Deploy Guide Modal
       const githubModal = document.getElementById('github-modal');
       document.getElementById('btn-github-guide').addEventListener('click', () => githubModal.classList.remove('hidden'));
       document.getElementById('close-github-modal').addEventListener('click', () => githubModal.classList.add('hidden'));
       document.getElementById('done-github-modal').addEventListener('click', () => githubModal.classList.add('hidden'));
 
-      // Analytics Controls
-      document.getElementById('btn-test-ga4-event').addEventListener('click', () => {
-        trackAnalyticsEvent('video_call_started', { test_event: true, room: getCurrentStudioUrl() }, 'Test Event: video_call_started');
-        showToast('Tracked event: video_call_started');
-      });
-
-      document.getElementById('btn-export-analytics-json').addEventListener('click', () => {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          website: WEBSITE_URL,
-          visitorId: currentVisitorId,
-          sessionDurationSeconds: Math.floor((Date.now() - sessionStartTime) / 1000),
-          metrics: analyticsData
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `jarvis-analytics-${getTodayKey(0)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Exported analytics JSON report');
-      });
-
-      document.getElementById('btn-reset-analytics-data').addEventListener('click', () => {
-        analyticsData = defaultAnalytics();
-        analyticsData.totalViews = 1;
-        analyticsData.dailyViews[getTodayKey(0)] = 1;
-        safeWriteJson(STORAGE_ANALYTICS, analyticsData);
-        renderAnalyticsDashboard();
-        showToast('Reset local analytics counters');
-      });
-
-      // Keyboard Shortcuts (Alt+Z, Alt+R, Escape)
-      document.addEventListener('keydown', (e) => {
-        if (e.altKey && (e.key === 'z' || e.key === 'Z')) {
-          e.preventDefault();
-          toggleNvidiaDrawer();
-        } else if (e.altKey && (e.key === 'r' || e.key === 'R')) {
-          e.preventDefault();
-          setPerfOverlayVisible(!nvState.perfVisible);
-          showToast(nvState.perfVisible ? 'NVIDIA Performance Overlay ON' : 'NVIDIA Performance Overlay OFF');
-        } else if (e.key === 'Escape') {
-          if (isSimulatedCoverActive) {
-            returnFromSimulatedCoverToJarvis();
-          } else if (nvState.drawerOpen) {
-            toggleNvidiaDrawer(false);
-          } else if (nvState.customOpen) {
-            toggleCustomHudDrawer(false);
-          } else {
-            ownerChatModal.classList.add('hidden');
-            donationModal.classList.add('hidden');
-            customModal.classList.add('hidden');
-            githubModal.classList.add('hidden');
-          }
-        }
-      });
-
-
-      // ============ WEBSITE GLOBAL LANGUAGE SWITCHER (EN / FR / ES / PT / ZH) ============
-      const SITE_I18N_DICTIONARY = {
-        'en-US': {
-          heroTitle: 'Play Games, Speak Hands-Free with <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Buy Services via <span class="text-emerald-400">GlobalInternet.py</span>',
-          headerCredit: 'Built by <span class="text-slate-200 font-medium">Gesner Deslandes</span> Founder &amp; Software Developper at Jarvis Global Technology Website.',
-          navRobot: 'Humanoid Robot',
-          navServices: 'Buy Services',
-          navNexora: 'Nexora Store',
-          navAnalytics: 'Analytics',
-          navStudio: 'Live Video Studio',
-          navAskAi: 'Ask Jarvis AI',
-          navChatOwner: 'Chat Owner',
-          navDonate: 'Donate',
-          navFavorites: 'Favorites',
-          heroBtnRobot: '🎙️ Hands-Free Jarvis Robot',
-          heroBtnServices: '🛒 Buy Online Services',
-          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
-          heroBtnStudio: '🎥 Start Video Call (J.A.R.V.I.S Live Studio)',
-          heroBtnAgent: '🤖 Chat with Jarvis Agent',
-          heroBtnFeatured: '▶ Launch Rats of the Manor',
-          heroBtnNvidia: '⚡ Open NVIDIA App (Alt+Z)',
-          heroBtnRandom: '🎲 Surprise Me',
-          searchPlaceholder: 'Search 35 games, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portals & links...',
-          agentPlaceholder: "Ask Jarvis in any language, share facts/preferences so Jarvis learns, or ask about photos, birthday cards, 30s ads, or Gesner Deslandes's CV...",
-          agentSendBtn: 'Send to Jarvis ➤',
-          agentNewChat: '↺ New Chat',
-          robotSpeakBtn: '🗣️ Speak Text Natively',
-          robotSaveBtn: '💾 Save to Mutual Memory',
-          robotClearBtn: '🗑 Clear Notes',
-          robotGreetBtn: '🔊 Native Greeting',
-          robotStopBtn: '⏹ Stop Voice',
-          socialHeading: 'Social Media, Search & Mail Quick Access',
-          socialDesc: 'Opens in a new browser tab with <strong class="text-white">Jarvis</strong> active as a simulated background cover — no auto-typing or pre-filled queries/messages.'
-        },
-        'fr-FR': {
-          heroTitle: 'Jouez, parlez mains libres avec <span class="text-cyan-400">Jarvis Humanoid Robot</span> et achetez des services via <span class="text-emerald-400">GlobalInternet.py</span>',
-          headerCredit: 'Créé par <span class="text-slate-200 font-medium">Gesner Deslandes</span> Fondateur et Développeur Logiciel sur Jarvis Global Technology Website.',
-          navRobot: 'Robot Humanoïde',
-          navServices: 'Acheter Services',
-          navNexora: 'Boutique Nexora',
-          navAnalytics: 'Analytique',
-          navStudio: 'Studio Vidéo Live',
-          navAskAi: 'Demander à Jarvis IA',
-          navChatOwner: 'Contacter',
-          navDonate: 'Soutenir',
-          navFavorites: 'Favoris',
-          heroBtnRobot: '🎙️ Robot Jarvis Mains Libres',
-          heroBtnServices: '🛒 Acheter des Services',
-          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
-          heroBtnStudio: '🎥 Lancer un Appel Vidéo (Live Studio)',
-          heroBtnAgent: '🤖 Discuter avec Jarvis Agent',
-          heroBtnFeatured: '▶ Lancer Rats of the Manor',
-          heroBtnNvidia: '⚡ Ouvrir NVIDIA App (Alt+Z)',
-          heroBtnRandom: '🎲 Surprenez-moi',
-          searchPlaceholder: 'Rechercher 35 jeux, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portails et liens...',
-          agentPlaceholder: 'Demandez à Jarvis dans n’importe quelle langue ou partagez des informations...',
-          agentSendBtn: 'Envoyer à Jarvis ➤',
-          agentNewChat: '↺ Nouveau Chat',
-          robotSpeakBtn: '🗣️ Parler Naturellement',
-          robotSaveBtn: '💾 Enregistrer Mémoire',
-          robotClearBtn: '🗑 Effacer Notes',
-          robotGreetBtn: '🔊 Salutation Native',
-          robotStopBtn: '⏹ Arrêter Voix',
-          socialHeading: 'Réseaux Sociaux, Recherche et Messagerie',
-          socialDesc: 'S’ouvre dans un nouvel onglet avec <strong class="text-white">Jarvis</strong> actif en arrière-plan.'
-        },
-        'es-ES': {
-          heroTitle: 'Juega, habla manos libres con <span class="text-cyan-400">Jarvis Humanoid Robot</span> y compra servicios vía <span class="text-emerald-400">GlobalInternet.py</span>',
-          headerCredit: 'Creado por <span class="text-slate-200 font-medium">Gesner Deslandes</span> Fundador y Desarrollador de Software en Jarvis Global Technology Website.',
-          navRobot: 'Robot Humanoide',
-          navServices: 'Comprar Servicios',
-          navNexora: 'Tienda Nexora',
-          navAnalytics: 'Analíticas',
-          navStudio: 'Estudio Video Live',
-          navAskAi: 'Preguntar a Jarvis IA',
-          navChatOwner: 'Chatear',
-          navDonate: 'Donar',
-          navFavorites: 'Favoritos',
-          heroBtnRobot: '🎙️ Robot Jarvis Manos Libres',
-          heroBtnServices: '🛒 Comprar Servicios Online',
-          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
-          heroBtnStudio: '🎥 Iniciar Videollamada (Live Studio)',
-          heroBtnAgent: '🤖 Chatear con Jarvis Agent',
-          heroBtnFeatured: '▶ Lanzar Rats of the Manor',
-          heroBtnNvidia: '⚡ Abrir NVIDIA App (Alt+Z)',
-          heroBtnRandom: '🎲 Sorpréndeme',
-          searchPlaceholder: 'Buscar 35 juegos, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portales y enlaces...',
-          agentPlaceholder: 'Pregunta a Jarvis en cualquier idioma o comparte información...',
-          agentSendBtn: 'Enviar a Jarvis ➤',
-          agentNewChat: '↺ Nuevo Chat',
-          robotSpeakBtn: '🗣️ Hablar Naturalmente',
-          robotSaveBtn: '💾 Guardar Memoria',
-          robotClearBtn: '🗑 Borrar Notas',
-          robotGreetBtn: '🔊 Saludo Nativo',
-          robotStopBtn: '⏹ Detener Voz',
-          socialHeading: 'Redes Sociales, Búsqueda y Correo',
-          socialDesc: 'Se abre en una nueva pestaña con <strong class="text-white">Jarvis</strong> activo en segundo plano.'
-        },
-        'pt-BR': {
-          heroTitle: 'Jogue, fale com as mãos livres com <span class="text-cyan-400">Jarvis Humanoid Robot</span> e compre serviços via <span class="text-emerald-400">GlobalInternet.py</span>',
-          headerCredit: 'Criado por <span class="text-slate-200 font-medium">Gesner Deslandes</span> Fundador e Desenvolvedor de Software no Jarvis Global Technology Website.',
-          navRobot: 'Robô Humanoide',
-          navServices: 'Comprar Serviços',
-          navNexora: 'Loja Nexora',
-          navAnalytics: 'Análises',
-          navStudio: 'Estúdio Vídeo Live',
-          navAskAi: 'Perguntar ao Jarvis IA',
-          navChatOwner: 'Conversar',
-          navDonate: 'Doar',
-          navFavorites: 'Favoritos',
-          heroBtnRobot: '🎙️ Robô Jarvis Mãos Livres',
-          heroBtnServices: '🛒 Comprar Serviços Online',
-          heroBtnNexora: '🕹️ "N" Nexora PC Store &amp; GTA VI',
-          heroBtnStudio: '🎥 Iniciar Videochamada (Live Studio)',
-          heroBtnAgent: '🤖 Conversar com Jarvis Agent',
-          heroBtnFeatured: '▶ Iniciar Rats of the Manor',
-          heroBtnNvidia: '⚡ Abrir NVIDIA App (Alt+Z)',
-          heroBtnRandom: '🎲 Surpreenda-me',
-          searchPlaceholder: 'Pesquisar 35 jogos, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portais e links...',
-          agentPlaceholder: 'Pergunte ao Jarvis em qualquer idioma ou compartilhe informações...',
-          agentSendBtn: 'Enviar ao Jarvis ➤',
-          agentNewChat: '↺ Novo Chat',
-          robotSpeakBtn: '🗣️ Falar Naturalmente',
-          robotSaveBtn: '💾 Salvar Memória',
-          robotClearBtn: '🗑 Limpar Notas',
-          robotGreetBtn: '🔊 Saudação Nativa',
-          robotStopBtn: '⏹ Parar Voz',
-          socialHeading: 'Redes Sociais, Pesquisa e E-mail',
-          socialDesc: 'Abre em uma nova guia com o <strong class="text-white">Jarvis</strong> ativo em segundo plano.'
-        },
-        'zh-CN': {
-          heroTitle: '畅玩游戏，与 <span class="text-cyan-400">Jarvis 人形机器人</span> 免提对话，并通过 <span class="text-emerald-400">GlobalInternet.py</span> 购买在线服务',
-          headerCredit: '由 Jarvis Global Technology Website 创始人兼软件开发者 <span class="text-slate-200 font-medium">Gesner Deslandes</span> 构建。',
-          navRobot: '人形机器人',
-          navServices: '购买服务',
-          navNexora: 'Nexora 商店',
-          navAnalytics: '访问统计',
-          navStudio: '视频直播工作室',
-          navAskAi: '问 Jarvis AI',
-          navChatOwner: '联系作者',
-          navDonate: '赞助',
-          navFavorites: '收藏',
-          heroBtnRobot: '🎙️ 免提 Jarvis 机器人',
-          heroBtnServices: '🛒 购买在线服务',
-          heroBtnNexora: '🕹️ "N" Nexora PC 商店 &amp; GTA VI',
-          heroBtnStudio: '🎥 开始视频通话 (Live Studio)',
-          heroBtnAgent: '🤖 与 Jarvis 智能体对话',
-          heroBtnFeatured: '▶ 启动 Rats of the Manor',
-          heroBtnNvidia: '⚡ 打开 NVIDIA 应用 (Alt+Z)',
-          heroBtnRandom: '🎲 随机推荐',
-          searchPlaceholder: '搜索 35 款游戏、Nexora Games、GTA VI、J.A.R.V.I.S Live Studio 和链接...',
-          agentPlaceholder: '用任何语言向 Jarvis 提问或分享信息...',
-          agentSendBtn: '发送给 Jarvis ➤',
-          agentNewChat: '↺ 新对话',
-          robotSpeakBtn: '🗣️ 原生语音朗读',
-          robotSaveBtn: '💾 保存到共享记忆',
-          robotClearBtn: '🗑 清除笔记',
-          robotGreetBtn: '🔊 原生问候',
-          robotStopBtn: '⏹ 停止语音',
-          socialHeading: '社交媒体、搜索与邮箱快捷方式',
-          socialDesc: '在新浏览器标签页中打开，<strong class="text-white">Jarvis</strong> 将保持在后台运行。'
-        }
-      };
-
-      function applyWebsiteLanguage(langCode) {
-        const dict = SITE_I18N_DICTIONARY[langCode] || SITE_I18N_DICTIONARY['en-US'];
-        const heroH2 = document.querySelector('main section h2');
-        if (heroH2) heroH2.innerHTML = dict.heroTitle;
-
-        const headerP = document.querySelector('header p.text-slate-400');
-        if (headerP) headerP.innerHTML = dict.headerCredit;
-
-        const setLinkText = (selector, text) => {
-          const el = document.querySelector(selector);
-          if (el) {
-            const spans = el.querySelectorAll('span');
-            if (spans.length >= 2) spans[1].textContent = text;
-          }
-        };
-
-        setLinkText('header a[href="#jarvis-humanoid-robot"]', dict.navRobot);
-        setLinkText('header a[href="#online-services-store"]', dict.navServices);
-        setLinkText('header a[href="#nexora-games-catalogue"]', dict.navNexora);
-        setLinkText('header a[href="#jarvis-analytics-dashboard"]', dict.navAnalytics);
-        setLinkText('#btn-header-live-studio', dict.navStudio);
-        setLinkText('header a[href="#jarvis-agentic-chat"]', dict.navAskAi);
-        setLinkText('#btn-open-owner-chat', dict.navChatOwner);
-        setLinkText('#btn-open-donation', dict.navDonate);
-        setLinkText('#btn-favorites-filter', dict.navFavorites);
-
-        const setHtml = (selector, val) => {
-          const el = document.querySelector(selector);
-          if (el) el.innerHTML = val;
-        };
-        setHtml('main section a[href="#jarvis-humanoid-robot"]', dict.heroBtnRobot);
-        setHtml('main section a[href="#online-services-store"]', dict.heroBtnServices);
-        setHtml('main section a[href="#nexora-games-catalogue"]', dict.heroBtnNexora);
-        setHtml('#btn-hero-video-call', dict.heroBtnStudio);
-        setHtml('main section a[href="#jarvis-agentic-chat"]', dict.heroBtnAgent);
-        setHtml('#btn-play-featured', dict.heroBtnFeatured);
-        setHtml('#btn-hero-nvidia', dict.heroBtnNvidia);
-        setHtml('#btn-random-game', dict.heroBtnRandom);
-
-        if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
-        if (agenticInputEl) agenticInputEl.placeholder = dict.agentPlaceholder;
-        if (agenticSendBtn) agenticSendBtn.textContent = dict.agentSendBtn;
-        setHtml('#btn-clear-agentic-chat', dict.agentNewChat);
-        setHtml('#btn-robot-speak-custom', dict.robotSpeakBtn);
-        setHtml('#btn-robot-save-kb', dict.robotSaveBtn);
-        setHtml('#btn-robot-clear-kb', dict.robotClearBtn);
-        setHtml('#btn-robot-greet', dict.robotGreetBtn);
-        setHtml('#btn-robot-stop-speech', dict.robotStopBtn);
-
-        const socialTitleEl = document.querySelector('#social-media-bar .uppercase span:last-child');
-        if (socialTitleEl) socialTitleEl.textContent = dict.socialHeading;
-        const socialDescEl = document.querySelector('#social-media-bar p.text-xs');
-        if (socialDescEl) socialDescEl.innerHTML = dict.socialDesc;
-
-        // Sync Humanoid Robot native voice language selector
-        if (robotLangSelect && robotLangSelect.value !== langCode) {
-          robotLangSelect.value = langCode;
-          updateVoiceBadgeForLanguage(langCode);
-        }
-        document.documentElement.lang = (langCode || 'en-US').slice(0, 2);
-        try {
-          localStorage.setItem('jarvis_site_lang_v1', langCode);
-        } catch (err) {}
-      }
-
+      // ============ GLOBAL WEBSITE LANGUAGE SWITCHER ============
       const siteLangSelector = document.getElementById('site-language-selector');
       if (siteLangSelector) {
         siteLangSelector.addEventListener('change', (e) => {
-          applyWebsiteLanguage(e.target.value);
-          showToast('Language updated: ' + e.target.options[e.target.selectedIndex].text);
+          const langCode = e.target.value;
+          const cfg = getLangConfig(langCode);
+          document.documentElement.lang = cfg.prefix;
+          if (robotLangSelect && LANGUAGE_CONFIG[langCode]) {
+            robotLangSelect.value = langCode;
+            updateVoiceBadgeForLanguage(langCode);
+            if (robotSpeechInput && !isMicListening) {
+              robotSpeechInput.value = cfg.sampleText;
+            }
+          }
+          showToast(`🌐 Website language set to ${cfg.label} (${cfg.code})`);
         });
-        const savedLang = (() => {
-          try { return localStorage.getItem('jarvis_site_lang_v1'); } catch (err) { return null; }
-        })();
-        if (savedLang && SITE_I18N_DICTIONARY[savedLang]) {
-          siteLangSelector.value = savedLang;
-          applyWebsiteLanguage(savedLang);
-        }
       }
 
-      // Initialize Everything
+      // ============ INITIALIZATION ============
+      initSparklineBars();
+      applyRtxFiltersToStage();
+      updateTelemetryTick();
+      setInterval(updateTelemetryTick, 1500);
+
       initLockedGa4Tag();
       recordInitialVisit();
+      renderAnalyticsDashboard();
+      setInterval(renderAnalyticsDashboard, 1000);
+
+      updateVoiceBadgeForLanguage(robotLangSelect ? robotLangSelect.value : 'en-US');
+      initRobotIndexedDb();
+
+      saveFavorites();
       renderOnlineServices();
-      updateFavCount();
       renderSocialQuickBar();
       renderCategoryPills();
       renderGames();
-      applyRtxStageFilters();
-      initRobotIndexedDb();
-      renderRobotNotes();
-      updateVoiceBadgeForLanguage(robotLangSelect ? robotLangSelect.value : 'en-US');
-      renderAnalyticsDashboard();
-      tickTelemetry();
-      setInterval(tickTelemetry, 1600);
-      setInterval(renderAnalyticsDashboard, 1000);
     })();
   </script>
 </body>
